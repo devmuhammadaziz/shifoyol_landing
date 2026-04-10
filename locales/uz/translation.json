@@ -286,6 +286,7 @@
         "copyright": "© 2026 ShifoYo'l. Barcha huquqlar himoyalangan.",
         "privacy": "Maxfiylik siyosati",
         "terms": "Foydalanish shartlari",
+        "delete_account": "Hisobni o‘chirish",
         "beta": "Tez orada ishga tushadi — Beta versiya 2026"
     },
     "modal": {
@@ -328,6 +329,25 @@
         "s5_title": "Aloqa",
         "s5_text": "Maxfiylik bo'yicha savollaringiz bo'lsa, shifo.yol@gmail.com orqali biz bilan bog'laning.",
         "back_home": "Bosh sahifaga"
+    },
+    "delete_account_page": {
+        "badge": "Foydalanuvchi uchun",
+        "hero_title": "Akkauntni o‘chirish",
+        "hero_subtitle": "ShifoYo'l ilovasi yoki veb-platformasida hisobingizni qanday o‘chirish haqida qisqa yo‘riqnoma.",
+        "s1_title": "Hisobni o‘chirish haqida ma’lumot",
+        "s1_text": "Agar o‘z hisobingizni o‘chirmoqchi bo‘lsangiz, buni odatda ilova yoki veb-saytdagi profil bo‘limidan amalga oshirasiz. Profil sahifasida «Sozlamalar» (Settings) bo‘limiga o‘ting va u yerda «Hisobni o‘chirish» (Delete account) opsiyasini tanlang. Tugmalar nomi interfeys versiyasiga qarab biroz farq qilishi mumkin.",
+        "s2_title": "O‘chirishdan keyin nima bo‘ladi",
+        "s2_text": "Hisobni o‘chirish tasdiqlangach, shaxsiy ma’lumotlaringiz, profil ma’lumotlaringiz, yuklangan fayllar va tizimdagi tarixiy yozuvlaringiz o‘chiriladi. Bu amal qaytarilmaydi — muhim ma’lumotlarni oldindan saqlab qo‘yishingizni tavsiya qilamiz.",
+        "s3_title": "Mobil ilovada",
+        "s3_text": "ShifoYo'lni mobil qurilmada ishlatayotgan bo‘lsangiz, odatda yo‘l: Profil → Sozlamalar → Hisobni o‘chirish.",
+        "s4_title": "Qo‘llab-quvvatlash",
+        "s4_text": "O‘chirish jarayonida muammo yoki ma’lumotlaringizni eksport qilish bo‘yicha savollar bo‘lsa, iltimos biz bilan bog‘laning: <a href=\"mailto:shifo.yol@gmail.com\" class=\"text-blue-600 font-semibold hover:underline\">shifo.yol@gmail.com</a> yoki Telegram <a href=\"https://t.me/shifoyol_contact_bot\" class=\"text-blue-600 font-semibold hover:underline\" target=\"_blank\" rel=\"noopener noreferrer\">@shifoyol_contact_bot</a>.",
+        "s5_title": "Ma’lumotlarni saqlash va xavfsizlik",
+        "s5_text": "Hisob o‘chirilgach, ma’lumotlar tizimdan olib tashlanadi. Ba’zi texnik holatlarda zaxira nusxalar ma’lum vaqt davomida saqlanishi mumkin; ularni foydalanuvchi ko‘ra olmaydi va mustaqil ravishda qayta tiklay olmaydi. ShifoYo'l maxfiylik talablariga muvofiq ma’lumotlarni xavfsiz tarzda yo‘q qilish choralarini ko‘radi.",
+        "s6_title": "Hisobni vaqtincha to‘xtatish",
+        "s6_text": "Agar hisobni butunlay o‘chirmasdan vaqtincha foydalanishni to‘xtatmoqchi bo‘lsangiz, kelajakda ilova sozlamalarida «Hisobni vaqtincha faolsizlantirish» kabi opsiya paydo bo‘lishi mumkin — mavjud bo‘lsa, u yerdan foydalaning.",
+        "s7_title": "Yordam kerakmi?",
+        "s7_text": "Hisobni o‘chirish tugmasini topa olmasangiz yoki boshqa texnik savollaringiz bo‘lsa, <a href=\"index.html#contact\" class=\"text-blue-600 font-semibold hover:underline\">Kontaktlar</a> bo‘limi orqali yoki yuqoridagi email va Telegram manzillari bilan bog‘lanishingiz mumkin."
     },
     "seo_section": {
         "title": "ShifoYo'l — Toshkent klinikalari va bemorlar uchun platforma",

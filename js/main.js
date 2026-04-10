@@ -42,6 +42,7 @@ function handleNavbarScroll() {
     const navbar = document.getElementById('navbar');
     const logoText = document.querySelector('.logo-text');
     const logoIcon = document.querySelector('.logo-icon');
+    if (!navbar || !logoText || !logoIcon) return;
 
     if (window.scrollY > 50) {
         navbar.classList.add('bg-white', 'shadow-md');
@@ -96,8 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const savedLang = localStorage.getItem('language') || 'uz';
     switchLanguage(savedLang);
 
-    // Add scroll listener for navbar (only on main page with hero)
-    if (document.getElementById('registrationModal')) {
+    // Navbar scroll styling only on landing (hero header); inner pages use a solid nav
+    if (document.body.classList.contains('page-landing')) {
         window.addEventListener('scroll', handleNavbarScroll);
     }
 
