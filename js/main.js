@@ -827,6 +827,34 @@ document.addEventListener('DOMContentLoaded', () => {
         window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
 
+    // Finish the trip to true top — hash anchors / scroll-anchoring can leave you stuck ~40–120px down.
+    {
+        let lastY = window.scrollY || 0;
+        let settling = false;
+        const clearHash = () => {
+            if (!window.location.hash) return;
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        };
+        const settleTop = () => {
+            const y = window.scrollY || document.documentElement.scrollTop || 0;
+            const goingUp = y < lastY - 0.5;
+            lastY = y;
+            if (!goingUp || settling || y <= 0 || y > 140) return;
+            settling = true;
+            clearHash();
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            requestAnimationFrame(() => { settling = false; lastY = window.scrollY || 0; });
+        };
+        window.addEventListener('scroll', settleTop, { passive: true });
+        window.addEventListener('scrollend', () => {
+            const y = window.scrollY || 0;
+            if (y > 0 && y < 140) {
+                clearHash();
+                window.scrollTo({ top: 0, behavior: 'auto' });
+            }
+        }, { passive: true });
+    }
+
     // Clinic registration form submit
     const clinicForm = document.getElementById('clinicRegistrationForm');
     if (clinicForm) {
