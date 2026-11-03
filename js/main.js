@@ -117,10 +117,6 @@ const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matc
 
 const THEME_KEY = 'theme';
 
-function systemTheme() {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
 function currentTheme() {
     return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
 }
@@ -153,11 +149,8 @@ function bindTheme() {
             applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
         });
     });
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => {
-        if (!localStorage.getItem(THEME_KEY)) applyTheme(systemTheme(), false);
-    };
-    if (typeof media.addEventListener === 'function') media.addEventListener('change', onChange);
+    // Default is always light unless the user explicitly toggled before.
+    if (!localStorage.getItem(THEME_KEY)) applyTheme('light', false);
     syncThemeToggle();
 }
 

@@ -58,14 +58,14 @@
     },
     "story": {
         "eyebrow": "Finding care",
-        "a_title": "Looking for a clinic can feel unclear",
-        "a_text": "Which clinic to contact, which service you need, and when to book — the questions add up.",
-        "b_title": "ShifoYo'l gathers the search in one place",
-        "b_text": "Clinic search, services, prices, and appointment options sit in a clear interface.",
-        "c_title": "Finding a fit feels lighter",
-        "c_text": "ShifoYo'l makes it easier to find a suitable clinic. The next step is booking in the app.",
+        "a_title": "Finding the right clinic can feel messy",
+        "a_text": "Which clinic to call, which service you need, and when to book — the questions pile up fast.",
+        "b_title": "ShifoYo'l puts the search in order",
+        "b_text": "Clinic search, services, prices, and booking options live in one clear screen.",
+        "c_title": "Once the clinic fits, the rest is simpler",
+        "c_text": "ShifoYo'l makes it easier to find a suitable clinic. Next step: book the visit in the app.",
         "q_clinic": "Which clinic?",
-        "q_when": "When is the visit?",
+        "q_when": "When to book?",
         "q_service": "Which service?",
         "search": "Search clinics",
         "services": "Services",
@@ -74,55 +74,55 @@
         "services_value": "AI doctor",
         "prices_value": "In the app",
         "slot_value": "Quick booking",
-        "book": "Book in the app",
+        "book": "Open the app and book",
         "found": "Clinic found"
     },
     "narrative": {
         "eyebrow": "From problem to solution",
-        "title": "What gets in the way — and how ShifoYo'l helps",
+        "title": "The care you need — without the confusion",
         "rail": "Story sections",
         "problem": "Problem",
         "solution": "Solution",
-        "next": "Next",
+        "next": "Next step",
         "b1": {
-            "problem": "Finding a suitable clinic takes time.",
-            "solution": "Search for clinics and medical services in one place.",
-            "text": "ShifoYo'l brings clinic and medical-service search into one place."
+            "problem": "Finding the right clinic usually means calling and searching in many places.",
+            "solution": "All clinics and services in one search.",
+            "text": "On ShifoYo'l you can find dental, ENT, family doctors, and other specialties from a single search."
         },
         "b2": {
-            "problem": "Comparing service prices takes time.",
-            "solution": "Explore available clinic services and their listed prices.",
-            "text": "Review the services a clinic lists and the prices shown with them.",
-            "caption": "Prices in the app are the ones a clinic lists. This page does not show sample prices."
+            "problem": "When prices are hidden, deciding feels uncertain.",
+            "solution": "See services and clinic-listed prices before you choose.",
+            "text": "In the app, each clinic shows its services and the prices it sets — so your choice is clearer.",
+            "caption": "Prices appear as clinics list them. This page does not show sample prices."
         },
         "b3": {
-            "problem": "Medication schedules are easy to forget.",
-            "solution": "Set a reminder and get notified when it is time.",
-            "text": "The app includes medication reminders: a personal schedule and notifications on your phone."
+            "problem": "Booking, reminders, and advice live in different places — hard to keep track.",
+            "solution": "Clinic, booking, medication reminders, and AI help — in one app.",
+            "text": "The home screen brings nearby clinics, online booking, medication reminders, and an AI consultant together. The AI guides you, but it does not replace a doctor."
         },
         "b4": {
-            "problem": "Clinics need patients to be able to find them.",
-            "solution": "A clinic profile and a place in search make the clinic visible.",
-            "text": "A registered clinic gets a profile, online booking, and placement in search. Reach depends on the plan."
+            "problem": "Even after finding a clinic, booking can still feel like another hassle.",
+            "solution": "Open the app and finish booking in a few minutes.",
+            "text": "Download ShifoYo'l from the App Store or Google Play, pick your clinic, and book the visit right there."
         }
     },
     "showcase": {
         "eyebrow": "The app",
-        "title": "Clinics, booking, and reminders on one screen",
-        "text": "The home screen brings nearby clinics and pharmacies, a doctor connection, a medication reminder, and a short health check together.",
-        "point1": "Search clinics and pharmacies on the map",
+        "title": "Clinic, booking, and reminders — in one place",
+        "text": "The home screen keeps nearby clinics, online booking, medication reminders, and a short health check together. You do not need a separate app for each task.",
+        "point1": "Find clinics and pharmacies on the map",
         "point2": "Book a visit in a few minutes",
-        "point3": "Medication reminder and AI doctor",
+        "point3": "Medication reminders and AI help",
         "shot_alt": "ShifoYo'l app home screen: clinics, booking, and a medication reminder"
     },
     "consultant": {
         "eyebrow": "AI consultant",
-        "title": "Ask a question and see a clearer next step",
-        "text": "The AI consultant helps with symptom questions, general information about conditions, understanding a lab result, and choosing a clinic or doctor. It does not replace a medical visit.",
-        "point1": "Guidance around symptoms",
-        "point2": "Information on conditions and lab results",
-        "point3": "Help choosing a clinic or doctor",
-        "note": "For a medical decision, speak with a doctor.",
+        "title": "Ask a question — make the next step clearer",
+        "text": "The AI consultant gives guidance on symptoms, general medical information, lab results, and choosing a clinic or doctor. It does not replace a doctor visit.",
+        "point1": "First direction based on symptoms",
+        "point2": "Clearer explanations of conditions and lab results",
+        "point3": "Help picking a clinic or doctor",
+        "note": "For any medical decision, talk to a doctor.",
         "shot_alt": "ShifoYo'l app, AI consultant conversation"
     },
     "about": {
@@ -158,11 +158,11 @@
         "description": "We built one ecosystem that connects patients and clinics, so care is easier to reach.",
         "benefit1": {
             "title": "For patients",
-            "description": "Reminders, appointments, and clinic search in one app"
+            "description": "Search, booking, and reminders — everyday health tasks in one place"
         },
         "benefit2": {
             "title": "For clinics",
-            "description": "A digital presence and a way to reach new patients"
+            "description": "Get found by new patients and receive bookings through an online profile"
         }
     },
     "features": {
@@ -290,35 +290,35 @@
     },
     "benefits": {
         "title": "Benefits for everyone",
-        "subtitle": "ShifoYo'l creates value for patients and clinics",
+        "subtitle": "Convenience for patients, growth for clinics",
         "users": {
             "title": "For patients",
             "item1": {
-                "title": "Better care routines",
-                "description": "Don't forget medicine or doctor visits"
+                "title": "Stay on track with care",
+                "description": "Get phone reminders for medicine times and doctor visits"
             },
             "item2": {
-                "title": "Save time",
-                "description": "Book online without calls or queues"
+                "title": "Book without the queue",
+                "description": "Choose a convenient time and book online — no phone calls needed"
             },
             "item3": {
-                "title": "A clearer choice",
-                "description": "Find clinics with prices and reviews"
+                "title": "Choose with more confidence",
+                "description": "Compare services, prices, and reviews before you pick a clinic"
             }
         },
         "clinics": {
             "title": "For clinics",
             "item1": {
-                "title": "More patients",
-                "description": "Reach new patients through the platform"
+                "title": "Reach new patients",
+                "description": "Appear in ShifoYo'l search and receive new appointment requests"
             },
             "item2": {
-                "title": "A digital presence",
-                "description": "A professional profile online"
+                "title": "Build your online presence",
+                "description": "A full clinic profile with services, doctors, and contact details"
             },
             "item3": {
-                "title": "Simpler operations",
-                "description": "Booking automation and analytics"
+                "title": "Keep bookings organized",
+                "description": "Online appointments and basic analytics in one dashboard"
             }
         }
     },
@@ -396,22 +396,22 @@
     "how": {
         "eyebrow": "How it works",
         "title": "Four simple steps",
-        "subtitle": "From searching for a clinic to booking in the app.",
+        "subtitle": "From search to booking — a clear path from start to finish.",
         "step1": {
-            "title": "Search for a clinic",
-            "text": "Browse clinics on this page or open search in the app."
+            "title": "Find a clinic",
+            "text": "Search clinics by specialty on this site or in the app."
         },
         "step2": {
-            "title": "Review the available information",
-            "text": "Look at the clinic details, services, and the prices the clinic has listed."
+            "title": "Check the details",
+            "text": "Compare services, doctors, and the prices each clinic lists."
         },
         "step3": {
-            "title": "Choose a suitable option",
-            "text": "Compare what you can see and choose the clinic that fits."
+            "title": "Pick what fits you",
+            "text": "Use location, price, and reviews to choose the most convenient clinic."
         },
         "step4": {
-            "title": "Continue in the app",
-            "text": "Open ShifoYo'l from the App Store or Google Play and finish booking there."
+            "title": "Finish booking in the app",
+            "text": "Open ShifoYo'l from the App Store or Google Play and book your visit in a few minutes."
         }
     },
     "faq": {

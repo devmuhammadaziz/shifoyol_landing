@@ -74,55 +74,55 @@
         "services_value": "AI doktor",
         "prices_value": "Ilovada",
         "slot_value": "Tez bron",
-        "book": "Ilovada yozilish",
+        "book": "Ilovani oching va yoziling",
         "found": "Klinika topildi"
     },
     "narrative": {
         "eyebrow": "Muammodan yechimgacha",
-        "title": "Nima qiyin — va ShifoYo'l buni qanday yengillashtiradi",
+        "title": "Sog'liq uchun kerakli yordam — chalkashliksiz",
         "rail": "Hikoya bo'limlari",
         "problem": "Muammo",
         "solution": "Yechim",
         "next": "Keyingi qadam",
         "b1": {
-            "problem": "Mos klinika topish vaqt oladi.",
-            "solution": "Klinikalar va tibbiy xizmatlarni bir joydan qidiring.",
-            "text": "ShifoYo'l klinikalar va tibbiy xizmatlarni bitta qidiruvda jamlaydi."
+            "problem": "Mos klinika topish uchun ko'p joyga qo'ng'iroq qilish va qidirish kerak bo'ladi.",
+            "solution": "Barcha klinikalar va xizmatlar bitta qidiruvda.",
+            "text": "ShifoYo'lda dental, LOR, oilaviy shifokor va boshqa yo'nalishlar bo'yicha klinikalarni bir joydan topasiz."
         },
         "b2": {
-            "problem": "Xizmat narxlarini solishtirish vaqt oladi.",
-            "solution": "Klinika xizmatlari va ko'rsatilgan narxlar bilan tanishing.",
-            "text": "Mavjud xizmatlar va klinika ko'rsatgan narxlarni ilovada ko'rib chiqing.",
-            "caption": "Narxlar klinikalar ko'rsatganidek ilovada chiqadi. Bu sahifada namuna narxlar yo'q."
+            "problem": "Narxlar oldindan ko'rinmasa, qaror qabul qilish qiyinlashadi.",
+            "solution": "Xizmatlar va klinika ko'rsatgan narxlarni oldindan ko'ring.",
+            "text": "Ilovada har bir klinikaning xizmatlari va o'zi belgilagan narxlari chiqadi — tanlash aniqroq bo'ladi.",
+            "caption": "Narxlar klinikalar o'zi ko'rsatganidek chiqadi. Bu sahifada namunaviy narxlar yo'q."
         },
         "b3": {
-            "problem": "Dori jadvalini unutish oson.",
-            "solution": "Eslatma qo'ying va vaqti kelganda bildirishnoma oling.",
-            "text": "Ilovada dori eslatmalari bor: shaxsiy qabul jadvali va telefonga bildirishnomalar."
+            "problem": "Qabul, eslatma va maslahat turli joylarda bo'lib, nazorat qiyinlashadi.",
+            "solution": "Klinika, qabul, dori eslatmasi va AI yordam — bitta ilovada.",
+            "text": "Bosh ekranda yaqin klinikalar, onlayn yozilish, dori eslatmalari va AI konsultant birga ishlaydi. AI maslahat beradi, lekin shifokor o'rnini bosmaydi."
         },
         "b4": {
-            "problem": "Klinikalar bemorlarga ko'rinishi kerak.",
-            "solution": "Klinika profili va qidiruvdagi o'rin klinikani ko'rsatadi.",
-            "text": "Ro'yxatdan o'tgan klinika profil, onlayn yozilish va qidiruvdagi joyni oladi. Qamrov tanlangan tarifga bog'liq."
+            "problem": "Klinika topilgandan keyin ham yozilish alohida chalg'itishi mumkin.",
+            "solution": "Ilovani oching va qabulni bir necha daqiqada yakunlang.",
+            "text": "App Store yoki Google Play orqali ShifoYo'lni yuklab oling, klinikani tanlang va qabulga shu yerda yoziling."
         }
     },
     "showcase": {
         "eyebrow": "Ilova",
-        "title": "Klinika, qabul va eslatmalar bitta ekranda",
-        "text": "Bosh sahifada yaqin klinika va aptekalar, shifokor bilan bog'lanish, dori eslatmasi va qisqa holat baholash joylashgan.",
+        "title": "Klinika, qabul va eslatmalar — bitta joyda",
+        "text": "Ilovaning bosh sahifasida yaqin klinikalar, onlayn yozilish, dori eslatmalari va qisqa holat bahosi birga turadi. Kerakli ish uchun alohida ilova izlash shart emas.",
         "point1": "Xaritadan klinika va apteka qidirish",
-        "point2": "Bir necha daqiqada bron qilish",
-        "point3": "Dori eslatmasi va AI doktor",
+        "point2": "Bir necha daqiqada qabulga yozilish",
+        "point3": "Dori eslatmasi va AI yordamchi",
         "shot_alt": "ShifoYo'l ilovasining bosh sahifasi: klinikalar, bron va dori eslatmasi"
     },
     "consultant": {
         "eyebrow": "AI konsultant",
-        "title": "Savolingizni yozing, keyingi qadamni tushuning",
-        "text": "AI konsultant alomatlar, kasalliklar haqidagi umumiy ma'lumot, tahlil natijasi va klinika yoki shifokor tanlash bo'yicha yo'l ko'rsatadi. U shifokor qabulining o'rnini bosmaydi.",
-        "point1": "Alomatlar bo'yicha maslahat",
-        "point2": "Kasalliklar va tahlil haqida ma'lumot",
-        "point3": "Klinika yoki shifokor tanlash",
-        "note": "Tibbiy qaror uchun shifokorga murojaat qiling.",
+        "title": "Savol bering — keyingi qadam aniqroq bo'lsin",
+        "text": "AI konsultant alomatlar, umumiy tibbiy ma'lumot, tahlil natijasi va mos klinika tanlash bo'yicha yo'l-yo'riq beradi. U shifokor qabulining o'rnini bosmaydi.",
+        "point1": "Alomatlar bo'yicha dastlabki yo'nalish",
+        "point2": "Kasalliklar va tahlillar haqida tushuntirish",
+        "point3": "Mos klinika yoki shifokorni tanlashga yordam",
+        "note": "Yakuniy tibbiy qaror uchun shifokorga murojaat qiling.",
         "shot_alt": "ShifoYo'l ilovasidagi AI konsultant suhbati"
     },
     "about": {
@@ -158,11 +158,11 @@
         "description": "Biz bemorlar va klinikalarni birlashtiradigan yagona ekotizim yaratdik, bu tibbiy xizmatni hamma uchun qulay va ochiq qiladi",
         "benefit1": {
             "title": "Bemorlar uchun",
-            "description": "Eslatmalar, uchrashuvlar va klinikalarni qidirish bitta ilovada"
+            "description": "Qidiruv, yozilish va eslatmalar — kundalik sog'liq ishlari bitta joyda"
         },
         "benefit2": {
             "title": "Klinikalar uchun",
-            "description": "Raqamli mavjudlik va yangi bemorlarni jalb qilish"
+            "description": "Onlayn profil orqali yangi bemorlarga ko'rinish va yozuvlarni qabul qilish"
         }
     },
     "features": {
@@ -289,36 +289,36 @@
         }
     },
     "benefits": {
-        "title": "Hamma uchun afzalliklar",
-        "subtitle": "ShifoYo'l bemorlar va klinikalar uchun qiymat yaratadi",
+        "title": "Hamma uchun foyda",
+        "subtitle": "Bemorlar uchun qulaylik, klinikalar uchun o'sish",
         "users": {
             "title": "Bemorlar uchun",
             "item1": {
-                "title": "Sog'liqni yaxshiroq boshqarish",
-                "description": "Dori-darmonlar va shifokor qabullari haqida unutmang"
+                "title": "Davolanishni unutmang",
+                "description": "Dori vaqti va shifokor qabuli uchun eslatmalar telefonga keladi"
             },
             "item2": {
-                "title": "Vaqtni tejash",
-                "description": "Qo'ng'iroqlar va navbatlarsiz onlayn yoziling"
+                "title": "Navbatsiz yoziling",
+                "description": "Qo'ng'iroq qilmasdan, o'zingizga qulay vaqtni tanlab onlayn yoziling"
             },
             "item3": {
-                "title": "Eng yaxshi tanlov",
-                "description": "Eng yaxshi narxlar va sharhlar bilan klinikalarni toping"
+                "title": "Aniqroq tanlov qiling",
+                "description": "Xizmatlar, narxlar va sharhlarni ko'rib, mos klinikani tanlang"
             }
         },
         "clinics": {
             "title": "Klinikalar uchun",
             "item1": {
-                "title": "Ko'proq bemorlar",
-                "description": "Platforma orqali yangi mijozlarni jalb qiling"
+                "title": "Yangi bemorlarga chiqing",
+                "description": "ShifoYo'l qidiruvida ko'rining va yangi murojaatlarni oling"
             },
             "item2": {
-                "title": "Raqamli mavjudlik",
-                "description": "Onlayn professional profil"
+                "title": "Onlayn yuzingizni yarating",
+                "description": "Xizmatlar, shifokorlar va aloqa ma'lumotlari bilan to'liq klinika profili"
             },
             "item3": {
-                "title": "Qulay boshqaruv",
-                "description": "Yozuvlarni avtomatlashtirish va analitika"
+                "title": "Yozuvlarni tartibga soling",
+                "description": "Onlayn yozilishlar va asosiy analitika bitta boshqaruv panelida"
             }
         }
     },
@@ -396,22 +396,22 @@
     "how": {
         "eyebrow": "Qanday ishlaydi",
         "title": "To'rt oddiy qadam",
-        "subtitle": "Klinikani qidirishdan ilovadagi yozilishgacha.",
+        "subtitle": "Qidiruvdan boshlab qabulga yozilishgacha — hammasi tushunarli ketma-ketlikda.",
         "step1": {
-            "title": "Klinikani qidiring",
-            "text": "Shu sahifadagi klinikalarni ko'ring yoki ilovada qidiruvni oching."
+            "title": "Klinikani toping",
+            "text": "Kerakli yo'nalish bo'yicha klinikalarni saytda yoki ilovada qidiring."
         },
         "step2": {
-            "title": "Mavjud ma'lumotni ko'rib chiqing",
-            "text": "Klinika haqidagi ma'lumotlar, xizmatlar va klinika ko'rsatgan narxlar bilan tanishing."
+            "title": "Ma'lumotni tekshiring",
+            "text": "Xizmatlar, shifokorlar va klinika ko'rsatgan narxlarni solishtiring."
         },
         "step3": {
-            "title": "Mos variantni tanlang",
-            "text": "Ko'rganlaringizni solishtiring va o'zingizga mos klinikani tanlang."
+            "title": "O'zingizga mosini tanlang",
+            "text": "Joylashuv, narx va sharhlarga qarab eng qulay klinikani belgilang."
         },
         "step4": {
-            "title": "Ilovadagi yozilishda davom eting",
-            "text": "ShifoYo'l ilovasini App Store yoki Google Play orqali oching va qabulni shu yerda yakunlang."
+            "title": "Ilovada yozilishni yakunlang",
+            "text": "ShifoYo'lni App Store yoki Google Playdan oching va qabulni bir necha daqiqada band qiling."
         }
     },
     "faq": {
