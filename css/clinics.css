@@ -1,0 +1,299 @@
+body.clinics-page { background: var(--bg); }
+
+.clinics-hero {
+    position: relative;
+    padding: 36px 0 28px;
+    overflow: clip;
+}
+.clinics-hero-grid {
+    display: grid;
+    gap: 28px;
+    align-items: center;
+}
+.clinics-hero h1 {
+    margin: 0 0 14px;
+    font-size: clamp(2.2rem, 5vw, 4.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+}
+.clinics-hero .lead { max-width: 38rem; font-size: 1.12rem; }
+.clinics-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+.clinics-stage {
+    position: relative;
+    min-height: 460px;
+}
+.clinics-photo {
+    margin: 0;
+    height: 520px;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+.clinics-photo img {
+    width: 100%;
+    height: 118%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+}
+.clinics-logo-chip {
+    position: absolute;
+    z-index: 3;
+    top: 18px;
+    left: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px 8px 8px;
+    border-radius: 18px;
+    background: var(--glass);
+    border: 1px solid var(--glass-line);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    font-weight: 800;
+}
+.clinics-logo-chip img { width: 36px; height: 36px; }
+.clinics-hero-phone {
+    position: absolute;
+    z-index: 2;
+    right: 7%;
+    top: 28px;
+    width: min(240px, 46%);
+}
+.clinics-doctor-card {
+    position: absolute;
+    z-index: 3;
+    left: 7%;
+    bottom: 22px;
+    width: min(210px, 42%);
+    margin: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 3px solid #fff;
+}
+.clinics-doctor-card img { display: block; width: 100%; height: 168px; object-fit: cover; object-position: center 18%; }
+html.motion .clinics-hero-phone { animation: benefit-float 7.5s ease-in-out infinite; }
+html.motion .clinics-doctor-card { animation: benefit-float 6.5s ease-in-out infinite; animation-delay: -2s; }
+
+.wow-head { text-align: left; }
+.wow-track { position: relative; }
+.wow-sticky { display: grid; gap: 18px; }
+.wow-scene {
+    display: grid;
+    gap: 18px;
+    padding: 8px 0 28px;
+}
+.wow-visual {
+    position: relative;
+    min-height: 280px;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--accent-soft);
+    box-shadow: var(--shadow);
+}
+.wow-visual img.cover {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    object-fit: cover;
+    display: block;
+}
+.wow-kicker {
+    margin: 0 0 8px;
+    color: var(--accent-text);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.wow-scene h3 { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -0.04em; }
+.wow-scene p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+.wow-mark {
+    min-height: 320px;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(320px 180px at 50% 40%, rgba(23, 105, 255, 0.18), transparent 70%),
+        var(--accent-soft);
+}
+.wow-mark img { width: min(180px, 46%); height: auto; }
+.wow-phone {
+    width: min(220px, 58%);
+    margin: 28px auto;
+}
+.wow-phone .hero-phone-shell { width: 100%; }
+.scatter {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+.scatter span {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: rgba(255,255,255,.92);
+    box-shadow: var(--shadow);
+}
+.scatter svg { width: 28px; height: 28px; fill: none; stroke: #0b3d91; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.scatter span:nth-child(1) { transform: translateY(-28px); }
+.scatter span:nth-child(3) { transform: translateY(22px); }
+.wow-dots {
+    display: none;
+    gap: 8px;
+    margin-top: 12px;
+}
+.wow-dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 99px;
+    background: var(--line);
+}
+.wow-dots button.is-on { width: 22px; background: var(--accent); }
+
+.shot-row, .flow-stage { display: grid; gap: 16px; }
+.shot {
+    margin: 0;
+}
+.shot .hero-phone-shell { width: min(280px, 100%); margin: 0 auto; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { margin-top: 10px; color: var(--muted); font-size: 0.92rem; text-align: center; }
+
+.flow-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 18px;
+    padding: 0;
+    list-style: none;
+}
+.flow-tabs button {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 10px 14px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.flow-tabs button.is-on {
+    background: var(--accent);
+    color: #fff;
+    border-color: transparent;
+}
+.flow-stage { min-height: 420px; }
+.flow-stage .shot { display: none; }
+.flow-stage .shot.is-on { display: block; }
+
+.b2b-benefits { display: grid; gap: 16px; }
+.b2b-benefit {
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.b2b-benefit .media {
+    position: relative;
+    min-height: 220px;
+    background: var(--accent-soft);
+}
+.b2b-benefit .media img.cover {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+}
+.b2b-benefit .float-shot {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: min(150px, 42%);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+}
+.b2b-benefit .float-shot img { display: block; width: 100%; height: auto; }
+.b2b-benefit .copy { padding: 18px 18px 20px; }
+.b2b-benefit h3 { margin: 8px 0; font-size: 1.25rem; }
+.b2b-benefit p { margin: 0; color: var(--muted); }
+.b2b-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: var(--accent-soft);
+}
+.b2b-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.clinics-page .plans { margin-top: 8px; }
+.clinics-note { margin-top: 18px; }
+
+@media (min-width: 900px) and (max-width: 1180px) {
+    .clinics-photo { height: 500px; }
+    .clinics-hero-phone { width: 176px; right: 16px; top: 52px; }
+    .clinics-doctor-card { width: 156px; left: 16px; bottom: 16px; }
+    .clinics-doctor-card img { height: 116px; }
+}
+@media (min-width: 900px) {
+    .clinics-hero-grid { grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr); gap: 40px; }
+    .wow-track { height: 460vh; }
+    .wow-sticky {
+        position: sticky;
+        top: 92px;
+        height: calc(100vh - 120px);
+        align-items: center;
+    }
+    .wow-scene {
+        display: none;
+        grid-template-columns: minmax(0, 0.85fr) minmax(280px, 1.05fr);
+        gap: 36px;
+        align-items: center;
+        padding: 0;
+    }
+    .wow-scene.is-on { display: grid; }
+    .wow-dots { display: flex; }
+    .shot-row { grid-template-columns: 1fr 1fr; align-items: start; }
+    .b2b-benefits { grid-template-columns: 1fr 1fr; }
+    .flow-stage { min-height: 560px; }
+}
+@media (max-width: 899px) {
+    .wow-scene { display: grid !important; }
+    .clinics-photo { height: 540px; }
+    .clinics-hero-phone { width: 138px; top: 62px; right: 14px; }
+    .clinics-doctor-card { width: 146px; left: 14px; bottom: 14px; }
+    .clinics-doctor-card img { height: 112px; }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+    .clinics-photo { height: 620px; }
+    .clinics-hero-phone { width: 210px; top: 36px; right: 28px; }
+    .clinics-doctor-card { width: 200px; left: 24px; bottom: 24px; }
+    .clinics-doctor-card img { height: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wow-track { height: auto !important; }
+    .wow-sticky { position: static !important; height: auto !important; }
+    .wow-scene { display: grid !important; }
+    html.motion .clinics-hero-phone,
+    html.motion .clinics-doctor-card { animation: none !important; }
+}

@@ -24,3 +24,13 @@
   from = "/admin/dashboard/"
   to = "/admin/dashboard.html"
   status = 200
+
+[[redirects]]
+  from = "/clinics"
+  to = "/clinics.html"
+  status = 200
+
+[[redirects]]
+  from = "/clinics/"
+  to = "/clinics.html"
+  status = 200

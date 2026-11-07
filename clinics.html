@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        (function () {
+            var theme = 'light';
+            try {
+                var stored = localStorage.getItem('theme');
+                if (stored === 'light' || stored === 'dark') theme = stored;
+            } catch (e) {}
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.style.colorScheme = theme;
+            try {
+                if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    document.documentElement.classList.add('motion');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <title>ShifoYo'l — Klinikalar uchun</title>
+    <meta name="description" content="Klinikangiz, xizmatlaringiz va shifokorlaringiz haqidagi ma'lumotni ShifoYo'l orqali bemorlarga taqdim eting.">
+    <link rel="canonical" href="https://shifoyol.uz/clinics">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://shifoyol.uz/clinics">
+    <meta property="og:title" content="ShifoYo'l — Klinikalar uchun">
+    <meta property="og:description" content="Klinikangiz, xizmatlaringiz va shifokorlaringiz haqidagi ma'lumotni bemorlarga taqdim eting.">
+    <meta property="og:image" content="https://shifoyol.uz/images/benefit-interior.jpg">
+    <meta property="og:site_name" content="ShifoYo'l">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" type="image/x-icon" href="public/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/site.css?v=35">
+    <link rel="stylesheet" href="css/clinics.css?v=37">
+</head>
+<body class="clinics-page">
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+    <a class="skip-link" href="#content" data-i18n="nav.skip">Asosiy kontentga o'tish</a>
+    <header class="site-header" id="navbar">
+        <div class="wrap header-bar">
+            <a href="index.html" class="logo logo-text">
+                <img src="images/2026-02-06_18.13.05-removebg-preview.png" alt="" width="36" height="36">
+                <span>ShifoYo'l</span>
+            </a>
+            <nav class="desktop-nav" data-i18n-aria="nav.primary" aria-label="Asosiy">
+                <a href="index.html" data-i18n="b2bpage.navPatients">Bemorlar uchun</a>
+                <a href="#wow" data-i18n="b2bpage.navStory">Qanday ishlaydi</a>
+                <a href="#doctors" data-i18n="b2bpage.navDoctors">Shifokorlar</a>
+                <a href="#booking" data-i18n="b2bpage.navBooking">Qabul</a>
+                <a href="#pricing" data-i18n="nav.pricing">Narxlar</a>
+                <a href="#faq" data-i18n="nav.faq">Savollar</a>
+            </nav>
+            <div class="nav-actions">
+                <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
+                    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"/></svg>
+                    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>
+                    <span class="sr-only" data-theme-label data-i18n="theme.toDark">Tungi mavzuga o'tish</span>
+                </button>
+                <div class="language-switcher" role="group" data-i18n-aria="nav.language" aria-label="Til">
+                    <button type="button" data-lang="uz" aria-label="O'zbek">UZ</button>
+                    <button type="button" data-lang="ru" aria-label="Русский">RU</button>
+                    <button type="button" data-lang="en" aria-label="English">EN</button>
+                </div>
+                <a href="https://t.me/shifoyol_contact_bot" class="btn btn-primary header-cta clinic-register" data-i18n="nav.cta">Klinikani ro'yxatdan o'tkazish</a>
+                <button type="button" id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="mobileMenu" data-i18n-aria="nav.menu" aria-label="Menyu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="mobile-panel" hidden>
+            <a href="index.html" data-i18n="b2bpage.navPatients">Bemorlar uchun</a>
+            <a href="#wow" data-i18n="b2bpage.navStory">Qanday ishlaydi</a>
+            <a href="#doctors" data-i18n="b2bpage.navDoctors">Shifokorlar</a>
+            <a href="#booking" data-i18n="b2bpage.navBooking">Qabul</a>
+            <a href="#pricing" data-i18n="nav.pricing">Narxlar</a>
+            <a href="#faq" data-i18n="nav.faq">Savollar</a>
+            <a href="https://t.me/shifoyol_contact_bot" class="btn btn-primary clinic-register" data-i18n="nav.cta">Klinikani ro'yxatdan o'tkazish</a>
+        </div>
+    </header>
+
+    <main id="content">
+        <section class="clinics-hero" aria-labelledby="clinicHeroTitle">
+            <div class="wrap clinics-hero-grid">
+                <div>
+                    <p class="eyebrow" data-i18n="b2bpage.eyebrow">Klinikalar uchun</p>
+                    <h1 id="clinicHeroTitle" data-i18n="b2bpage.hero.title">Klinikangizni minglab potensial bemorlarga taniting.</h1>
+                    <p class="lead" data-i18n="b2bpage.hero.lead">ShifoYo'l orqali klinikangiz, xizmatlaringiz va shifokorlaringiz haqida ma'lumotni bemorlarga taqdim eting.</p>
+                    <div class="clinics-actions">
+                        <a class="btn btn-primary clinic-register" href="https://t.me/shifoyol_contact_bot" data-i18n="b2bpage.hero.cta">Klinikani ro'yxatdan o'tkazish</a>
+                        <a class="btn btn-secondary" href="#wow" data-i18n="b2bpage.hero.secondary">Qanday ishlashini ko'rish</a>
+                    </div>
+                </div>
+                <div class="clinics-stage">
+                    <figure class="clinics-photo">
+                        <img src="images/benefit-interior.jpg" width="1400" height="936" alt="Yorug' xususiy klinika xonasi" data-i18n-alt="benefits.scene.interiorAlt" data-story-parallax>
+                    </figure>
+                    <div class="clinics-logo-chip">
+                        <img src="images/2026-02-06_18.13.05-removebg-preview.png" alt="" width="36" height="36">
+                        <span>ShifoYo'l</span>
+                    </div>
+                    <div class="clinics-hero-phone">
+                        <div class="hero-phone-shell"><div class="hero-phone-screen">
+                            <img src="images/app-clinic-map.jpg" width="471" height="1024" alt="ShifoYo'l xaritasida klinikalar ro'yxati" data-i18n-alt="b2bpage.alt.map">
+                        </div></div>
+                    </div>
+                    <figure class="clinics-doctor-card">
+                        <img src="images/benefit-doctor.jpg" width="1400" height="933" alt="Oq xalatdagi shifokor" data-i18n-alt="benefits.scene.doctorAlt">
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="wow" aria-labelledby="wowTitle">
+            <div class="wrap wow-head">
+                <p class="eyebrow" data-i18n="b2bpage.wow.eyebrow">Bemor tajribasi</p>
+                <h2 id="wowTitle" data-i18n="b2bpage.wow.title">Klinikangiz bemorlar uchun qanchalik qulay?</h2>
+            </div>
+            <div class="wow-track" id="wowTrack">
+                <div class="wrap wow-sticky">
+                    <article class="wow-scene is-on" data-wow="1">
+                        <div>
+                            <p class="wow-kicker">01</p>
+                            <h3 data-i18n="b2bpage.wow.s1.title">Bemor klinika qidiradi</h3>
+                            <p data-i18n="b2bpage.wow.s1.text">Kerakli joyni topish uchun odam bir nechta manbani ochadi.</p>
+                        </div>
+                        <div class="wow-visual"><img class="cover" src="images/benefit-building.jpg" alt="" width="1400" height="1867"></div>
+                    </article>
+                    <article class="wow-scene" data-wow="2">
+                        <div>
+                            <p class="wow-kicker">02</p>
+                            <h3 data-i18n="b2bpage.wow.s2.title">Ma'lumot tarqoq</h3>
+                            <p data-i18n="b2bpage.wow.s2.text">Narxni bilish va shifokorni topish uchun qo'ng'iroqlar va alohida sahifalar kerak bo'ladi.</p>
+                        </div>
+                        <div class="wow-visual">
+                            <img class="cover" src="images/benefit-patient.jpg" alt="" width="1400" height="933" style="object-position:center 40%">
+                            <div class="scatter" aria-hidden="true">
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M3 12h18M12 4c2.5 2.4 3.5 5 3.5 8s-1 5.6-3.5 8c-2.5-2.4-3.5-5-3.5-8s1-5.6 3.5-8z"/></svg></span>
+                                <span><svg viewBox="0 0 24 24"><path d="M7 3h4l1 4-2 1a12 12 0 0 0 6 6l1-2 4 1v4a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2z"/></svg></span>
+                                <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg></span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="wow-scene" data-wow="3">
+                        <div>
+                            <p class="wow-kicker">03</p>
+                            <h3 data-i18n="b2bpage.wow.s3.title">ShifoYo'l ochiladi</h3>
+                            <p data-i18n="b2bpage.wow.s3.text">Qidiruv bitta ilovaga yig'iladi.</p>
+                        </div>
+                        <div class="wow-visual wow-mark"><img src="images/2026-02-06_18.13.05-removebg-preview.png" alt="ShifoYo'l" width="180" height="180"></div>
+                    </article>
+                    <article class="wow-scene" data-wow="4">
+                        <div>
+                            <p class="wow-kicker">04</p>
+                            <h3 data-i18n="b2bpage.wow.s4.title">Ilova bemor qo'lida</h3>
+                            <p data-i18n="b2bpage.wow.s4.text">Bosh sahifadan klinika, xarita va qabul ochiladi.</p>
+                        </div>
+                        <div class="wow-visual">
+                            <div class="wow-phone"><div class="hero-phone-shell"><div class="hero-phone-screen"><img src="images/shifoyol-app-home.png" width="473" height="1024" alt="" data-i18n-alt="showcase.shot_alt"></div></div></div>
+                        </div>
+                    </article>
+                    <article class="wow-scene" data-wow="5">
+                        <div>
+                            <p class="wow-kicker">05</p>
+                            <h3 data-i18n="b2bpage.wow.s5.title">Klinika ro'yxatda</h3>
+                            <p data-i18n="b2bpage.wow.s5.text">Bemor xaritada klinikani ko'radi va uning sahifasiga o'tadi.</p>
+                        </div>
+                        <div class="wow-visual">
+                            <div class="wow-phone"><div class="hero-phone-shell"><div class="hero-phone-screen"><img src="images/app-clinic-map.jpg" width="471" height="1024" alt="" data-i18n-alt="b2bpage.alt.map"></div></div></div>
+                        </div>
+                    </article>
+                    <article class="wow-scene" data-wow="6">
+                        <div>
+                            <p class="wow-kicker">06</p>
+                            <h3 data-i18n="b2bpage.wow.s6.title">Mavjud qabul ochiladi</h3>
+                            <p data-i18n="b2bpage.wow.s6.text">Xizmat, narx oralig'i va shifokor ko'rinadi. Yozilish ilovadagi mavjud qadamlar bilan davom etadi.</p>
+                        </div>
+                        <div class="wow-visual">
+                            <div class="wow-phone"><div class="hero-phone-shell"><div class="hero-phone-screen"><img src="images/app-booking-confirm.jpg" width="471" height="1024" alt="" data-i18n-alt="b2bpage.alt.booking"></div></div></div>
+                        </div>
+                    </article>
+                    <div class="wow-dots" aria-hidden="true">
+                        <button type="button" tabindex="-1" data-wow-dot class="is-on"></button>
+                        <button type="button" tabindex="-1" data-wow-dot></button>
+                        <button type="button" tabindex="-1" data-wow-dot></button>
+                        <button type="button" tabindex="-1" data-wow-dot></button>
+                        <button type="button" tabindex="-1" data-wow-dot></button>
+                        <button type="button" tabindex="-1" data-wow-dot></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section band" id="appear" aria-labelledby="appearTitle">
+            <div class="wrap">
+                <header class="section-head">
+                    <p class="eyebrow" data-i18n="b2bpage.appear.eyebrow">Ilovadagi ko'rinish</p>
+                    <h2 id="appearTitle" data-i18n="b2bpage.appear.title">Bemor klinikangizni shu yerda ko'radi</h2>
+                    <p class="lead" data-i18n="b2bpage.appear.lead">Xaritada klinika nomi va manzil turi chiqadi. Qabul ekranida xizmat, narx oralig'i va shifokor ko'rinadi. Bu haqiqiy ilova ekranlari.</p>
+                </header>
+                <div class="shot-row">
+                    <figure class="shot">
+                        <div class="hero-phone-shell"><div class="hero-phone-screen">
+                            <img src="images/app-clinic-map.jpg" width="471" height="1024" alt="ShifoYo'l xaritasida klinikalar" data-i18n-alt="b2bpage.alt.map">
+                        </div></div>
+                        <figcaption data-i18n="b2bpage.appear.capMap">Xarita va klinika ro'yxati</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <div class="hero-phone-shell"><div class="hero-phone-screen">
+                            <img src="images/app-booking-confirm.jpg" width="471" height="1024" alt="Xizmat, narx va shifokor ko'rsatilgan qabul ekrani" data-i18n-alt="b2bpage.alt.booking">
+                        </div></div>
+                        <figcaption data-i18n="b2bpage.appear.capVisit">Xizmat, narx oralig'i va shifokor</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="doctors" aria-labelledby="doctorsTitle">
+            <div class="wrap shot-row">
+                <div>
+                    <p class="eyebrow" data-i18n="b2bpage.doctors.eyebrow">Mutaxassislar</p>
+                    <h2 id="doctorsTitle" data-i18n="b2bpage.doctors.title">Shifokorlaringizni bemorlarga taniting.</h2>
+                    <p class="lead" data-i18n="b2bpage.doctors.lead">Qabul ekranida bemor shifokor ismi va mutaxassisligini ko'radi.</p>
+                </div>
+                <figure class="shot">
+                    <div class="hero-phone-shell"><div class="hero-phone-screen">
+                        <img src="images/app-booking-confirm.jpg" width="471" height="1024" alt="" data-i18n-alt="b2bpage.alt.booking">
+                    </div></div>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section band" id="booking" aria-labelledby="bookingTitle">
+            <div class="wrap">
+                <header class="section-head">
+                    <p class="eyebrow" data-i18n="b2bpage.booking.eyebrow">Qabul</p>
+                    <h2 id="bookingTitle" data-i18n="b2bpage.booking.title">Qabulga yozilish endi qulayroq.</h2>
+                    <p class="lead" data-i18n="b2bpage.booking.lead">Ilovadagi haqiqiy qadamlar: vaqt tanlash, tasdiq, yozuvlar ro'yxati va elektron bilet.</p>
+                </header>
+                <div id="bookingFlow">
+                    <div class="flow-tabs" role="tablist">
+                        <button type="button" data-flow-tab="time" role="tab" aria-selected="true" data-i18n="b2bpage.booking.tabTime">Vaqt va tasdiq</button>
+                        <button type="button" data-flow-tab="list" role="tab" aria-selected="false" data-i18n="b2bpage.booking.tabList">Yozuvlar</button>
+                        <button type="button" data-flow-tab="ticket" role="tab" aria-selected="false" data-i18n="b2bpage.booking.tabTicket">Elektron bilet</button>
+                    </div>
+                    <div class="flow-stage">
+                        <figure class="shot is-on" data-flow="time">
+                            <div class="hero-phone-shell"><div class="hero-phone-screen"><img src="images/app-booking-confirm.jpg" width="471" height="1024" alt="" data-i18n-alt="b2bpage.alt.booking"></div></div>
+                        </figure>
+                        <figure class="shot" data-flow="list">
+                            <div class="hero-phone-shell"><div class="hero-phone-screen"><img src="images/app-appointments.jpg" width="471" height="1024" alt="" data-i18n-alt="b2bpage.alt.list"></div></div>
+                        </figure>
+                        <figure class="shot" data-flow="ticket">
+                            <div class="hero-phone-shell"><div class="hero-phone-screen"><img src="images/app-eticket.jpg" width="472" height="1024" alt="" data-i18n-alt="b2bpage.alt.ticket"></div></div>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="benefits" aria-labelledby="benefitTitle">
+            <div class="wrap">
+                <header class="section-head">
+                    <p class="eyebrow" data-i18n="b2bpage.benefits.eyebrow">Nima beradi</p>
+                    <h2 id="benefitTitle" data-i18n="b2bpage.benefits.title">Klinikangiz uchun to'rtta aniq natija</h2>
+                </header>
+                <div class="b2b-benefits">
+                    <article class="b2b-benefit reveal">
+                        <div class="media">
+                            <img class="cover" src="images/benefit-patient.jpg" alt="" width="1400" height="933">
+                            <div class="float-shot"><img src="images/app-clinic-map.jpg" alt="" width="471" height="1024"></div>
+                        </div>
+                        <div class="copy">
+                            <span class="b2b-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M4 19c.7-3 2.8-4.5 5-4.5S13.3 16 14 19"/><path d="M17 11v6M14 14h6"/></svg></span>
+                            <h3 data-i18n="b2bpage.benefits.b1.title">Yangi bemorlar</h3>
+                            <p data-i18n="b2bpage.benefits.b1.text">Bemorlar klinikangizni ilovadagi qidiruv va xaritada ko'radi.</p>
+                        </div>
+                    </article>
+                    <article class="b2b-benefit reveal">
+                        <div class="media">
+                            <img class="cover" src="images/benefit-interior.jpg" alt="" width="1400" height="936">
+                        </div>
+                        <div class="copy">
+                            <span class="b2b-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg></span>
+                            <h3 data-i18n="b2bpage.benefits.b2.title">Raqamli profil</h3>
+                            <p data-i18n="b2bpage.benefits.b2.text">Klinika nomi, joylashuv va asosiy ma'lumot bemor ko'radigan ro'yxatda turadi.</p>
+                        </div>
+                    </article>
+                    <article class="b2b-benefit reveal">
+                        <div class="media">
+                            <img class="cover" src="images/benefit-interior.jpg" alt="" width="1400" height="936" style="object-position:center 70%">
+                            <div class="float-shot"><img src="images/app-booking-confirm.jpg" alt="" width="471" height="1024"></div>
+                        </div>
+                        <div class="copy">
+                            <span class="b2b-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 7h12M6 12h12M6 17h8"/></svg></span>
+                            <h3 data-i18n="b2bpage.benefits.b3.title">Xizmatlar va narxlar</h3>
+                            <p data-i18n="b2bpage.benefits.b3.text">Klinikangiz ko'rsatgan xizmat va narx oralig'i qabul ekranida chiqadi.</p>
+                        </div>
+                    </article>
+                    <article class="b2b-benefit reveal">
+                        <div class="media">
+                            <img class="cover" src="images/benefit-doctor.jpg" alt="" width="1400" height="933" style="object-position:center 20%">
+                        </div>
+                        <div class="copy">
+                            <span class="b2b-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5.5 19c.8-3 3-4.5 6.5-4.5s5.7 1.5 6.5 4.5"/></svg></span>
+                            <h3 data-i18n="b2bpage.benefits.b4.title">Shifokorlar</h3>
+                            <p data-i18n="b2bpage.benefits.b4.text">Bemor mutaxassis ismi va yo'nalishini qabul ma'lumotida ko'radi.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section band" id="pricing" aria-labelledby="pricingHeading">
+            <div class="wrap">
+                <header class="section-head">
+                    <p class="eyebrow" data-i18n="roles.clinics.title">Klinikalar uchun</p>
+                    <h2 id="pricingHeading" data-i18n="pricing.title">Klinikalar uchun tariflar</h2>
+                    <p class="lead" data-i18n="pricing.subtitle">Klinikangizga mos keladigan tarifni tanlang</p>
+                </header>
+                <div class="plans">
+                    <article class="plan">
+                        <h3 data-i18n="pricing.starter.name">Starter</h3>
+                        <p data-i18n="pricing.starter.description">Kichik klinikalar uchun</p>
+                        <p class="price">$70 <span data-i18n="pricing.starter.period">/oyiga</span></p>
+                        <ul class="points">
+                            <li data-i18n="pricing.starter.feature1">Platformada klinika profili</li>
+                            <li data-i18n="pricing.starter.feature2">Onlayn yozilish tizimi</li>
+                            <li data-i18n="pricing.starter.feature3">Qidiruvda asosiy ko'rinish</li>
+                            <li data-i18n="pricing.starter.feature4">Email orqali qo'llab-quvvatlash</li>
+                            <li data-i18n="roles.clinics.starter.feature1">Klinika ro'yxati va login</li>
+                            <li data-i18n="roles.clinics.starter.feature2">Bemorlarning yozuvlarini qabul qilish</li>
+                            <li data-i18n="roles.clinics.starter.feature3">5 tagacha xizmat</li>
+                            <li data-i18n="roles.clinics.starter.feature4">1 filial</li>
+                            <li data-i18n="roles.clinics.starter.feature5">1 administrator</li>
+                            <li data-i18n="roles.clinics.starter.feature6">Analitika yo'q</li>
+                        </ul>
+                        <a class="btn btn-secondary clinic-register" href="https://t.me/shifoyol_contact_bot" data-i18n="pricing.starter.cta">Tarifni tanlash</a>
+                    </article>
+                    <article class="plan is-pro">
+                        <h3 data-i18n="pricing.pro.name">Pro</h3>
+                        <p data-i18n="pricing.pro.description">Faol klinikalar uchun</p>
+                        <p class="badge" data-i18n="pricing.pro.badge">Tavsiya etamiz</p>
+                        <p class="price">$100 <span data-i18n="pricing.pro.period">/oyiga</span></p>
+                        <p class="plan-group" data-i18n="roles.clinics.pro.subtitle">Starter + barcha qo'shimcha imkoniyatlar:</p>
+                        <ul class="points">
+                            <li data-i18n="pricing.pro.feature1">Qidiruvda top joylashuv</li>
+                            <li data-i18n="pricing.pro.feature2">Kengaytirilgan klinika profili</li>
+                            <li data-i18n="pricing.pro.feature3">Analitika va statistika</li>
+                            <li data-i18n="pricing.pro.feature4">Ustuvor qo'llab-quvvatlash</li>
+                            <li data-i18n="roles.clinics.pro.feature2">To'liq analitika paneli</li>
+                            <li data-i18n="roles.clinics.pro.feature3">Shifokorlar akkauntlari</li>
+                            <li data-i18n="roles.clinics.pro.feature4">Retseptlar yozish imkoniyati</li>
+                            <li data-i18n="roles.clinics.pro.feature5">Cheksiz filiallar</li>
+                            <li data-i18n="roles.clinics.pro.feature6">3 tagacha administrator</li>
+                        </ul>
+                        <a class="btn btn-primary clinic-register" href="https://t.me/shifoyol_contact_bot" data-i18n="pricing.pro.cta">Pro ni tanlash</a>
+                    </article>
+                </div>
+                <p class="note clinics-note" data-i18n="pricing.note">Barcha narxlar AQSH dollarida ko'rsatilgan. To'lov oylik.</p>
+            </div>
+        </section>
+
+        <section class="section" id="faq" aria-labelledby="faqHeading">
+            <div class="wrap">
+                <header class="section-head">
+                    <p class="eyebrow" data-i18n="faq.eyebrow">Savollar</p>
+                    <h2 id="faqHeading" data-i18n="b2bpage.faq.title">Klinikalar so'raydigan savollar</h2>
+                </header>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false"><span data-i18n="b2bpage.faq.q1.q">Klinikani qanday ro'yxatdan o'tkazaman?</span><span class="faq-icon" aria-hidden="true"></span></button>
+                        <div class="faq-panel"><div><p data-i18n="b2bpage.faq.q1.a">«Klinikani ro'yxatdan o'tkazish» tugmasini bosing, klinika nomi va telefon raqamini yuboring. Telegram orqali ham yozishingiz mumkin: @shifoyol_contact_bot.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false"><span data-i18n="b2bpage.faq.q2.q">Profilimda nima chiqadi?</span><span class="faq-icon" aria-hidden="true"></span></button>
+                        <div class="faq-panel"><div><p data-i18n="b2bpage.faq.q2.a">Bemorlar xaritada klinika nomi va joylashuv turini ko'radi. Qabul ekranida xizmat, narx va shifokor chiqadi.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false"><span data-i18n="b2bpage.faq.q3.q">Narxlarni kim ko'rsatadi?</span><span class="faq-icon" aria-hidden="true"></span></button>
+                        <div class="faq-panel"><div><p data-i18n="b2bpage.faq.q3.a">Xizmat va narxni klinika o'zi kiritadi. Ilovada bemor shu ma'lumotni ko'radi.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false"><span data-i18n="b2bpage.faq.q4.q">Shifokorlar qanday ko'rinadi?</span><span class="faq-icon" aria-hidden="true"></span></button>
+                        <div class="faq-panel"><div><p data-i18n="b2bpage.faq.q4.a">Qabul ma'lumotida shifokor ismi va mutaxassisligi chiqadi. Shifokor akkauntlari Pro tarifida bor.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false"><span data-i18n="b2bpage.faq.q5.q">Bemorlar klinikani qanday topadi?</span><span class="faq-icon" aria-hidden="true"></span></button>
+                        <div class="faq-panel"><div><p data-i18n="b2bpage.faq.q5.a">Ilovaning xarita va qidiruv ro'yxati orqali. Ro'yxatda klinika nomi va filial turi ko'rinadi.</p></div></div>
+                    </div>
+                    <div class="faq-item">
+                        <button type="button" class="faq-trigger" aria-expanded="false"><span data-i18n="b2bpage.faq.q6.q">Tariflar qancha?</span><span class="faq-icon" aria-hidden="true"></span></button>
+                        <div class="faq-panel"><div><p data-i18n="b2bpage.faq.q6.a">Starter — oyiga $70. Pro — oyiga $100. Pro da analitika, shifokor akkauntlari, retseptlar va cheksiz filiallar bor. Starterda analitika yo'q.</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section finale">
+            <div class="wrap">
+                <h2 data-i18n="b2bpage.final.title">Klinikangizni ShifoYo'lga qo'shing.</h2>
+                <p class="lead" data-i18n="b2bpage.final.lead">Ism va telefon kifoya. Jamoamiz Telegram orqali bog'lanadi.</p>
+                <a class="btn btn-primary clinic-register" href="https://t.me/shifoyol_contact_bot" data-i18n="nav.cta">Klinikani ro'yxatdan o'tkazish</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-meta">
+                <p data-i18n="footer.copyright">© 2026 ShifoYo'l. Barcha huquqlar himoyalangan.</p>
+                <div class="footer-links">
+                    <a href="index.html" data-i18n="b2bpage.navPatients">Bemorlar uchun</a>
+                    <a href="privacy.html" data-i18n="footer.privacy">Maxfiylik siyosati</a>
+                    <a href="terms.html" data-i18n="footer.terms">Foydalanish shartlari</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="registrationModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="registrationTitle" hidden>
+        <div class="modal-card">
+            <div class="modal-head">
+                <h2 id="registrationTitle" data-i18n="modal.title">Klinikani ro'yxatdan o'tkazish</h2>
+                <button type="button" id="closeRegistrationModal" class="icon-btn" data-i18n-aria="modal.close" aria-label="Yopish">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                </button>
+            </div>
+            <form id="clinicRegistrationForm">
+                <label class="field">
+                    <span data-i18n="modal.clinic_name">Klinika nomi</span>
+                    <input type="text" id="clinicName" name="clinicName" required autocomplete="organization" data-i18n-placeholder="modal.clinic_name" placeholder="Klinika nomi">
+                    <span class="field-error" id="clinicNameError" hidden data-i18n="modal.error.clinic_name">Klinika nomi kiritilishi shart</span>
+                </label>
+                <label class="field">
+                    <span data-i18n="modal.phone">Telefon raqami</span>
+                    <input type="tel" id="clinicPhone" name="phoneNumber" required autocomplete="tel" placeholder="+998901234567">
+                    <span class="field-error" id="clinicPhoneError" hidden data-i18n="modal.error.phone">To'g'ri telefon raqamini kiriting</span>
+                </label>
+                <button type="submit" class="btn btn-primary" data-i18n="modal.submit">Ro'yxatdan o'tish</button>
+            </form>
+            <p class="fine"><span data-i18n="contact.info.telegram.label">Telegram</span>: <a href="https://t.me/shifoyol_contact_bot" target="_blank" rel="noopener noreferrer">@shifoyol_contact_bot</a></p>
+            <div id="successMessage" class="success" hidden><p data-i18n="modal.success">Ro'yxatdan o'tish muvaffaqiyatli yakunlandi!</p></div>
+        </div>
+    </div>
+
+    <script src="js/api-config.js"></script>
+    <script src="js/main.js?v=35"></script>
+    <script src="js/clinics.js?v=35"></script>
+</body>
+</html>

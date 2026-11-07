@@ -2,3 +2,5 @@
 /admin/login.html     /admin/               301
 /admin/dashboard      /admin/dashboard.html 200
 /admin/dashboard/     /admin/dashboard.html 200
+/clinics              /clinics.html         200
+/clinics/             /clinics.html         200

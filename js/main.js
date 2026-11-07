@@ -20,7 +20,7 @@ function t(key, fallback) {
 async function setLanguage(lang) {
     let response;
     try {
-        response = await fetch(`locales/${lang}/translation.json`);
+        response = await fetch(`locales/${lang}/translation.json?v=35`);
         if (!response.ok) throw new Error('missing locale');
     } catch {
         if (lang !== 'uz') switchLanguage('uz');
@@ -30,6 +30,10 @@ async function setLanguage(lang) {
     currentTranslations = translations;
 
     applyTranslations(translations);
+    if (document.body.classList.contains('clinics-page')) {
+        const pageTitle = getNestedTranslation(translations, 'b2bpage.metaTitle');
+        if (pageTitle) document.title = pageTitle;
+    }
     syncThemeToggle();
     if (clinicCache.length) paintClinics();
 
@@ -202,6 +206,18 @@ function updateHeroScroll() {
     phone.style.setProperty('--lift', `${(progress * -18).toFixed(1)}px`);
 }
 
+function updateStoryParallax() {
+    if (reduceMotion) return;
+    document.querySelectorAll('[data-story-parallax]').forEach(node => {
+        const rect = node.getBoundingClientRect();
+        const view = window.innerHeight || 1;
+        if (rect.bottom < -40 || rect.top > view + 40) return;
+        const progress = (rect.top + rect.height * 0.5 - view * 0.5) / view;
+        const shift = Math.max(-16, Math.min(16, progress * -22));
+        node.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+    });
+}
+
 function updateParallax() {
     if (reduceMotion || !finePointer) return;
     document.querySelectorAll('[data-parallax]').forEach(layer => {
@@ -327,6 +343,7 @@ function setClinicsVisible(visible) {
     const section = document.getElementById('clinics');
     if (section) section.hidden = !visible;
     document.querySelectorAll('a[href="#clinics"]').forEach(link => {
+        if (link.id === 'details-button') return;
         link.hidden = !visible;
     });
 }
@@ -604,6 +621,7 @@ function bindStory() {
             if (on) link.setAttribute('aria-current', 'true');
             else link.removeAttribute('aria-current');
         });
+        beats.forEach(beat => beat.classList.toggle('is-active', beat.id === id));
         const beat = document.getElementById(id);
         if (beat?.dataset.shot) setShot(beat.dataset.shot);
     };
@@ -651,6 +669,41 @@ function bindStory() {
     });
     window.addEventListener('scroll', syncStory, { passive: true });
     window.addEventListener('resize', syncStory);
+}
+
+function bindHow() {
+    const stage = document.getElementById('howStage');
+    if (!stage) return;
+    const steps = [...stage.querySelectorAll('.how-step')];
+    let holdUntil = 0;
+    const setStep = (value) => {
+        const next = String(value);
+        stage.classList.remove('is-1', 'is-2', 'is-3', 'is-4');
+        stage.classList.add(`is-${next}`);
+        steps.forEach(step => {
+            const on = step.dataset.how === next;
+            step.classList.toggle('is-active', on);
+            if (on) step.setAttribute('aria-current', 'step');
+            else step.removeAttribute('aria-current');
+        });
+    };
+    steps.forEach(step => {
+        step.addEventListener('click', () => {
+            holdUntil = Date.now() + 1600;
+            setStep(step.dataset.how);
+        });
+    });
+    if (reduceMotion) return;
+    const onScroll = () => {
+        if (Date.now() < holdUntil) return;
+        const rect = stage.getBoundingClientRect();
+        if (rect.bottom < 80 || rect.top > window.innerHeight - 80) return;
+        const span = Math.max(rect.height - window.innerHeight * 0.35, 1);
+        const passed = Math.min(0.999, Math.max(0, (window.innerHeight * 0.42 - rect.top) / span));
+        setStep(Math.floor(passed * steps.length) + 1);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
 }
 
 function bindBenefitsReveal() {
@@ -790,6 +843,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 updateScrollProgress();
                 updateShowcaseDrift();
                 updateStageTilt();
+                updateStoryParallax();
                 ticking = false;
             });
         };
@@ -909,6 +963,7 @@ document.addEventListener('DOMContentLoaded', () => {
     bindCursorLight();
     bindTheme();
     bindStory();
+    bindHow();
     bindClinicSlider();
 
     if (finePointer) {
@@ -928,10 +983,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Add click listener for details button tracking
     const detailsButton = document.getElementById('details-button');
     if (detailsButton) {
-        detailsButton.addEventListener('click', () => {
+        detailsButton.addEventListener('click', (event) => {
             if (typeof amplitude !== 'undefined') {
                 amplitude.track('clicked_details_button');
             }
+            const clinics = document.getElementById('clinics');
+            if (!clinics || !clinics.hidden) return;
+            event.preventDefault();
+            document.getElementById('story')?.scrollIntoView({
+                behavior: reduceMotion ? 'auto' : 'smooth',
+                block: 'start'
+            });
         });
     }
 
