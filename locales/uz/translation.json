@@ -2,7 +2,7 @@
     "nav": {
         "features": "Imkoniyatlar",
         "clinics": "Klinikalar",
-        "pricing": "Narxlar",
+        "pricing": "Hamkorlik modeli",
         "benefits": "Afzalliklar",
         "contact": "Kontaktlar",
         "how": "Qanday ishlaydi",
@@ -210,35 +210,13 @@
         }
     },
     "pricing": {
-        "title": "Klinikalar uchun tariflar",
-        "subtitle": "Klinikangizga mos keladigan tarifni tanlang",
-        "starter": {
-            "name": "Starter",
-            "description": "Kichik klinikalar uchun",
-            "period": "/oyiga",
-            "feature1": "Platformada klinika profili",
-            "feature2": "Onlayn yozilish tizimi",
-            "feature3": "Qidiruvda asosiy ko'rinish",
-            "feature4": "Email orqali qo'llab-quvvatlash",
-            "cta": "Tarifni tanlash"
-        },
-        "pro": {
-            "name": "Pro",
-            "description": "Faol klinikalar uchun",
-            "period": "/oyiga",
-            "badge": "Tavsiya etamiz",
-            "feature1": "Qidiruvda top joylashuv",
-            "feature2": "Kengaytirilgan klinika profili",
-            "feature3": "Analitika va statistika",
-            "feature4": "Ustuvor qo'llab-quvvatlash",
-            "feature5": "Ko'proq bemorlar qamrovi",
-            "cta": "Pro ni tanlash"
-        },
-        "note": "Barcha narxlar AQSH dollarida ko'rsatilgan. To'lov oylik."
+        "title": "Hamkorlik modeli",
+        "subtitle": "Klinikalar ShifoYo‘l bilan natijaga asoslangan hamkorlik qiladi.",
+        "note": "ShifoYo‘l muvaffaqiyatli qabul yoki tranzaksiyalardan komissiya oladi. Shartlar klinika bilan kelishiladi."
     },
     "roles": {
         "title": "Foydalanuvchilar va imkoniyatlar",
-        "subtitle": "Platformadagi har bir rol uchun maxsus imkoniyatlar",
+        "subtitle": "Komissiya asosidagi hamkorlik",
         "patients": {
             "badge": "BEPUL",
             "title": "Bemorlar uchun",
@@ -272,32 +250,12 @@
         },
         "clinics": {
             "title": "Klinikalar uchun",
-            "subtitle": "2 pullik tarif",
-            "starter": {
-                "name": "Starter – $70/oy",
-                "feature1": "Klinika ro'yxati va login",
-                "feature2": "Bemorlarning yozuvlarini qabul qilish",
-                "feature3": "5 tagacha xizmat",
-                "feature4": "1 filial",
-                "feature5": "1 administrator",
-                "feature6": "Analitika yo'q"
-            },
-            "pro": {
-                "name": "Pro – $100/oy",
-                "badge": "ENG YAXSHI TANLOV",
-                "subtitle": "Starter + barcha qo'shimcha imkoniyatlar:",
-                "feature1": "Qidiruvda yuqori o'rin",
-                "feature2": "To'liq analitika paneli",
-                "feature3": "Shifokorlar akkauntlari",
-                "feature4": "Retseptlar yozish imkoniyati",
-                "feature5": "Cheksiz filiallar",
-                "feature6": "3 tagacha administrator"
-            },
-            "cta": "Klinikani ro'yxatdan o'tkazish"
+            "subtitle": "Komissiya asosidagi hamkorlik",
+            "cta": "Klinikani ulash"
         },
         "note": {
-            "title": "Muhim eslatma",
-            "description": "Bemorlar uchun barcha funksiyalar doim bepul bo'ladi. Klinikalar esa ro'yxatdan o'tgandan so'ng o'zlariga mos tarifni tanlashlari kerak. Funksiyalar avtomatik ravishda tanlangan tarifga qarab cheklanadi."
+            "title": "Hamkorlik shartlari",
+            "description": "ShifoYo‘l muvaffaqiyatli qabul yoki tranzaksiyalardan komissiya oladi. Shartlar klinika bilan kelishiladi."
         }
     },
     "benefits": {
@@ -330,7 +288,7 @@
             },
             "item3": {
                 "title": "Qabul va analitika",
-                "description": "Onlayn yozilish bor. Analitika Pro tarifida."
+                "description": "Onlayn yozuvlar va klinika ma’lumotlari bemorlarga qulay taqdim etiladi."
             }
         },
         "scene": {
@@ -379,7 +337,7 @@
         "title": "Sog'lig'ingiz uchun to'g'ri tanlovni qiling.",
         "description": "ShifoYo'l ilovasini yuklab oling va kerakli tibbiy xizmatlarni topishni osonlashtiring.",
         "button1": "Klinikani ro'yxatdan o'tkazish",
-        "button2": "Erta kirish huquqini olish"
+        "button2": "Ilovani yuklab olish"
     },
     "contact": {
         "title": "Biz bilan bog'laning",
@@ -469,14 +427,14 @@
     "faq": {
         "eyebrow": "Savollar",
         "title": "Ko'p so'raladigan savollar",
-        "subtitle": "Narxlar, ilova va klinika ro'yxati haqida.",
+        "subtitle": "Ilova va klinikalar bilan hamkorlik haqida.",
         "q1": {
             "q": "Bemorlar uchun ilova pullikmi?",
             "a": "Yo'q. Bemorlar ilovani bepul ishlatadi."
         },
         "q2": {
-            "q": "Klinikalar uchun tariflar qancha?",
-            "a": "Starter — oyiga $70, Pro — oyiga $100. Narxlar AQSH dollarida, to'lov oylik."
+            "q": "Komissiya shartlari qanday belgilanadi?",
+            "a": "ShifoYo‘l muvaffaqiyatli qabul yoki tranzaksiyalardan komissiya oladi. Shartlar klinika bilan hamkorlik boshlanishida kelishiladi."
         },
         "q3": {
             "q": "Qabulga qanday yozilaman?",
@@ -488,19 +446,19 @@
         },
         "q5": {
             "q": "Klinikani qanday ro'yxatdan o'tkazaman?",
-            "a": "«Klinikani ro'yxatdan o'tkazish» tugmasini bosing va klinika nomi bilan telefon raqamini yuboring. Telegram orqali ham yozishingiz mumkin: @shifoyol_contact_bot."
+            "a": "«Klinikani ro'yxatdan o'tkazish» tugmasini bosing va klinika nomi bilan telefon raqamini yuboring. Telegram orqali ham yozishingiz mumkin: @shifoyol_admin."
         },
         "q6": {
             "q": "Qo'llab-quvvatlash bilan qanday bog'lanaman?",
-            "a": "Email: shifo.yol@gmail.com, telefon: +998 94 167 10 80, Telegram: @shifoyol_contact_bot."
+            "a": "Email: shifo.yol@gmail.com, telefon: +998 94 167 10 80, Telegram bot: @shifoyol_contact_bot."
         },
         "q7": {
             "q": "AI konsultant shifokor o'rnini bosadimi?",
             "a": "Yo'q. U savolingizga dastlabki ma'lumot beradi: alomatlar, umumiy tushuntirish va klinika yoki shifokor tanlash. Tibbiy qaror uchun shifokorga boring."
         },
         "q8": {
-            "q": "Starter tarifida qanday cheklovlar bor?",
-            "a": "Starter — oyiga $70: klinika profili va login, bemor yozuvlari, 5 tagacha xizmat, 1 filial, 1 administrator, analitika yo'q. Pro — oyiga $100: analitika, shifokor akkauntlari, retseptlar, cheksiz filiallar va 3 tagacha administrator."
+            "q": "Komissiya shartlari qanday belgilanadi?",
+            "a": "ShifoYo‘l muvaffaqiyatli qabul yoki tranzaksiyalardan komissiya oladi. Shartlar klinika bilan hamkorlik boshlanishida kelishiladi."
         }
     },
     "footer": {
@@ -508,7 +466,7 @@
         "links": {
             "title": "Havolalar",
             "features": "Imkoniyatlar",
-            "pricing": "Narxlar",
+            "pricing": "Hamkorlik modeli",
             "benefits": "Afzalliklar",
             "contact": "Kontaktlar"
         },
@@ -578,8 +536,8 @@
         "s1_text": "ShifoYo'l bemorlar va klinikalarni bog'lovchi tibbiy platforma hisoblanadi. Xizmatlar orasida dori eslatmalari, onlayn klinikaga yozilish va klinikalarni qidirish mavjud. Biz xizmatlarni oldindan xabar berilmasdan yangilash huquqini saqlab qolamiz.",
         "s2_title": "Foydalanuvchi majburiyatlari",
         "s2_text": "Platformadan foydalanuvchilar to'g'ri va to'liq ma'lumot berishlari, boshqalarning ma'lumotlariga hurmat ko'rsatishlari va qonunlarga rioya qilishlari shart. Noqonuniy yoki zararli harakatlar taqiqlanadi.",
-        "s3_title": "Klinikalar uchun tariflar",
-        "s3_text": "Klinikalar uchun pullik tariflar qo'llanadi. Narxlar va imkoniyatlar platformada ko'rsatiladi. To'lov amalga oshirilgach, tanlangan davr uchun xizmatlar aktivlashtiriladi.",
+        "s3_title": "Hamkorlik shartlari",
+        "s3_text": "Klinikalar ShifoYo‘lga onlayn yozilish orqali kelgan muvaffaqiyatli qabullar yoki tranzaksiyalar uchun komissiya asosida hamkorlik qiladi. Shartlar klinika bilan oldindan kelishiladi.",
         "s4_title": "Javobgarlik cheklovi",
         "s4_text": "ShifoYo'l faqat platforma va yozilish tizimini taqdim etadi. Tibbiy maslahat yoki davolash vazifasini bajarmaydi. Har qanday sog'liq qarorlari uchun mutaxassis shifokorlarga murojaat qiling.",
         "s5_title": "O'zgarishlar",
@@ -592,7 +550,7 @@
         "lead": "Ma'lumot, xizmat, narx va shifokorlar — bemorlar klinikangizni shu yerda ko'radi.",
         "visibility": {
             "title": "Klinika haqida ma'lumot",
-            "text": "Klinikangiz haqida ma'lumot joylashtiring. Qidiruvdagi ko'rinish tanlangan tarifga bog'liq."
+            "text": "Klinika profili orqali bemorlar sizni topishi mumkin."
         },
         "patients": {
             "title": "Yangi bemorlar",
@@ -604,7 +562,7 @@
         },
         "doctors": {
             "title": "Shifokorlaringiz",
-            "text": "Shifokorlaringiz haqida ma'lumot bering. Shifokor akkauntlari Pro tarifida."
+            "text": "Shifokorlar va mutaxassisliklaringizni bemorlarga taniting."
         },
         "appointments": {
             "title": "Qabullar",
@@ -612,7 +570,7 @@
         },
         "analytics": {
             "title": "Analitika",
-            "text": "Analitika Pro tarifida bor. Starter tarifida analitika yo'q."
+            "text": "Klinikangiz haqidagi ma’lumotlarni bemorlarga taqdim eting."
         }
     },
     "b2bpage": {
@@ -706,7 +664,7 @@
             "title": "Klinikalar so'raydigan savollar",
             "q1": {
                 "q": "Klinikani qanday ro'yxatdan o'tkazaman?",
-                "a": "«Klinikani ro'yxatdan o'tkazish» tugmasini bosing, klinika nomi va telefon raqamini yuboring. Telegram orqali ham yozishingiz mumkin: @shifoyol_contact_bot."
+                "a": "«Klinikani ro'yxatdan o'tkazish» tugmasini bosing, klinika nomi va telefon raqamini yuboring. Telegram orqali ham yozishingiz mumkin: @shifoyol_admin."
             },
             "q2": {
                 "q": "Profilimda nima chiqadi?",
@@ -718,20 +676,129 @@
             },
             "q4": {
                 "q": "Shifokorlar qanday ko'rinadi?",
-                "a": "Qabul ma'lumotida shifokor ismi va mutaxassisligi chiqadi. Shifokor akkauntlari Pro tarifida bor."
+                "a": "Qabul ma’lumotida shifokor ismi va mutaxassisligi ko‘rinadi."
             },
             "q5": {
                 "q": "Bemorlar klinikani qanday topadi?",
                 "a": "Ilovaning xarita va qidiruv ro'yxati orqali. Ro'yxatda klinika nomi va filial turi ko'rinadi."
             },
             "q6": {
-                "q": "Tariflar qancha?",
-                "a": "Starter — oyiga $70. Pro — oyiga $100. Pro da analitika, shifokor akkauntlari, retseptlar va cheksiz filiallar bor. Starterda analitika yo'q."
+                "q": "Komissiya shartlari qanday belgilanadi?",
+                "a": "ShifoYo‘l muvaffaqiyatli qabul yoki tranzaksiyalardan komissiya oladi. Shartlar klinika bilan hamkorlik boshlanishida kelishiladi."
             }
         },
         "final": {
             "title": "Klinikangizni ShifoYo'lga qo'shing.",
             "lead": "Ism va telefon kifoya. Jamoamiz Telegram orqali bog'lanadi."
+        },
+        "pricing": {
+            "eyebrow": "Hamkorlik modeli",
+            "title": "Yangi bemorlar bilan birga o‘sing.",
+            "text": "ShifoYo‘l klinikangizni bemorlarga tanitadi va onlayn yozuvlarni qabul qilishga yordam beradi. Daromad modeli muvaffaqiyatli qabul yoki tranzaksiyalardan komissiyaga asoslanadi.",
+            "modelTitle": "Adolatli hamkorlik",
+            "modelText": "Komissiya shartlari hamkorlik boshlanishida klinika bilan kelishiladi.",
+            "point1": {
+                "title": "Ko‘rinish",
+                "text": "Klinika profili, xizmatlar, manzil va aloqa ma’lumotlari."
+            },
+            "point2": {
+                "title": "Yangi bemorlar",
+                "text": "Bemorlar sizni topib, qabulga ilovadan yozilishi mumkin."
+            },
+            "point3": {
+                "title": "Boshqaruv",
+                "text": "Shifokorlar va xizmatlaringiz haqidagi ma’lumotni bir joyda taqdim eting."
+            },
+            "cta": "Hamkorlikni boshlash"
+        }
+    },
+    "landing": {
+        "hero": {
+            "lead": "Klinikani toping, xizmatni solishtiring va qabulga ilovada yoziling."
+        },
+        "phones": {
+            "home": "ShifoYo‘l ilovasining bosh sahifasi",
+            "map": "ShifoYo‘l ilovasidagi klinikalar xaritasi",
+            "ai": "ShifoYo‘l ilovasidagi AI konsultant",
+            "book": "ShifoYo‘l ilovasida tasdiqlangan qabul"
+        },
+        "demo": {
+            "group": "Ilova ekranlari",
+            "home": "Bosh sahifa",
+            "map": "Xarita",
+            "ai": "AI",
+            "book": "Qabul"
+        },
+        "flow": {
+            "kicker": "Bemorlar uchun",
+            "title": "Toping. Tanlang. Yoziling.",
+            "text": "ShifoYo‘l bemorlarga klinika va shifokorni tez topishga yordam beradi.",
+            "s1": {
+                "title": "Toping",
+                "text": "Xarita va qidiruvda yaqin klinikalarni ko‘ring."
+            },
+            "s2": {
+                "title": "Tanlang",
+                "text": "Xizmat, narx va shifokorni solishtiring."
+            },
+            "s3": {
+                "title": "Yoziling",
+                "text": "Qabulni ilovada tasdiqlang va dori eslatmasini sozlang."
+            }
+        },
+        "follow": {
+            "caption": "Ulanib oling, kuzatib boring va yangiliklardan xabardor bo‘ling."
+        },
+        "audience": {
+            "patients": {
+                "title": "Bemorlar",
+                "text": "Ilova bepul: qidiruv, yozilish, eslatma va AI yo‘l-yo‘riq."
+            },
+            "clinics": {
+                "title": "Klinikalar",
+                "text": "Profilingiz, xizmatlaringiz va onlayn yozuvlar bemorlarga ko‘rinadi.",
+                "link": "Klinikalar uchun"
+            }
+        },
+        "overview": {
+            "kicker": "Bemorlar uchun",
+            "title": "Sog‘liq xizmatlari, aniq va qulay.",
+            "text": "Shifokor topishdan qabulga yozilishgacha — kerakli ma’lumotlar bir joyda.",
+            "point1": "Klinikalar, shifokorlar va xizmatlarni toping",
+            "point2": "Narxlar va bemorlar fikrlarini solishtiring",
+            "point3": "Ilovada qabulga yoziling va dori eslatmalarini sozlang",
+            "point4": "AI konsultantdan umumiy savollarga yo‘l-yo‘riq oling",
+            "cta": "Ilovani yuklab olish",
+            "aiAlt": "ShifoYo‘l AI konsultant ekrani",
+            "homeAlt": "ShifoYo‘l ilovasining bosh sahifasi"
+        },
+        "clinics": {
+            "kicker": "Klinikalar uchun",
+            "title": "Klinikangiz ko‘proq bemorlarga ko‘rinsin",
+            "text": "ShifoYo‘l klinikangizni yangi bemorlarga tanitishga va onlayn yozuvlarni qabul qilishga yordam beradi.",
+            "point1": "Klinikangiz, shifokorlaringiz va xizmatlaringiz onlayn tanitiladi",
+            "point2": "Ko‘proq potensial bemorlarga yetib borasiz",
+            "point3": "Bemorlarning onlayn yozuvlarini qabul qilasiz",
+            "point4": "Klinikangiz faoliyatini kengaytirish imkoniyatiga ega bo‘lasiz",
+            "point5": "Shifokorlar yozilgan qabullar haqida Telegram bot orqali xabarnoma va eslatmalar oladi",
+            "modelTitle": "Hamkorlik modeli",
+            "modelText": "ShifoYo‘l muvaffaqiyatli qabul yoki tranzaksiyalardan komissiya oladi. Shartlar klinika bilan hamkorlik boshlanishida kelishiladi.",
+            "cta": "Klinikani ulash",
+            "imageAlt": "Klinikada shifokor bemor bilan suhbatlashmoqda."
+        },
+        "faq": {
+            "modelQuestion": "Komissiya shartlari qanday belgilanadi?",
+            "modelAnswer": "ShifoYo‘l muvaffaqiyatli qabul yoki tranzaksiyalardan komissiya oladi. Shartlar klinika bilan hamkorlik boshlanishida kelishiladi."
+        },
+        "telegram": {
+            "aria": "Telegram orqali bog‘lanish",
+            "label": "Telegram"
+        },
+        "contact": {
+            "aria": "ShifoYo‘l bilan Telegram orqali bog‘lanish",
+            "label": "Bog‘lanish",
+            "hint": "Telegram bot",
+            "botLabel": "Telegram bot"
         }
     }
 }
