@@ -2847,6 +2847,17 @@ html.motion .brand-chip::before { animation: heart-pulse 2.8s ease-out infinite;
 .iphone-left,
 .iphone-right,
 .iphone-center { position: absolute; }
+.iphone-left,
+.iphone-right,
+.iphone-center {
+  transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    right 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease, filter 0.55s ease;
+}
 .iphone-center {
   z-index: 3;
   left: 50%;
@@ -2878,6 +2889,33 @@ html.motion .brand-chip::before { animation: heart-pulse 2.8s ease-out infinite;
 html.motion .iphone-center { animation: phone-bob 8s ease-in-out infinite; }
 html.motion .iphone-left { animation: phone-bob-soft 9s ease-in-out infinite; animation-delay: -1.8s; }
 html.motion .iphone-right { animation: phone-bob-soft 8.4s ease-in-out infinite; animation-delay: -3s; }
+/* Scroll focus: promote the side screens one at a time, keeping all three visible. */
+#heroPhone[data-scroll-focus="left"] .iphone-left,
+#heroPhone[data-scroll-focus="right"] .iphone-right {
+  z-index: 4;
+  left: 50%; right: auto; top: 3%;
+  width: 58%; max-width: 236px;
+  opacity: 1; filter: none;
+  transform: translate3d(-50%, 0, 0) rotateY(0) scale(1);
+}
+#heroPhone[data-scroll-focus="left"] .iphone-center,
+#heroPhone[data-scroll-focus="right"] .iphone-center {
+  z-index: 2;
+  left: auto; right: 1%; top: 15%;
+  width: 38%; max-width: 148px;
+  transform: translate3d(0, 0, -48px) rotateY(-14deg) scale(0.9);
+}
+#heroPhone[data-scroll-focus="left"] .iphone-right,
+#heroPhone[data-scroll-focus="right"] .iphone-left {
+  z-index: 1;
+  left: 1%; right: auto; top: 13%;
+  width: 36%; max-width: 140px;
+  opacity: 0.78; filter: saturate(0.86) brightness(0.94);
+  transform: translate3d(0, 0, -56px) rotateY(14deg) scale(0.88);
+}
+#heroPhone[data-scroll-focus="left"] .iphone-center { right: 1%; }
+#heroPhone[data-scroll-focus="right"] .iphone-center { left: 1%; right: auto; transform: translate3d(0, 0, -48px) rotateY(14deg) scale(0.9); }
+#heroPhone[data-scroll-focus="right"] .iphone-left { left: auto; right: 1%; transform: translate3d(0, 0, -56px) rotateY(-14deg) scale(0.88); }
 @keyframes phone-bob {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -8px; }
@@ -3196,7 +3234,25 @@ html[data-theme="dark"] .flow li { background: var(--surface); }
   .floating-contact {
     right: 12px;
     bottom: max(12px, env(safe-area-inset-bottom));
-    padding: 6px 12px 6px 6px;
+    width: 48px;
+    height: 48px;
+    justify-content: center;
+    padding: 4px;
+  }
+  .floating-contact img {
+    width: 34px;
+    height: 34px;
+  }
+  .floating-contact span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

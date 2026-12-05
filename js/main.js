@@ -204,6 +204,11 @@ function updateHeroScroll() {
     const view = window.innerHeight || 1;
     const progress = Math.min(1, Math.max(0, (view * 0.55 - rect.top) / (view * 0.85)));
     phone.style.setProperty('--lift', `${(progress * -6).toFixed(1)}px`);
+
+    // Bring each real app screen forward in turn as the hero moves through view.
+    const travel = Math.min(1, Math.max(0, (view * 0.82 - rect.top) / (view * 0.92)));
+    const focus = ['center', 'left', 'right', 'center'][Math.min(3, Math.floor(travel * 4))];
+    phone.dataset.scrollFocus = focus;
 }
 
 function updateStoryParallax() {
