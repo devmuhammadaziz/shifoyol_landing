@@ -1357,6 +1357,7 @@ html.motion .benefits-ready .benefit-reveal:not(.is-in) {
 .finale h2 { font-size: clamp(2.1rem, 4.2vw, 3.5rem); max-width: 16em; }
 .contact-grid {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 22px;
   margin-top: 36px;
 }
@@ -2384,6 +2385,43 @@ html.motion #story .problem-card.is-in {
   .btn { min-height: 48px; }
 }
 
+#benefits .benefits-intro {
+  margin-bottom: 40px;
+  max-width: 42rem;
+}
+#benefits .value-chip {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+#benefits .value-chip-clinic {
+  border-color: color-mix(in srgb, var(--accent) 22%, var(--line));
+  background: color-mix(in srgb, var(--surface) 88%, var(--accent) 12%);
+  font-weight: 600;
+}
+#benefits .patient-demo {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+#benefits .patient-demo .section-head {
+  margin-bottom: 20px;
+}
+#benefits .patient-demo h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+}
 #benefits .audience-clinics { margin-top: 72px; }
 #benefits .scene-grid {
   display: grid;
@@ -2506,6 +2544,84 @@ html.motion.has-reveal #benefits .scene-card.reveal.is-in:hover {
   color: var(--muted);
   font-size: 0.98rem;
   line-height: 1.45;
+}
+#benefits .scene-copy .scene-extra {
+  margin-top: 10px;
+  color: var(--accent-text);
+  font-weight: 650;
+}
+#benefits .clinic-benefits-footer {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  margin-top: clamp(28px, 5vw, 40px);
+  max-width: 44rem;
+}
+#benefits .clinic-benefits-footer .commission-note { margin: 0; }
+#benefits .clinic-benefits-footer .btn { min-height: 48px; }
+#benefits .clinic-support {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+}
+#benefits .clinic-support-label {
+  margin: 0 0 12px;
+  color: var(--accent-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#benefits .clinic-support-links {
+  display: grid;
+  gap: 10px;
+}
+@media (min-width: 640px) {
+  #benefits .clinic-support-links { grid-template-columns: 1fr 1fr; }
+}
+#benefits .clinic-support-link {
+  display: grid;
+  gap: 4px;
+  min-height: 64px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+#benefits .clinic-support-link span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+#benefits .clinic-support-link strong {
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+}
+#benefits .clinic-support-link:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+#benefits .scene-booking .scene-shot {
+  object-position: center top;
+}
+@media (min-width: 768px) {
+  #benefits .audience-clinics .scene-roster {
+    grid-column: 1 / -1;
+  }
+  #benefits .audience-clinics .scene-roster .scene-media-roster {
+    min-height: 320px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #benefits .clinic-support-link,
+  #benefits .clinic-support-link:hover { transition: none; transform: none; }
 }
 html.motion #benefits .scene-ui,
 html.motion #benefits .scene-prices .scene-ui-block {
@@ -2763,17 +2879,25 @@ html.motion #story .story-ui-tile { animation-delay: -1.4s; }
     translateY(var(--lift));
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.phone-cluster-solo {
+  width: min(300px, 78vw);
+  height: auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 28px;
+}
 .phone-cluster.is-tilting { transition-duration: 0.12s; }
 .brand-chip {
   position: absolute;
   z-index: 5;
-  left: 8%;
-  bottom: 2%;
-  width: 56px;
-  height: 56px;
+  left: 4%;
+  bottom: 0;
+  width: 72px;
+  height: 72px;
   display: grid;
   place-items: center;
-  border-radius: 18px;
+  border-radius: 22px;
   background: var(--glass);
   border: 1px solid var(--glass-line);
   backdrop-filter: blur(16px);
@@ -2783,13 +2907,46 @@ html.motion #story .story-ui-tile { animation-delay: -1.4s; }
 .brand-chip::before {
   content: "";
   position: absolute;
-  inset: -7px;
+  inset: -8px;
   border-radius: inherit;
   border: 1.5px solid color-mix(in srgb, var(--accent) 55%, transparent);
   opacity: 0;
   pointer-events: none;
 }
-.brand-chip img { width: 36px; height: 36px; object-fit: contain; }
+.brand-chip img {
+  position: relative;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+.brand-ecg {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  width: 118px;
+  height: 34px;
+  transform: translateX(-50%);
+  color: var(--ecg);
+  opacity: 0.9;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(90, 166, 255, 0.35));
+}
+.brand-ecg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.brand-ecg-base { opacity: 0.28; }
+.brand-ecg-pulse {
+  stroke-dasharray: 36 220;
+  animation: brand-ecg-travel 2.4s linear infinite;
+}
+@keyframes brand-ecg-travel {
+  to { stroke-dashoffset: -256; }
+}
 html.motion .brand-chip { animation: card-float 6.4s ease-in-out infinite; }
 html.motion .brand-chip::before { animation: heart-pulse 2.8s ease-out infinite; }
 @keyframes heart-pulse {
@@ -2844,78 +3001,13 @@ html.motion .brand-chip::before { animation: heart-pulse 2.8s ease-out infinite;
 .iphone-btn.vol-up { left: -3px; top: 26%; height: 38px; }
 .iphone-btn.vol-down { left: -3px; top: 36%; height: 38px; }
 .iphone-btn.power { right: -3px; left: auto; top: 30%; height: 58px; }
-.iphone-left,
-.iphone-right,
-.iphone-center { position: absolute; }
-.iphone-left,
-.iphone-right,
-.iphone-center {
-  transition: left 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    right 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    top 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    max-width 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.55s ease, filter 0.55s ease;
-}
-.iphone-center {
+.iphone-hero {
+  position: relative;
   z-index: 3;
-  left: 50%;
-  top: 4%;
-  width: 58%;
-  max-width: 236px;
-  transform: translateX(-50%);
+  width: min(248px, 70vw);
+  margin: 0 auto;
 }
-.iphone-left {
-  z-index: 1;
-  left: 2%;
-  top: 12%;
-  width: 40%;
-  max-width: 156px;
-  opacity: 0.9;
-  filter: saturate(0.92) brightness(0.97);
-  transform: translate3d(0, 0, -48px) rotateY(14deg) scale(0.92);
-}
-.iphone-right {
-  z-index: 1;
-  right: 2%;
-  top: 16%;
-  width: 38%;
-  max-width: 148px;
-  opacity: 0.9;
-  filter: saturate(0.92) brightness(0.97);
-  transform: translate3d(0, 0, -56px) rotateY(-14deg) scale(0.9);
-}
-html.motion .iphone-center { animation: phone-bob 8s ease-in-out infinite; }
-html.motion .iphone-left { animation: phone-bob-soft 9s ease-in-out infinite; animation-delay: -1.8s; }
-html.motion .iphone-right { animation: phone-bob-soft 8.4s ease-in-out infinite; animation-delay: -3s; }
-/* Scroll focus: promote the side screens one at a time, keeping all three visible. */
-#heroPhone[data-scroll-focus="left"] .iphone-left,
-#heroPhone[data-scroll-focus="right"] .iphone-right {
-  z-index: 4;
-  left: 50%; right: auto; top: 3%;
-  width: 58%; max-width: 236px;
-  opacity: 1; filter: none;
-  transform: translate3d(-50%, 0, 0) rotateY(0) scale(1);
-}
-#heroPhone[data-scroll-focus="left"] .iphone-center,
-#heroPhone[data-scroll-focus="right"] .iphone-center {
-  z-index: 2;
-  left: auto; right: 1%; top: 15%;
-  width: 38%; max-width: 148px;
-  transform: translate3d(0, 0, -48px) rotateY(-14deg) scale(0.9);
-}
-#heroPhone[data-scroll-focus="left"] .iphone-right,
-#heroPhone[data-scroll-focus="right"] .iphone-left {
-  z-index: 1;
-  left: 1%; right: auto; top: 13%;
-  width: 36%; max-width: 140px;
-  opacity: 0.78; filter: saturate(0.86) brightness(0.94);
-  transform: translate3d(0, 0, -56px) rotateY(14deg) scale(0.88);
-}
-#heroPhone[data-scroll-focus="left"] .iphone-center { right: 1%; }
-#heroPhone[data-scroll-focus="right"] .iphone-center { left: 1%; right: auto; transform: translate3d(0, 0, -48px) rotateY(14deg) scale(0.9); }
-#heroPhone[data-scroll-focus="right"] .iphone-left { left: auto; right: 1%; transform: translate3d(0, 0, -56px) rotateY(-14deg) scale(0.88); }
+html.motion .iphone-hero { animation: phone-bob 8s ease-in-out infinite; }
 @keyframes phone-bob {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -8px; }
@@ -2989,34 +3081,37 @@ html.motion .iphone-right { animation: phone-bob-soft 8.4s ease-in-out infinite;
   place-items: center;
   transform-style: preserve-3d;
 }
+.demo-stack-solo {
+  min-height: 0;
+  width: min(248px, 68vw);
+}
 .iphone-solo {
   position: relative;
   z-index: 2;
-  width: min(228px, 62vw);
-  transform: translateZ(24px);
-}
-.iphone-ghost {
-  position: absolute;
-  z-index: 1;
-  width: 58%;
-  max-width: 150px;
-  opacity: 0.55;
-  filter: saturate(0.85) blur(0.2px);
-  pointer-events: none;
-}
-.iphone-ghost-left {
-  left: -18%;
-  top: 12%;
-  transform: rotateY(18deg) translateZ(-40px) scale(0.92);
-}
-.iphone-ghost-right {
-  right: -16%;
-  top: 18%;
-  transform: rotateY(-18deg) translateZ(-48px) scale(0.9);
+  width: min(236px, 64vw);
+  transform: translateZ(18px);
 }
 html.motion .iphone-solo { animation: phone-bob 8.2s ease-in-out infinite; }
-html.motion .iphone-ghost-left { animation: phone-bob-soft 9.2s ease-in-out infinite; animation-delay: -2s; }
-html.motion .iphone-ghost-right { animation: phone-bob-soft 8.6s ease-in-out infinite; animation-delay: -3.4s; }
+.flow-step {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.985);
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+.flow-step.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.flow-step.is-active {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  box-shadow: var(--shadow-lg);
+}
+html.motion .flow-step.is-active {
+  transform: translate3d(0, 0, 8px);
+}
 .iphone-screen img[data-demo-img] {
   transition: opacity 0.28s ease;
 }
@@ -3125,6 +3220,153 @@ html.motion .clinic-partners-visual.reveal.is-in img {
   background: var(--accent);
   box-shadow: 0 0 0 5px var(--accent-soft);
 }
+
+.clinic-benefits-wrap .section-head { max-width: 40rem; }
+.clinic-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2.4vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.clinic-benefit-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+}
+.clinic-benefit-card:hover {
+  border-color: var(--glass-line);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+.clinic-benefit-num {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 14px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  border: 1px solid var(--glass-line);
+  color: var(--accent-text);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+.clinic-benefit-media {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background: #0b1220;
+}
+.clinic-benefit-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, transparent 48%, rgba(7, 18, 40, 0.34));
+  pointer-events: none;
+}
+.clinic-benefit-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.04);
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.motion .clinic-benefit-card.is-in .clinic-benefit-photo,
+html.motion .clinic-benefit-card.reveal.is-in .clinic-benefit-photo {
+  transform: scale(1);
+}
+.clinic-benefit-float {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 24px rgba(7, 24, 51, 0.22));
+}
+.clinic-benefit-float-banner {
+  left: 10%;
+  right: 10%;
+  bottom: 12%;
+  width: auto;
+  max-width: 78%;
+  height: auto;
+}
+.clinic-benefit-float-stack {
+  right: 8%;
+  bottom: 10%;
+  width: min(58%, 168px);
+  display: grid;
+  gap: 8px;
+}
+.clinic-benefit-float-stack img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.clinic-benefit-float-portrait {
+  right: 8%;
+  top: 12%;
+  width: 34%;
+  max-width: 110px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 28px rgba(7, 24, 51, 0.28);
+}
+.clinic-benefit-card:nth-child(3) .clinic-benefit-float-banner {
+  left: 8%;
+  right: auto;
+  bottom: 10%;
+  max-width: 62%;
+}
+.clinic-benefit-copy {
+  display: grid;
+  gap: 8px;
+  padding: 18px 18px 20px;
+}
+.clinic-benefit-copy h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+.clinic-benefit-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.clinic-benefit-copy p span + span::before {
+  content: " ";
+}
+.clinic-benefits-footer {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+  margin-top: clamp(28px, 5vw, 40px);
+  max-width: 40rem;
+}
+.clinic-benefits-footer .commission-note { margin: 0; }
+.clinic-benefits-footer .btn { min-height: 48px; }
+
 .commission-note {
   max-width: 38rem;
   margin: 20px 0 24px;
@@ -3135,6 +3377,11 @@ html.motion .clinic-partners-visual.reveal.is-in img {
 }
 .commission-note strong { display: block; margin-bottom: 4px; }
 .commission-note p { margin: 0; color: var(--muted); }
+
+html[data-theme="dark"] .clinic-benefit-card,
+html[data-theme="dark"] .clinic-benefit-num {
+  background: var(--surface);
+}
 
 #faq {
   background:
@@ -3193,19 +3440,30 @@ html[data-theme="dark"] .flow li { background: var(--surface); }
       "stage";
   }
   .hero-stage { padding: 12px 0 28px; }
-  .phone-cluster {
-    width: min(360px, 90vw);
-    height: 500px;
+  .phone-cluster-solo {
+    width: min(280px, 78vw);
+    height: auto;
   }
-  .iphone-center { width: 56%; max-width: 210px; top: 3%; }
-  .iphone-left { width: 38%; max-width: 132px; top: 11%; left: 1%; }
-  .iphone-right { width: 36%; max-width: 124px; top: 15%; right: 1%; }
+  .iphone-hero { width: min(230px, 64vw); }
   .product-layout,
   .clinic-partners-grid { grid-template-columns: 1fr; }
-  .product-visual { min-height: 420px; }
+  .clinic-benefit-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+  .product-visual { min-height: 0; }
   .clinic-partners-visual,
   .clinic-partners-visual img { min-height: 240px; max-height: 360px; }
   .cta-stack { max-width: none; }
+}
+@media (min-width: 720px) and (max-width: 960px) {
+  .clinic-benefit-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: none;
+  }
+  .clinic-benefit-copy { padding: 14px 14px 16px; }
+  .clinic-benefit-copy h3 { font-size: 1.02rem; }
+  .clinic-benefit-copy p { font-size: 0.86rem; }
 }
 @media (max-width: 640px) {
   .hero .store-row {
@@ -3218,18 +3476,16 @@ html[data-theme="dark"] .flow li { background: var(--surface); }
     justify-content: center;
     min-height: 48px;
   }
-  .phone-cluster {
-    width: min(300px, 88vw);
-    height: 460px;
+  .phone-cluster-solo {
+    width: min(240px, 74vw);
+    height: auto;
   }
-  .iphone-center { width: 58%; max-width: 172px; top: 2%; }
-  .iphone-left { width: 36%; max-width: 108px; top: 10%; left: 0; }
-  .iphone-right { width: 34%; max-width: 100px; top: 14%; right: 0; }
-  .iphone-ghost { display: none; }
-  .demo-stack { min-height: 390px; }
+  .iphone-hero { width: min(200px, 58vw); }
+  .demo-stack-solo { min-height: 0; width: min(220px, 64vw); }
   .site-footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
-  .brand-chip { width: 48px; height: 48px; border-radius: 14px; left: 4%; bottom: 1%; }
-  .brand-chip img { width: 28px; height: 28px; }
+  .brand-chip { width: 60px; height: 60px; border-radius: 16px; left: 0; bottom: 0; }
+  .brand-chip img { width: 30px; height: 30px; }
+  .brand-ecg { width: 96px; height: 28px; }
   .hero-ecg { height: 48px; opacity: 0.55; }
   .floating-contact {
     right: 12px;
@@ -3255,6 +3511,379 @@ html[data-theme="dark"] .flow li { background: var(--surface); }
     border: 0;
   }
 }
+/* Story visual rhythms + clinic flow */
+#story .story-viz { isolation: isolate; }
+#story .story-viz-map .story-map {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#story .map-route {
+  fill: none;
+  stroke: color-mix(in srgb, #fff 82%, var(--accent));
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 8 10;
+  opacity: 0.92;
+}
+#story .map-pin {
+  fill: #fff;
+  stroke: var(--accent);
+  stroke-width: 3;
+  opacity: 0;
+  transform-origin: center;
+}
+#story .map-pulse {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 2;
+  opacity: 0;
+}
+#story .beat.is-in .map-pin { opacity: 1; }
+#story .beat.is-in .map-route { opacity: 0.92; }
+html.motion #story .beat.is-in .map-pin {
+  opacity: 0;
+  animation: map-pin-in 0.55s ease forwards;
+}
+html.motion #story .beat.is-in .map-pin-a { animation-delay: 0.08s; }
+html.motion #story .beat.is-in .map-pin-b { animation-delay: 0.22s; }
+html.motion #story .beat.is-in .map-pin-c { animation-delay: 0.38s; }
+html.motion #story .beat.is-in .map-route {
+  animation: map-route-draw 1.2s ease 0.2s both;
+}
+html.motion #story .beat.is-in .map-pulse {
+  animation: map-pulse 2.2s ease-out 0.7s infinite;
+}
+@keyframes map-pin-in {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes map-route-draw {
+  from { stroke-dashoffset: 120; opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 0.92; }
+}
+@keyframes map-pulse {
+  0% { opacity: 0.55; transform: scale(0.55); }
+  70% { opacity: 0; transform: scale(1.35); }
+  100% { opacity: 0; transform: scale(1.4); }
+}
+
+#story .story-viz-compare {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  padding: 20px 16px;
+  min-height: 300px;
+  aspect-ratio: auto;
+}
+#story .compare-stack {
+  display: grid;
+  gap: 10px;
+}
+#story .compare-card {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 92%, #fff);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+#story .compare-card.is-focus {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  box-shadow: var(--shadow-lg);
+}
+#story .compare-card span:first-child {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+#story .compare-bar {
+  display: block;
+  height: 8px;
+  width: var(--w, 60%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-soft), color-mix(in srgb, var(--accent) 55%, #fff));
+}
+#story .compare-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+html.motion #story .compare-card {
+  transform: translate3d(0, 12px, 0);
+  opacity: 0;
+}
+html.motion #story .beat.is-in .compare-card {
+  animation: compare-rise 0.5s ease forwards;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+@keyframes compare-rise {
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+#story .story-viz-doctor .doctor-card-layer {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 14px;
+  z-index: 2;
+}
+#story .story-viz-book {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+#story .story-shot-card,
+#benefits .scene-shot-card {
+  display: block;
+  width: min(220px, 68%);
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  background: #fff;
+  transform: translateZ(0);
+}
+#story .book-confirm,
+#benefits .book-confirm {
+  position: absolute;
+  right: 18px;
+  bottom: 22px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 92%, #fff);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+#story .book-check,
+#benefits .book-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: relative;
+}
+#story .book-check::after,
+#benefits .book-check::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 3px;
+  width: 5px;
+  height: 9px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+html.motion #story .beat.is-in .book-confirm,
+html.motion #benefits .scene-booking.is-in .book-confirm {
+  animation: compare-rise 0.45s ease 0.15s both;
+}
+
+#story .story-viz-remind {
+  display: grid;
+  place-items: center;
+  padding: 28px 18px;
+}
+#story .remind-stage,
+#benefits .scene-remind-viz {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(280px, 100%);
+  min-height: 180px;
+}
+#story .story-pill-large,
+#benefits .scene-remind-viz .scene-ui-pill {
+  position: relative;
+  z-index: 1;
+  width: min(220px, 82%);
+  left: auto;
+  bottom: auto;
+}
+#story .remind-bell,
+#benefits .remind-bell {
+  position: absolute;
+  top: 8px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+  box-shadow: var(--shadow);
+}
+#story .remind-bell::before,
+#benefits .remind-bell::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 2px solid var(--accent-text);
+  border-bottom: 0;
+  border-radius: 10px 10px 4px 4px;
+}
+html.motion #story .beat.is-in .remind-bell,
+html.motion #benefits .scene-remind.is-in .remind-bell {
+  animation: remind-pulse 2.2s ease-out infinite;
+}
+
+#benefits .scene-media-book {
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+#benefits .scene-media-book .book-confirm {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+}
+#benefits .scene-card {
+  transform-style: preserve-3d;
+}
+@media (hover: hover) and (pointer: fine) {
+  html.motion #benefits .scene-card:hover {
+    transform: translateY(-6px) translateZ(0);
+  }
+}
+
+.clinic-flow {
+  margin: 0 0 36px;
+  padding: 18px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(520px 180px at 0% 0%, rgba(11, 79, 212, 0.08), transparent 70%),
+    color-mix(in srgb, var(--surface) 94%, transparent);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.clinic-flow-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.clinic-flow-step {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 90%, #fff);
+  border: 1px solid var(--line);
+  opacity: 0.45;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.clinic-flow-step.is-on {
+  opacity: 1;
+  transform: translateY(0);
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+  box-shadow: var(--shadow);
+}
+.clinic-flow-step strong {
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+.clinic-flow-step span {
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+.clinic-flow-icon {
+  width: 100%;
+  max-width: 132px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--accent-soft);
+}
+.clinic-flow-icon img {
+  display: block;
+  width: 100%;
+  height: 72px;
+  object-fit: cover;
+  object-position: top center;
+}
+.clinic-flow-icon-shot img { height: 88px; }
+.clinic-flow-icon-tg {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  color: var(--accent-text);
+}
+.clinic-flow-icon-tg svg { width: 26px; height: 26px; }
+.clinic-flow-arrow {
+  align-self: center;
+  width: 28px;
+  height: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 45%, var(--line));
+  position: relative;
+  opacity: 0.25;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  transform: scaleX(0.6);
+  transform-origin: left center;
+}
+.clinic-flow-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  border-right: 2px solid color-mix(in srgb, var(--accent) 55%, var(--line));
+  transform: translateY(-50%) rotate(45deg);
+}
+.clinic-flow-arrow.is-on {
+  opacity: 1;
+  transform: scaleX(1);
+}
+@media (max-width: 767px) {
+  .clinic-flow-track {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .clinic-flow-arrow {
+    width: 2px;
+    height: 22px;
+    margin-inline: auto;
+    transform: scaleY(0.6);
+    transform-origin: top center;
+  }
+  .clinic-flow-arrow.is-on { transform: scaleY(1); }
+  .clinic-flow-arrow::after {
+    right: 50%;
+    top: auto;
+    bottom: -2px;
+    transform: translateX(50%) rotate(135deg);
+  }
+  .phone-cluster-solo { width: min(240px, 72vw); }
+  .iphone-hero { width: min(210px, 62vw); }
+  .brand-chip { left: 0; width: 64px; height: 64px; }
+  .product-layout { grid-template-columns: 1fr; }
+  .product-visual { min-height: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .phone-cluster,
   .floating-contact,
@@ -3262,23 +3891,54 @@ html[data-theme="dark"] .flow li { background: var(--surface); }
   .follow-link,
   .contact-bot-cta,
   .flow li,
+  .flow-step,
   .demo-tab,
   .iphone-screen img[data-demo-img],
-  .clinic-partners-visual img { transition: none; }
-  .iphone-left,
-  .iphone-right,
-  .iphone-center,
+  .clinic-partners-visual img,
+  .clinic-benefit-card,
+  .clinic-benefit-photo,
+  .clinic-flow-step,
+  .clinic-flow-arrow { transition: none; }
+  .iphone-hero,
   .iphone-solo,
-  .iphone-ghost,
   .brand-chip,
   .brand-chip::before,
+  .brand-ecg-pulse,
   .hero-ecg .ecg-pulse { animation: none !important; }
   .flow li:hover,
+  .flow-step:hover,
   .store-badge:hover,
   .follow-link:hover,
   .contact-bot-cta:hover,
-  .floating-contact:hover { transform: none; }
-  .hero-ecg .ecg-pulse {
+  .floating-contact:hover,
+  .clinic-benefit-card:hover { transform: none; }
+  .clinic-benefit-photo,
+  html.motion .clinic-benefit-card.is-in .clinic-benefit-photo,
+  html.motion .clinic-benefit-card.reveal.is-in .clinic-benefit-photo {
+    transform: none;
+  }
+  html.motion #benefits .scene-ui,
+  html.motion #benefits .scene-prices .scene-ui-block {
+    animation: none !important;
+  }
+  #benefits .scene-card:hover,
+  html.motion.has-reveal #benefits .scene-card.reveal.is-in:hover {
+    transform: none;
+  }
+  .flow-step,
+  .clinic-flow-step,
+  .clinic-flow-arrow,
+  #story .compare-card,
+  #story .map-pin,
+  #story .map-pulse,
+  #story .book-confirm,
+  #benefits .book-confirm {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .hero-ecg .ecg-pulse,
+  .brand-ecg-pulse {
     stroke-dasharray: none;
     opacity: 0.8;
   }

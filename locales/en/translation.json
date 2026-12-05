@@ -1,9 +1,9 @@
 {
     "nav": {
-        "features": "Features",
+        "features": "Capabilities",
         "clinics": "Clinics",
         "pricing": "Partnership model",
-        "benefits": "Benefits",
+        "benefits": "Capabilities",
         "contact": "Contact",
         "how": "How it works",
         "faq": "FAQ",
@@ -79,7 +79,7 @@
         "found": "Clinic found"
     },
     "narrative": {
-        "eyebrow": "Familiar situations",
+        "eyebrow": "Problems & solutions",
         "title": "Do these situations sound familiar?",
         "rail": "Story sections",
         "problem": "Problem",
@@ -433,8 +433,8 @@
             "a": "No. Patients use the app for free."
         },
         "q2": {
-            "q": "How are commission terms set?",
-            "a": "ShifoYo‘l earns a commission on successful appointments or transactions. Terms are agreed with each clinic before partnership begins."
+            "q": "How does clinic partnership work?",
+            "a": "Clinic signup and profile setup have no fixed or monthly fee. A mutually agreed commission may apply to successful appointments or transactions."
         },
         "q3": {
             "q": "How do I book a visit?",
@@ -450,7 +450,7 @@
         },
         "q6": {
             "q": "How do I reach support?",
-            "a": "Email: shifo.yol@gmail.com, phone: +998 94 167 10 80, Telegram bot: @shifoyol_contact_bot."
+            "a": "Patients: Telegram bot @shifoyol_contact_bot. Clinics: phone +998 88 416 17 27, Telegram @shifoyol_admin. Email: shifo.yol@gmail.com."
         },
         "q7": {
             "q": "Does the AI consultant replace a doctor?",
@@ -465,9 +465,9 @@
         "about": "ShifoYo'l brings clinics, doctors, prices, and medication reminders together.",
         "links": {
             "title": "Links",
-            "features": "Features",
+            "features": "Capabilities",
             "pricing": "Partnership model",
-            "benefits": "Benefits",
+            "benefits": "Capabilities",
             "contact": "Contact"
         },
         "social": {
@@ -683,8 +683,8 @@
                 "a": "Through the map and the search list in the app. The list shows the clinic name and the branch type."
             },
             "q6": {
-                "q": "How are commission terms set?",
-                "a": "ShifoYo‘l earns a commission on successful appointments or transactions. Terms are agreed with each clinic before partnership begins."
+                "q": "How does clinic partnership work?",
+                "a": "Clinic signup and profile setup have no fixed or monthly fee. A mutually agreed commission may apply to successful appointments or transactions."
             }
         },
         "final": {
@@ -696,7 +696,7 @@
             "title": "Grow alongside new patients.",
             "text": "ShifoYo‘l helps patients discover your clinic and book online. Revenue comes from commissions on successful appointments or transactions.",
             "modelTitle": "A fair partnership",
-            "modelText": "Commission terms are agreed with each clinic before partnership begins.",
+            "modelText": "Clinic signup and profile setup have no fixed or monthly fee. A mutually agreed commission may apply to successful appointments or transactions.",
             "point1": {
                 "title": "Visibility",
                 "text": "A clinic profile with services, location, and contact details."
@@ -782,13 +782,42 @@
             "point4": "You get a chance to expand your clinic’s activity",
             "point5": "Doctors receive Telegram bot notifications and reminders about booked appointments",
             "modelTitle": "Partnership model",
-            "modelText": "ShifoYo‘l earns a commission on successful appointments or transactions. Terms are agreed with each clinic before partnership begins.",
+            "modelText": "Clinic signup and profile setup have no fixed or monthly fee. A mutually agreed commission may apply to successful appointments or transactions; the rate is agreed with each clinic.",
             "cta": "Partner with us",
-            "imageAlt": "A doctor speaking with a patient at a clinic."
+            "imageAlt": "A doctor speaking with a patient at a clinic.",
+            "supportTitle": "Clinic support contacts",
+            "phoneLabel": "Clinic phone",
+            "adminLabel": "Clinic Telegram"
+        },
+        "capabilities": {
+            "title": "Clear capabilities for patients and clinics",
+            "text": "Search, compare, book, and show your clinic online — on one platform.",
+            "patientFree": "Free for patients",
+            "clinicJoin": "Clinic signup is free • agreed commission on successful appointments",
+            "patientSearch": "Find nearby clinics with map and search.",
+            "patientPrices": "Compare clinic-listed service prices.",
+            "patientDoctors": "See doctors and services, and book when booking is available.",
+            "patientReminders": "Stay on track with medicine reminders.",
+            "demoLead": "The core path in the app is short and clear."
+        },
+        "story": {
+            "compareA": "Clinic A",
+            "compareB": "Clinic B",
+            "compareC": "Clinic C",
+            "compareNote": "Comparison rhythm only — real prices are in the app.",
+            "booked": "Confirmed"
+        },
+        "clinicFlow": {
+            "profile": "Clinic profile",
+            "profileHint": "Visibility and services",
+            "booking": "Patient booking",
+            "bookingHint": "Online request",
+            "notify": "Telegram reminder",
+            "notifyHint": "Doctor notification"
         },
         "faq": {
-            "modelQuestion": "How are commission terms set?",
-            "modelAnswer": "ShifoYo‘l earns a commission on successful appointments or transactions. Terms are agreed with each clinic before partnership begins."
+            "modelQuestion": "How does clinic partnership work?",
+            "modelAnswer": "Clinic signup and profile setup have no fixed or monthly fee. A mutually agreed commission may apply to successful appointments or transactions."
         },
         "telegram": {
             "aria": "Contact us on Telegram",
@@ -798,7 +827,7 @@
             "aria": "Contact ShifoYo‘l on Telegram",
             "label": "Contact",
             "hint": "Telegram bot",
-            "botLabel": "Telegram bot"
+            "botLabel": "Patient Telegram bot"
         }
     }
 }

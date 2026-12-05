@@ -1,6 +1,4 @@
 
-document.documentElement.classList.add('has-reveal');
-
 const API_URL = window.API_URL || 'https://api.shifoyol.uz';
 let currentTranslations = null;
 let clinicCache = [];
@@ -20,7 +18,7 @@ function t(key, fallback) {
 async function setLanguage(lang) {
     let response;
     try {
-        response = await fetch(`locales/${lang}/translation.json?v=41`);
+        response = await fetch(`locales/${lang}/translation.json?v=45`);
         if (!response.ok) throw new Error('missing locale');
     } catch {
         if (lang !== 'uz') switchLanguage('uz');
@@ -204,11 +202,6 @@ function updateHeroScroll() {
     const view = window.innerHeight || 1;
     const progress = Math.min(1, Math.max(0, (view * 0.55 - rect.top) / (view * 0.85)));
     phone.style.setProperty('--lift', `${(progress * -6).toFixed(1)}px`);
-
-    // Bring each real app screen forward in turn as the hero moves through view.
-    const travel = Math.min(1, Math.max(0, (view * 0.82 - rect.top) / (view * 0.92)));
-    const focus = ['center', 'left', 'right', 'center'][Math.min(3, Math.floor(travel * 4))];
-    phone.dataset.scrollFocus = focus;
 }
 
 function updateStoryParallax() {
@@ -552,6 +545,74 @@ function bindHeroTilt() {
         });
     });
     stage.addEventListener('mouseleave', resetTilt);
+}
+
+function bindFlowSteps() {
+    const steps = [...document.querySelectorAll('#patientFlow .flow-step')];
+    if (!steps.length) return;
+
+    const markAll = () => {
+        steps.forEach((step, index) => {
+            step.classList.add('is-in');
+            step.classList.toggle('is-active', index === steps.length - 1);
+        });
+    };
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        markAll();
+        return;
+    }
+
+    let next = 0;
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const step = entry.target;
+            const index = steps.indexOf(step);
+            if (index < 0 || step.classList.contains('is-in')) return;
+            window.setTimeout(() => {
+                step.classList.add('is-in');
+                steps.forEach((node, i) => node.classList.toggle('is-active', i === index));
+            }, index * 120);
+            observer.unobserve(step);
+            next = Math.max(next, index + 1);
+            if (next >= steps.length) observer.disconnect();
+        });
+    }, { threshold: 0.45, rootMargin: '0px 0px -8% 0px' });
+
+    steps.forEach(step => observer.observe(step));
+}
+
+function bindClinicFlow() {
+    const root = document.getElementById('clinicFlow');
+    if (!root) return;
+    const steps = [...root.querySelectorAll('.clinic-flow-step')];
+    const arrows = [...root.querySelectorAll('.clinic-flow-arrow')];
+
+    const activate = () => {
+        root.classList.add('is-in');
+        steps.forEach((step, index) => {
+            window.setTimeout(() => step.classList.add('is-on'), reduceMotion ? 0 : 180 + index * 220);
+        });
+        arrows.forEach((arrow, index) => {
+            window.setTimeout(() => arrow.classList.add('is-on'), reduceMotion ? 0 : 280 + index * 220);
+        });
+    };
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        activate();
+        return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            activate();
+            observer.disconnect();
+        });
+    }, { threshold: 0.35 });
+
+    observer.observe(root);
 }
 
 function bindAppDemo() {
@@ -911,12 +972,20 @@ function bindReveal() {
         if (seen) target.classList.add('is-in');
         else observer.observe(target);
     });
+    document.documentElement.classList.add('has-reveal');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    const revealFailsafe = window.setTimeout(() => {
+        document.querySelectorAll('.reveal, .faq-item, .device, #contact .section-head, #clinics .section-head').forEach(el => {
+            el.classList.add('is-in');
+        });
+    }, 2500);
+
+    try {
     document.documentElement.classList.toggle('reduced-motion', reduceMotion);
 
-    if (typeof amplitude !== 'undefined') {
+    if (typeof amplitude !== 'undefined' && typeof amplitude.track === 'function') {
         amplitude.track('landing_visit');
     }
 
@@ -1068,6 +1137,8 @@ document.addEventListener('DOMContentLoaded', () => {
     bindTilt(document.querySelectorAll('.tilt-card, .spotlight-card'));
     bindHeroTilt();
     bindAppDemo();
+    bindFlowSteps();
+    bindClinicFlow();
     bindMagnetic();
     bindFaq();
     bindMobileMenu();
@@ -1104,5 +1175,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             stepIndex = (stepIndex + 1) % appSteps.length;
         }, 3200);
+    }
+    window.clearTimeout(revealFailsafe);
+    } catch (err) {
+        window.clearTimeout(revealFailsafe);
+        document.documentElement.classList.remove('has-reveal');
+        document.querySelectorAll('.reveal, .faq-item, .device, #contact .section-head, #clinics .section-head').forEach(el => {
+            el.classList.add('is-in');
+        });
+        console.error('Landing init failed', err);
     }
 });

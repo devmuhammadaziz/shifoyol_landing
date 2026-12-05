@@ -3,7 +3,7 @@
         "features": "Imkoniyatlar",
         "clinics": "Klinikalar",
         "pricing": "Hamkorlik modeli",
-        "benefits": "Afzalliklar",
+        "benefits": "Imkoniyatlar",
         "contact": "Kontaktlar",
         "how": "Qanday ishlaydi",
         "faq": "Savollar",
@@ -79,7 +79,7 @@
         "found": "Klinika topildi"
     },
     "narrative": {
-        "eyebrow": "Tanish holatlar",
+        "eyebrow": "Muammo va yechimlar",
         "title": "Sizga ham bu holatlar tanishmi?",
         "rail": "Hikoya bo'limlari",
         "problem": "Muammo",
@@ -433,8 +433,8 @@
             "a": "Yo'q. Bemorlar ilovani bepul ishlatadi."
         },
         "q2": {
-            "q": "Komissiya shartlari qanday belgilanadi?",
-            "a": "ShifoYo‘l muvaffaqiyatli qabul yoki tranzaksiyalardan komissiya oladi. Shartlar klinika bilan hamkorlik boshlanishida kelishiladi."
+            "q": "Klinikalar bilan hamkorlik qanday ishlaydi?",
+            "a": "Klinikaga ulanish va profil ochish uchun qat’iy oylik to‘lov yo‘q. Muvaffaqiyatli qabul yoki tranzaksiyadan kelishilgan komissiya olinishi mumkin."
         },
         "q3": {
             "q": "Qabulga qanday yozilaman?",
@@ -450,7 +450,7 @@
         },
         "q6": {
             "q": "Qo'llab-quvvatlash bilan qanday bog'lanaman?",
-            "a": "Email: shifo.yol@gmail.com, telefon: +998 94 167 10 80, Telegram bot: @shifoyol_contact_bot."
+            "a": "Bemorlar: Telegram bot @shifoyol_contact_bot. Klinikalar: telefon +998 88 416 17 27, Telegram @shifoyol_admin. Email: shifo.yol@gmail.com."
         },
         "q7": {
             "q": "AI konsultant shifokor o'rnini bosadimi?",
@@ -467,7 +467,7 @@
             "title": "Havolalar",
             "features": "Imkoniyatlar",
             "pricing": "Hamkorlik modeli",
-            "benefits": "Afzalliklar",
+            "benefits": "Imkoniyatlar",
             "contact": "Kontaktlar"
         },
         "social": {
@@ -683,8 +683,8 @@
                 "a": "Ilovaning xarita va qidiruv ro'yxati orqali. Ro'yxatda klinika nomi va filial turi ko'rinadi."
             },
             "q6": {
-                "q": "Komissiya shartlari qanday belgilanadi?",
-                "a": "ShifoYo‘l muvaffaqiyatli qabul yoki tranzaksiyalardan komissiya oladi. Shartlar klinika bilan hamkorlik boshlanishida kelishiladi."
+                "q": "Klinikalar bilan hamkorlik qanday ishlaydi?",
+                "a": "Klinikaga ulanish va profil ochish uchun qat’iy oylik to‘lov yo‘q. Muvaffaqiyatli qabul yoki tranzaksiyadan kelishilgan komissiya olinishi mumkin."
             }
         },
         "final": {
@@ -696,7 +696,7 @@
             "title": "Yangi bemorlar bilan birga o‘sing.",
             "text": "ShifoYo‘l klinikangizni bemorlarga tanitadi va onlayn yozuvlarni qabul qilishga yordam beradi. Daromad modeli muvaffaqiyatli qabul yoki tranzaksiyalardan komissiyaga asoslanadi.",
             "modelTitle": "Adolatli hamkorlik",
-            "modelText": "Komissiya shartlari hamkorlik boshlanishida klinika bilan kelishiladi.",
+            "modelText": "Klinikaga ulanish va profil ochish uchun qat’iy oylik to‘lov yo‘q. Muvaffaqiyatli qabul yoki tranzaksiyadan kelishilgan komissiya olinishi mumkin.",
             "point1": {
                 "title": "Ko‘rinish",
                 "text": "Klinika profili, xizmatlar, manzil va aloqa ma’lumotlari."
@@ -782,13 +782,42 @@
             "point4": "Klinikangiz faoliyatini kengaytirish imkoniyatiga ega bo‘lasiz",
             "point5": "Shifokorlar yozilgan qabullar haqida Telegram bot orqali xabarnoma va eslatmalar oladi",
             "modelTitle": "Hamkorlik modeli",
-            "modelText": "ShifoYo‘l muvaffaqiyatli qabul yoki tranzaksiyalardan komissiya oladi. Shartlar klinika bilan hamkorlik boshlanishida kelishiladi.",
+            "modelText": "Klinikaga ulanish va profil ochish uchun qat’iy oylik to‘lov yo‘q. Muvaffaqiyatli qabul yoki tranzaksiyadan kelishilgan komissiya olinishi mumkin; foiz klinikaga mos kelishiladi.",
             "cta": "Klinikani ulash",
-            "imageAlt": "Klinikada shifokor bemor bilan suhbatlashmoqda."
+            "imageAlt": "Klinikada shifokor bemor bilan suhbatlashmoqda.",
+            "supportTitle": "Klinikalar uchun aloqa",
+            "phoneLabel": "Klinikalar telefoni",
+            "adminLabel": "Klinikalar Telegram"
+        },
+        "capabilities": {
+            "title": "Bemorlar va klinikalar uchun aniq imkoniyatlar",
+            "text": "Qidiruv, solishtirish, yozilish va klinikani onlayn ko‘rsatish — bitta platformada.",
+            "patientFree": "Bemorlar uchun bepul",
+            "clinicJoin": "Klinikaga ulanish bepul • muvaffaqiyatli qabullardan kelishilgan komissiya",
+            "patientSearch": "Xarita va qidiruv orqali yaqin klinikalarni toping.",
+            "patientPrices": "Klinikalar ko‘rsatgan xizmat narxlarini solishtiring.",
+            "patientDoctors": "Shifokor va xizmatlar haqidagi ma’lumotni ko‘ring, mavjud bo‘lsa qabulga yoziling.",
+            "patientReminders": "Dori ichish vaqtini eslatma bilan kuzatib boring.",
+            "demoLead": "Ilovadagi asosiy yo‘l — qisqa va tushunarli."
+        },
+        "story": {
+            "compareA": "Klinika A",
+            "compareB": "Klinika B",
+            "compareC": "Klinika C",
+            "compareNote": "Faqat solishtirish ritmi — haqiqiy narxlar ilovada.",
+            "booked": "Tasdiqlandi"
+        },
+        "clinicFlow": {
+            "profile": "Klinika profili",
+            "profileHint": "Ko‘rinish va xizmatlar",
+            "booking": "Bemor yozuvi",
+            "bookingHint": "Onlayn so‘rov",
+            "notify": "Telegram eslatma",
+            "notifyHint": "Shifokorga xabar"
         },
         "faq": {
-            "modelQuestion": "Komissiya shartlari qanday belgilanadi?",
-            "modelAnswer": "ShifoYo‘l muvaffaqiyatli qabul yoki tranzaksiyalardan komissiya oladi. Shartlar klinika bilan hamkorlik boshlanishida kelishiladi."
+            "modelQuestion": "Klinikalar bilan hamkorlik qanday ishlaydi?",
+            "modelAnswer": "Klinikaga ulanish va profil ochish uchun qat’iy oylik to‘lov yo‘q. Muvaffaqiyatli qabul yoki tranzaksiyadan kelishilgan komissiya olinishi mumkin."
         },
         "telegram": {
             "aria": "Telegram orqali bog‘lanish",
@@ -798,7 +827,7 @@
             "aria": "ShifoYo‘l bilan Telegram orqali bog‘lanish",
             "label": "Bog‘lanish",
             "hint": "Telegram bot",
-            "botLabel": "Telegram bot"
+            "botLabel": "Bemorlar Telegram bot"
         }
     }
 }
