@@ -1,9 +1,9 @@
 {
     "nav": {
-        "features": "Features",
+        "features": "Capabilities",
         "clinics": "Clinics",
-        "pricing": "Pricing",
-        "benefits": "Benefits",
+        "pricing": "Partnership model",
+        "benefits": "Capabilities",
         "contact": "Contact",
         "how": "How it works",
         "faq": "FAQ",
@@ -79,7 +79,7 @@
         "found": "Clinic found"
     },
     "narrative": {
-        "eyebrow": "Familiar situations",
+        "eyebrow": "Problems & solutions",
         "title": "Do these situations sound familiar?",
         "rail": "Story sections",
         "problem": "Problem",
@@ -210,35 +210,13 @@
         }
     },
     "pricing": {
-        "title": "Plans for clinics",
-        "subtitle": "Choose the plan that fits your clinic",
-        "starter": {
-            "name": "Starter",
-            "description": "For smaller clinics",
-            "period": "/month",
-            "feature1": "A clinic profile on the platform",
-            "feature2": "Online booking",
-            "feature3": "Basic placement in search",
-            "feature4": "Email support",
-            "cta": "Choose this plan"
-        },
-        "pro": {
-            "name": "Pro",
-            "description": "For active clinics",
-            "period": "/month",
-            "badge": "Recommended",
-            "feature1": "Top placement in search",
-            "feature2": "An expanded clinic profile",
-            "feature3": "Analytics and statistics",
-            "feature4": "Priority support",
-            "feature5": "A wider reach to patients",
-            "cta": "Choose Pro"
-        },
-        "note": "All prices are in US dollars. Billing is monthly."
+        "title": "Partnership model",
+        "subtitle": "Clinics partner with ShifoYo‘l on a performance basis.",
+        "note": "ShifoYo‘l earns a commission on successful appointments or transactions. Terms are agreed with each clinic."
     },
     "roles": {
         "title": "Who it's for",
-        "subtitle": "Each role has its own set of features",
+        "subtitle": "Commission-based partnership",
         "patients": {
             "badge": "FREE",
             "title": "For patients",
@@ -272,32 +250,12 @@
         },
         "clinics": {
             "title": "For clinics",
-            "subtitle": "2 paid plans",
-            "starter": {
-                "name": "Starter – $70/month",
-                "feature1": "Clinic profile and login",
-                "feature2": "Receive patient bookings",
-                "feature3": "Up to 5 services",
-                "feature4": "1 branch",
-                "feature5": "1 administrator",
-                "feature6": "No analytics"
-            },
-            "pro": {
-                "name": "Pro – $100/month",
-                "badge": "BEST CHOICE",
-                "subtitle": "Starter plus every extra feature:",
-                "feature1": "Higher placement in search",
-                "feature2": "A full analytics panel",
-                "feature3": "Doctor accounts",
-                "feature4": "Ability to write prescriptions",
-                "feature5": "Unlimited branches",
-                "feature6": "Up to 3 administrators"
-            },
-            "cta": "Register a clinic"
+            "subtitle": "Commission-based partnership",
+            "cta": "Partner with us"
         },
         "note": {
-            "title": "Important note",
-            "description": "Every feature stays free for patients. After registration, clinics choose a plan. Features are limited automatically according to that plan."
+            "title": "Partnership terms",
+            "description": "ShifoYo‘l earns a commission on successful appointments or transactions. Terms are agreed with each clinic."
         }
     },
     "benefits": {
@@ -330,7 +288,7 @@
             },
             "item3": {
                 "title": "Visits and analytics",
-                "description": "Online booking is included. Analytics is on Pro."
+                "description": "Online bookings and clinic details are easy for patients to access."
             }
         },
         "scene": {
@@ -379,7 +337,7 @@
         "title": "Make the right choice for your health.",
         "description": "Download ShifoYo'l and make it easier to find the care you need.",
         "button1": "Register a clinic",
-        "button2": "Get early access"
+        "button2": "Download the app"
     },
     "contact": {
         "title": "Contact us",
@@ -469,14 +427,14 @@
     "faq": {
         "eyebrow": "Questions",
         "title": "Frequently asked questions",
-        "subtitle": "About pricing, the app, and clinic registration.",
+        "subtitle": "About the app and clinic partnerships.",
         "q1": {
             "q": "Do patients pay for the app?",
             "a": "No. Patients use the app for free."
         },
         "q2": {
-            "q": "How much are the clinic plans?",
-            "a": "Starter is $70 per month. Pro is $100 per month. Prices are in US dollars and billing is monthly."
+            "q": "How does clinic partnership work?",
+            "a": "Clinic signup and profile setup have no fixed or monthly fee. A mutually agreed commission may apply to successful appointments or transactions."
         },
         "q3": {
             "q": "How do I book a visit?",
@@ -488,28 +446,28 @@
         },
         "q5": {
             "q": "How do I register a clinic?",
-            "a": "Press “Register a clinic” and send the clinic name and phone number. You can also write on Telegram: @shifoyol_contact_bot."
+            "a": "Press “Register a clinic” and send the clinic name and phone number. You can also write on Telegram: @shifoyol_admin."
         },
         "q6": {
             "q": "How do I reach support?",
-            "a": "Email: shifo.yol@gmail.com, phone: +998 94 167 10 80, Telegram: @shifoyol_contact_bot."
+            "a": "Patients: Telegram bot @shifoyol_contact_bot. Clinics: phone +998 88 416 17 27, Telegram @shifoyol_admin. Email: shifo.yol@gmail.com."
         },
         "q7": {
             "q": "Does the AI consultant replace a doctor?",
             "a": "No. It gives a first answer: symptoms, a plain explanation, and help choosing a clinic or doctor. See a doctor for a medical decision."
         },
         "q8": {
-            "q": "What are the limits of the Starter plan?",
-            "a": "Starter is $70 per month: a clinic profile and login, patient bookings, up to 5 services, 1 branch, 1 administrator, and no analytics. Pro is $100 per month and adds analytics, doctor accounts, prescriptions, unlimited branches, and up to 3 administrators."
+            "q": "How are commission terms set?",
+            "a": "ShifoYo‘l earns a commission on successful appointments or transactions. Terms are agreed with each clinic before partnership begins."
         }
     },
     "footer": {
         "about": "ShifoYo'l brings clinics, doctors, prices, and medication reminders together.",
         "links": {
             "title": "Links",
-            "features": "Features",
-            "pricing": "Pricing",
-            "benefits": "Benefits",
+            "features": "Capabilities",
+            "pricing": "Partnership model",
+            "benefits": "Capabilities",
             "contact": "Contact"
         },
         "social": {
@@ -578,8 +536,8 @@
         "s1_text": "ShifoYo'l is a medical platform that connects patients and clinics. Services include medication reminders, online clinic booking, and clinic search. We may update the services without prior notice.",
         "s2_title": "User responsibilities",
         "s2_text": "Users must provide accurate and complete information, respect other people's information, and follow the law. Illegal or harmful activity is prohibited.",
-        "s3_title": "Plans for clinics",
-        "s3_text": "Paid plans apply to clinics. Prices and features are shown on the platform. After payment, services are activated for the selected period.",
+        "s3_title": "Partnership terms",
+        "s3_text": "Clinics partner with ShifoYo‘l on a commission basis for successful appointments or transactions generated through online bookings. Terms are agreed with each clinic in advance.",
         "s4_title": "Limitation of liability",
         "s4_text": "ShifoYo'l provides the platform and the booking system. It does not give medical advice or treatment. For any health decision, consult a qualified doctor.",
         "s5_title": "Changes",
@@ -592,7 +550,7 @@
         "lead": "Your details, services, prices, and doctors — that is what patients see.",
         "visibility": {
             "title": "About your clinic",
-            "text": "Publish information about your clinic. How visible you are in search depends on the plan."
+            "text": "Patients can discover you through your clinic profile."
         },
         "patients": {
             "title": "New patients",
@@ -604,7 +562,7 @@
         },
         "doctors": {
             "title": "Your doctors",
-            "text": "Tell patients about your doctors. Doctor accounts are on the Pro plan."
+            "text": "Introduce your doctors and specialties to patients."
         },
         "appointments": {
             "title": "Appointments",
@@ -612,7 +570,7 @@
         },
         "analytics": {
             "title": "Analytics",
-            "text": "Analytics is on the Pro plan. Starter does not include it."
+            "text": "Share your clinic information with patients."
         }
     },
     "b2bpage": {
@@ -706,7 +664,7 @@
             "title": "Questions clinics ask",
             "q1": {
                 "q": "How do I register a clinic?",
-                "a": "Press Register your clinic and send the clinic name and a phone number. You can also write on Telegram: @shifoyol_contact_bot."
+                "a": "Press Register your clinic and send the clinic name and a phone number. You can also write on Telegram: @shifoyol_admin."
             },
             "q2": {
                 "q": "What appears on the clinic profile?",
@@ -718,20 +676,158 @@
             },
             "q4": {
                 "q": "How do doctors appear?",
-                "a": "The appointment shows the doctor's name and specialty. Doctor accounts are part of the Pro plan."
+                "a": "Appointment details show the doctor’s name and specialty."
             },
             "q5": {
                 "q": "How do patients find the clinic?",
                 "a": "Through the map and the search list in the app. The list shows the clinic name and the branch type."
             },
             "q6": {
-                "q": "What do the plans cost?",
-                "a": "Starter is $70 a month. Pro is $100 a month. Pro includes analytics, doctor accounts, prescriptions, and unlimited branches. Starter does not include analytics."
+                "q": "How does clinic partnership work?",
+                "a": "Clinic signup and profile setup have no fixed or monthly fee. A mutually agreed commission may apply to successful appointments or transactions."
             }
         },
         "final": {
             "title": "Add your clinic to ShifoYo'l.",
             "lead": "A name and a phone number are enough. The team replies on Telegram."
+        },
+        "pricing": {
+            "eyebrow": "Partnership model",
+            "title": "Grow alongside new patients.",
+            "text": "ShifoYo‘l helps patients discover your clinic and book online. Revenue comes from commissions on successful appointments or transactions.",
+            "modelTitle": "A fair partnership",
+            "modelText": "Clinic signup and profile setup have no fixed or monthly fee. A mutually agreed commission may apply to successful appointments or transactions.",
+            "point1": {
+                "title": "Visibility",
+                "text": "A clinic profile with services, location, and contact details."
+            },
+            "point2": {
+                "title": "New patients",
+                "text": "Patients can find your clinic and book a visit in the app."
+            },
+            "point3": {
+                "title": "Clinic details",
+                "text": "Present your doctors and services together in one place."
+            },
+            "cta": "Start a partnership"
+        }
+    },
+    "landing": {
+        "hero": {
+            "lead": "Find a clinic, compare care, and book in the app."
+        },
+        "phones": {
+            "home": "ShifoYo‘l app home screen",
+            "map": "Clinic map in the ShifoYo‘l app",
+            "ai": "AI consultant in the ShifoYo‘l app",
+            "book": "Confirmed appointment in the ShifoYo‘l app"
+        },
+        "demo": {
+            "group": "App screens",
+            "home": "Home",
+            "map": "Map",
+            "ai": "AI",
+            "book": "Booking"
+        },
+        "flow": {
+            "kicker": "For patients",
+            "title": "Find. Choose. Book.",
+            "text": "ShifoYo‘l helps patients find a clinic and doctor quickly.",
+            "s1": {
+                "title": "Find",
+                "text": "See nearby clinics on the map and in search."
+            },
+            "s2": {
+                "title": "Choose",
+                "text": "Compare the service, price, and doctor."
+            },
+            "s3": {
+                "title": "Book",
+                "text": "Confirm the visit in the app and set a medication reminder."
+            }
+        },
+        "follow": {
+            "caption": "Follow us, stay connected, and keep up with the latest news."
+        },
+        "audience": {
+            "patients": {
+                "title": "Patients",
+                "text": "The app is free: search, booking, reminders, and general AI guidance."
+            },
+            "clinics": {
+                "title": "Clinics",
+                "text": "Your profile, services, and online bookings are visible to patients.",
+                "link": "For clinics"
+            }
+        },
+        "overview": {
+            "kicker": "For patients",
+            "title": "Healthcare, made clear and convenient.",
+            "text": "From finding a doctor to booking a visit, the details you need are in one place.",
+            "point1": "Find clinics, doctors, and services",
+            "point2": "Compare prices and patient reviews",
+            "point3": "Book in the app and set medication reminders",
+            "point4": "Get general guidance from the AI assistant",
+            "cta": "Download the app",
+            "aiAlt": "ShifoYo‘l AI assistant screen",
+            "homeAlt": "ShifoYo‘l app home screen"
+        },
+        "clinics": {
+            "kicker": "For clinics",
+            "title": "Help more patients discover your clinic",
+            "text": "ShifoYo‘l helps introduce your clinic to new patients and receive online bookings.",
+            "point1": "Your clinic, doctors, and services are presented online",
+            "point2": "You reach more potential patients",
+            "point3": "You can receive patients’ online bookings",
+            "point4": "You get a chance to expand your clinic’s activity",
+            "point5": "Doctors receive Telegram bot notifications and reminders about booked appointments",
+            "modelTitle": "Partnership model",
+            "modelText": "Clinic signup and profile setup have no fixed or monthly fee. A mutually agreed commission may apply to successful appointments or transactions; the rate is agreed with each clinic.",
+            "cta": "Partner with us",
+            "imageAlt": "A doctor speaking with a patient at a clinic.",
+            "supportTitle": "Clinic support contacts",
+            "phoneLabel": "Clinic phone",
+            "adminLabel": "Clinic Telegram"
+        },
+        "capabilities": {
+            "title": "Clear capabilities for patients and clinics",
+            "text": "Search, compare, book, and show your clinic online — on one platform.",
+            "patientFree": "Free for patients",
+            "clinicJoin": "Clinic signup is free • agreed commission on successful appointments",
+            "patientSearch": "Find nearby clinics with map and search.",
+            "patientPrices": "Compare clinic-listed service prices.",
+            "patientDoctors": "See doctors and services, and book when booking is available.",
+            "patientReminders": "Stay on track with medicine reminders.",
+            "demoLead": "The core path in the app is short and clear."
+        },
+        "story": {
+            "compareA": "Clinic A",
+            "compareB": "Clinic B",
+            "compareC": "Clinic C",
+            "compareNote": "Comparison rhythm only — real prices are in the app.",
+            "booked": "Confirmed"
+        },
+        "clinicFlow": {
+            "profile": "Clinic profile",
+            "profileHint": "Visibility and services",
+            "booking": "Patient booking",
+            "bookingHint": "Online request",
+            "notify": "Telegram reminder",
+            "notifyHint": "Doctor notification"
+        },
+        "faq": {
+            "modelQuestion": "How does clinic partnership work?",
+            "modelAnswer": "Clinic signup and profile setup have no fixed or monthly fee. A mutually agreed commission may apply to successful appointments or transactions."
+        },
+        "telegram": {
+            "aria": "Contact us on Telegram",
+            "label": "Telegram"
+        },
+        "contact": {
+            "aria": "Contact ShifoYo‘l on Telegram",
+            "label": "Contact",
+            "hint": "Telegram bot",
+            "botLabel": "Patient Telegram bot"
         }
     }
 }

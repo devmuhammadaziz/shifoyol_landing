@@ -1,6 +1,4 @@
 
-document.documentElement.classList.add('has-reveal');
-
 const API_URL = window.API_URL || 'https://api.shifoyol.uz';
 let currentTranslations = null;
 let clinicCache = [];
@@ -20,7 +18,7 @@ function t(key, fallback) {
 async function setLanguage(lang) {
     let response;
     try {
-        response = await fetch(`locales/${lang}/translation.json?v=35`);
+        response = await fetch(`locales/${lang}/translation.json?v=45`);
         if (!response.ok) throw new Error('missing locale');
     } catch {
         if (lang !== 'uz') switchLanguage('uz');
@@ -203,7 +201,7 @@ function updateHeroScroll() {
     const rect = phone.getBoundingClientRect();
     const view = window.innerHeight || 1;
     const progress = Math.min(1, Math.max(0, (view * 0.55 - rect.top) / (view * 0.85)));
-    phone.style.setProperty('--lift', `${(progress * -18).toFixed(1)}px`);
+    phone.style.setProperty('--lift', `${(progress * -6).toFixed(1)}px`);
 }
 
 function updateStoryParallax() {
@@ -235,6 +233,7 @@ function setModalInert(on) {
     document.querySelector('main')?.toggleAttribute('inert', on);
     document.getElementById('navbar')?.toggleAttribute('inert', on);
     document.querySelector('.site-footer')?.toggleAttribute('inert', on);
+    document.querySelector('.floating-contact')?.toggleAttribute('inert', on);
     document.body.style.overflow = on ? 'hidden' : '';
 }
 
@@ -518,23 +517,178 @@ function bindHeroTilt() {
     const stage = document.getElementById('heroStage');
     const phone = document.getElementById('heroPhone');
     if (!stage || !phone || !finePointer || reduceMotion) return;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    let frame = 0;
+    const resetTilt = () => {
+        phone.classList.remove('is-tilting');
+        phone.style.setProperty('--tilt-rx', '0deg');
+        phone.style.setProperty('--tilt-ry', '0deg');
+        stage.querySelectorAll('[data-depth]').forEach(layer => {
+            layer.style.transform = '';
+        });
+    };
     stage.addEventListener('mousemove', event => {
+        if (!desktop.matches) return;
         const rect = stage.getBoundingClientRect();
         const px = (event.clientX - rect.left) / rect.width;
         const py = (event.clientY - rect.top) / rect.height;
-        if (!window.matchMedia('(min-width: 1024px)').matches) return;
-        phone.style.setProperty('--ry', `${-8 + (px - 0.5) * -6}deg`);
-        phone.style.setProperty('--rx', `${4 + (py - 0.5) * 4}deg`);
-        stage.querySelectorAll('[data-depth]').forEach(layer => {
-            const depth = Number(layer.dataset.depth) || 12;
-            layer.style.transform = `translate3d(${(px - 0.5) * depth}px, ${(py - 0.5) * depth}px, 0)`;
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+            frame = 0;
+            phone.classList.add('is-tilting');
+            phone.style.setProperty('--tilt-ry', `${((px - 0.5) * -3).toFixed(2)}deg`);
+            phone.style.setProperty('--tilt-rx', `${((0.5 - py) * 2).toFixed(2)}deg`);
+            stage.querySelectorAll('[data-depth]').forEach(layer => {
+                const depth = Number(layer.dataset.depth) || 8;
+                layer.style.transform = `translate3d(${((px - 0.5) * depth).toFixed(1)}px, ${((py - 0.5) * depth).toFixed(1)}px, 0)`;
+            });
         });
     });
-    stage.addEventListener('mouseleave', () => {
-        phone.style.removeProperty('--ry');
-        phone.style.removeProperty('--rx');
-        stage.querySelectorAll('[data-depth]').forEach(layer => {
-            layer.style.transform = '';
+    stage.addEventListener('mouseleave', resetTilt);
+}
+
+function bindFlowSteps() {
+    const steps = [...document.querySelectorAll('#patientFlow .flow-step')];
+    if (!steps.length) return;
+
+    const markAll = () => {
+        steps.forEach((step, index) => {
+            step.classList.add('is-in');
+            step.classList.toggle('is-active', index === steps.length - 1);
+        });
+    };
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        markAll();
+        return;
+    }
+
+    let next = 0;
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const step = entry.target;
+            const index = steps.indexOf(step);
+            if (index < 0 || step.classList.contains('is-in')) return;
+            window.setTimeout(() => {
+                step.classList.add('is-in');
+                steps.forEach((node, i) => node.classList.toggle('is-active', i === index));
+            }, index * 120);
+            observer.unobserve(step);
+            next = Math.max(next, index + 1);
+            if (next >= steps.length) observer.disconnect();
+        });
+    }, { threshold: 0.45, rootMargin: '0px 0px -8% 0px' });
+
+    steps.forEach(step => observer.observe(step));
+}
+
+function bindClinicFlow() {
+    const root = document.getElementById('clinicFlow');
+    if (!root) return;
+    const steps = [...root.querySelectorAll('.clinic-flow-step')];
+    const arrows = [...root.querySelectorAll('.clinic-flow-arrow')];
+
+    const activate = () => {
+        root.classList.add('is-in');
+        steps.forEach((step, index) => {
+            window.setTimeout(() => step.classList.add('is-on'), reduceMotion ? 0 : 180 + index * 220);
+        });
+        arrows.forEach((arrow, index) => {
+            window.setTimeout(() => arrow.classList.add('is-on'), reduceMotion ? 0 : 280 + index * 220);
+        });
+    };
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+        activate();
+        return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            activate();
+            observer.disconnect();
+        });
+    }, { threshold: 0.35 });
+
+    observer.observe(root);
+}
+
+function bindAppDemo() {
+    const root = document.getElementById('appDemo');
+    if (!root) return;
+    const screen = document.getElementById('demoScreen');
+    const img = screen?.querySelector('[data-demo-img]');
+    const tabs = [...root.querySelectorAll('.demo-tab')];
+    if (!screen || !img || !tabs.length) return;
+
+    const shots = {
+        home: {
+            src: 'images/shifoyol-app-home.png',
+            altKey: 'landing.phones.home',
+            fallback: "ShifoYo‘l ilovasining bosh sahifasi"
+        },
+        map: {
+            src: 'images/app-clinic-map.jpg',
+            altKey: 'landing.phones.map',
+            fallback: "ShifoYo‘l ilovasidagi klinikalar xaritasi"
+        },
+        ai: {
+            src: 'images/shifoyol-ai-consultant.png',
+            altKey: 'landing.phones.ai',
+            fallback: "ShifoYo‘l ilovasidagi AI konsultant"
+        },
+        book: {
+            src: 'images/app-booking-confirm.jpg',
+            altKey: 'landing.phones.book',
+            fallback: "ShifoYo‘l ilovasida tasdiqlangan qabul"
+        }
+    };
+
+    let current = 'home';
+    let swapping = false;
+
+    const setShot = (name) => {
+        const shot = shots[name];
+        if (!shot || name === current || swapping) return;
+        current = name;
+        tabs.forEach(tab => {
+            const on = tab.dataset.demo === name;
+            tab.classList.toggle('is-active', on);
+            tab.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+
+        const apply = () => {
+            img.src = shot.src;
+            img.setAttribute('data-i18n-alt', shot.altKey);
+            img.alt = t(shot.altKey, shot.fallback);
+            screen.classList.remove('is-swapping');
+            swapping = false;
+        };
+
+        if (reduceMotion) {
+            apply();
+            return;
+        }
+
+        swapping = true;
+        screen.classList.add('is-swapping');
+        window.setTimeout(apply, 160);
+    };
+
+    tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => setShot(tab.dataset.demo));
+        tab.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'Home' && event.key !== 'End') return;
+            event.preventDefault();
+            let next = index;
+            if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+            if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+            if (event.key === 'Home') next = 0;
+            if (event.key === 'End') next = tabs.length - 1;
+            tabs[next].focus();
+            setShot(tabs[next].dataset.demo);
         });
     });
 }
@@ -796,7 +950,7 @@ function bindReveal() {
             return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
         });
         items.forEach((el, index) => {
-            el.style.setProperty('--reveal-delay', `${Math.min(index, 2) * 200}ms`);
+            el.style.setProperty('--reveal-delay', `${Math.min(index, 3) * 90}ms`);
             el.classList.add('is-in');
         });
     };
@@ -809,21 +963,29 @@ function bindReveal() {
         });
         if (!batch.length) return;
         window.clearTimeout(batchTimer);
-        batchTimer = window.setTimeout(flush, 40);
-    }, { threshold: 0.22, rootMargin: '0px 0px -12% 0px' });
+        batchTimer = window.setTimeout(flush, 24);
+    }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
 
     targets.forEach(target => {
         const rect = target.getBoundingClientRect();
-        const seen = rect.top < window.innerHeight * 0.4 && rect.bottom > 24;
+        const seen = rect.top < window.innerHeight * 0.72 && rect.bottom > 24;
         if (seen) target.classList.add('is-in');
         else observer.observe(target);
     });
+    document.documentElement.classList.add('has-reveal');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    const revealFailsafe = window.setTimeout(() => {
+        document.querySelectorAll('.reveal, .faq-item, .device, #contact .section-head, #clinics .section-head').forEach(el => {
+            el.classList.add('is-in');
+        });
+    }, 2500);
+
+    try {
     document.documentElement.classList.toggle('reduced-motion', reduceMotion);
 
-    if (typeof amplitude !== 'undefined') {
+    if (typeof amplitude !== 'undefined' && typeof amplitude.track === 'function') {
         amplitude.track('landing_visit');
     }
 
@@ -843,6 +1005,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 updateScrollProgress();
                 updateShowcaseDrift();
                 updateStageTilt();
+                updateHeroScroll();
                 updateStoryParallax();
                 ticking = false;
             });
@@ -973,6 +1136,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     bindTilt(document.querySelectorAll('.tilt-card, .spotlight-card'));
     bindHeroTilt();
+    bindAppDemo();
+    bindFlowSteps();
+    bindClinicFlow();
     bindMagnetic();
     bindFaq();
     bindMobileMenu();
@@ -1009,5 +1175,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             stepIndex = (stepIndex + 1) % appSteps.length;
         }, 3200);
+    }
+    window.clearTimeout(revealFailsafe);
+    } catch (err) {
+        window.clearTimeout(revealFailsafe);
+        document.documentElement.classList.remove('has-reveal');
+        document.querySelectorAll('.reveal, .faq-item, .device, #contact .section-head, #clinics .section-head').forEach(el => {
+            el.classList.add('is-in');
+        });
+        console.error('Landing init failed', err);
     }
 });
