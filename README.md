@@ -1,82 +1,56 @@
-# HTML
+# ShifoYo‘l landing
 
-A modern HTML project utilizing Tailwind CSS for building responsive web applications with minimal setup.
+Public marketing site for [ShifoYo‘l](https://shifoyol.uz): patients, clinics, and product entry points.
 
-## 🚀 Features
+This repository is the **landing only**. The mobile/web app (`app.shifoyol.uz`), API (`api.shifoyol.uz`), and Telegram bot servers are separate projects.
 
-- **HTML5** - Modern HTML structure with best practices
-- **Tailwind CSS** - Utility-first CSS framework for rapid UI development
-- **Custom Components** - Pre-built component classes for buttons and containers
-- **NPM Scripts** - Easy-to-use commands for development and building
-- **Responsive Design** - Mobile-first approach for all screen sizes
-
-## 📋 Prerequisites
-
-- Node.js (v12.x or higher)
-- npm or yarn
-
-## 🛠️ Installation
-
-1. Install dependencies:
-```bash
-npm install
-# or
-yarn install
-```
-
-2. Start the development server:
-```bash
-npm run dev
-# or
-yarn dev
-```
-
-## 📁 Project Structure
-
-```
-html_app/
-├── css/
-│   ├── tailwind.css   # Tailwind source file with custom utilities
-│   └── main.css       # Compiled CSS (generated)
-├── pages/             # HTML pages
-├── index.html         # Main entry point
-├── package.json       # Project dependencies and scripts
-└── tailwind.config.js # Tailwind CSS configuration
-```
-
-## 🎨 Styling
-
-This project uses Tailwind CSS for styling. Custom utility classes include:
-
-
-## 🧩 Customization
-
-To customize the Tailwind configuration, edit the `tailwind.config.js` file:
-
-
-## 📦 Build for Production
-
-Build the CSS for production:
+## Local preview
 
 ```bash
-npm run build:css
-# or
-yarn build:css
+python3 -m http.server 4173
 ```
 
-## 📱 Responsive Design
+Open `http://127.0.0.1:4173/`.
 
-The app is built with responsive design using Tailwind CSS breakpoints:
+Optional: set `API_URL` and run `node scripts/inject-env.js` to rewrite `js/api-config.js`.
 
-- `sm`: 640px and up
-- `md`: 768px and up
-- `lg`: 1024px and up
-- `xl`: 1280px and up
-- `2xl`: 1536px and up
+## Telegram destinations
 
-## 🙏 Acknowledgments
+Canonical handles are defined in `js/telegram-config.js` (no bot tokens).
 
-- Built with [Rocket.new](https://rocket.new)
-- Powered by HTML and Tailwind CSS
+| Role | Handle | Public URL |
+| --- | --- | --- |
+| Main patient bot | `@shifoyol_bot` | `https://t.me/shifoyol_bot?start=site` |
+| Clinic partnership | `@shifoyol_admin` | `https://t.me/shifoyol_admin` |
+| News channel | `@shifo_yol` | `https://t.me/shifo_yol` |
 
-Built with ❤️ on Rocket.new
+Do **not** use `@shifoyol_uz`, `@shifoyol_test_bot`, or `@shifoyol_contact_bot` as the main patient bot in the public UI.
+
+Bot tokens must never appear in HTML, JS, locales, logs, or Git. Keep them only on the bot/API host.
+
+## Product links
+
+- Web app: `https://app.shifoyol.uz`
+- App Store / Google Play badges are on the homepage
+- Landing clinics strip: `GET https://api.shifoyol.uz/v1/landing/clinics`
+- Clinic lead form: `POST https://api.shifoyol.uz/v1/landing/contact`
+
+## Structure
+
+```
+index.html          Patient landing
+clinics.html        Clinic partnership page
+privacy.html / terms.html / cookies.html / 404.html
+admin/              Landing admin shell (calls remote API)
+css/site.css
+js/main.js
+js/telegram-config.js
+js/api-config.js
+locales/{uz,ru,en}/translation.json
+```
+
+## Notes
+
+- Languages: UZ / RU / EN via `?lang=` and the header switcher.
+- Analytics load only after cookie consent.
+- `SHIFOYOL_AUDIT_REPORT.md` and `TELEGRAM_INTEGRATION_REPORT.md` describe audit status.

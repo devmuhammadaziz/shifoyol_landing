@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShifoYo'l — Cookie</title>
+    <meta name="description" content="ShifoYo'l cookie va analitika haqida.">
+    <link rel="canonical" href="https://shifoyol.uz/cookies.html">
+    <link rel="icon" type="image/x-icon" href="public/favicon.ico">
+    <link rel="stylesheet" href="css/site.css?v=69">
+    <script>
+        (function () {
+            var theme = 'light';
+            try {
+                var stored = localStorage.getItem('theme');
+                if (stored === 'light' || stored === 'dark') theme = stored;
+            } catch (e) {}
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.style.colorScheme = theme;
+        })();
+    </script>
+</head>
+<body class="legal-page">
+    <main class="section">
+        <div class="wrap" style="max-width: 760px">
+            <p class="eyebrow">ShifoYo'l</p>
+            <h1 data-i18n="cookies.title">Cookie</h1>
+            <p class="lead" data-i18n="cookies.text">Zarur cookie’lar saytni ochish va tilni eslab qolish uchun kerak. Analitika va seans yozuvi faqat «Qabul qilish» tugmasidan keyin yoqiladi va seanslarning bir qismini qamrab oladi.</p>
+            <p class="lead"><a href="index.html" data-i18n="privacy_page.back_home">Bosh sahifaga</a></p>
+        </div>
+    </main>
+    <script src="js/telegram-config.js"></script>
+    <script src="js/main.js?v=70"></script>
+</body>
+</html>

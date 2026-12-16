@@ -33,7 +33,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/site.css?v=35">
+    <link rel="stylesheet" href="css/site.css?v=69">
     <link rel="stylesheet" href="css/clinics.css?v=37">
 </head>
 <body class="clinics-page">
@@ -384,7 +384,8 @@
                 <div class="footer-links">
                     <a href="index.html" data-i18n="b2bpage.navPatients">Bemorlar uchun</a>
                     <a href="privacy.html" data-i18n="footer.privacy">Maxfiylik siyosati</a>
-                    <a href="terms.html" data-i18n="footer.terms">Foydalanish shartlari</a>
+                    <a href="terms.html#clinic-offer" data-i18n="footer.terms">Foydalanish shartlari</a>
+                    <a href="cookies.html" data-i18n="footer.cookies">Cookie</a>
                 </div>
             </div>
         </div>
@@ -409,15 +410,23 @@
                     <input type="tel" id="clinicPhone" name="phoneNumber" required autocomplete="tel" placeholder="+998901234567">
                     <span class="field-error" id="clinicPhoneError" hidden data-i18n="modal.error.phone">To'g'ri telefon raqamini kiriting</span>
                 </label>
-                <button type="submit" class="btn btn-primary" data-i18n="modal.submit">Ro'yxatdan o'tish</button>
+                <label class="consent">
+                    <input type="checkbox" id="clinicConsent" name="consent" required>
+                    <span data-i18n="modal.consent">Ma’lumotlarimni qayta ishlashga roziman. <a href="privacy.html">Maxfiylik siyosati</a></span>
+                </label>
+                <div class="hp-field" aria-hidden="true">
+                    <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="modal.submit">So‘rov yuborish</button>
             </form>
             <p class="fine"><span data-i18n="contact.info.telegram.label">Telegram</span>: <a href="https://t.me/shifoyol_admin" target="_blank" rel="noopener noreferrer">@shifoyol_admin</a></p>
-            <div id="successMessage" class="success" hidden><p data-i18n="modal.success">Ro'yxatdan o'tish muvaffaqiyatli yakunlandi!</p></div>
+            <div id="successMessage" class="success" hidden><p data-i18n="modal.success">So‘rov yuborildi. Tez orada bog‘lanamiz.</p></div>
         </div>
     </div>
 
     <script src="js/api-config.js"></script>
-    <script src="js/main.js?v=35"></script>
+    <script src="js/telegram-config.js"></script>
+    <script src="js/main.js?v=70"></script>
     <script src="js/clinics.js?v=35"></script>
 </body>
 </html>

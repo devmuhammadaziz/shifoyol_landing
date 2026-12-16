@@ -18,7 +18,7 @@ function t(key, fallback) {
 async function setLanguage(lang) {
     let response;
     try {
-        response = await fetch(`locales/${lang}/translation.json?v=45`);
+        response = await fetch(`locales/${lang}/translation.json?v=74`);
         if (!response.ok) throw new Error('missing locale');
     } catch {
         if (lang !== 'uz') switchLanguage('uz');
@@ -34,6 +34,7 @@ async function setLanguage(lang) {
     }
     syncThemeToggle();
     if (clinicCache.length) paintClinics();
+    updateDealCalcs();
 
     // Update the lang attribute of the html tag
     document.documentElement.lang = lang;
@@ -101,8 +102,18 @@ function getNestedTranslation(translations, key) {
 }
 
 // Function to switch language and update active button
-function switchLanguage(lang) {
+function langFromUrl() {
+    const value = new URLSearchParams(window.location.search).get('lang');
+    return value === 'uz' || value === 'ru' || value === 'en' ? value : '';
+}
+
+function switchLanguage(lang, options) {
     localStorage.setItem('language', lang);
+    if (options && options.updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
     setLanguage(lang);
 
     // Update active state for language switcher buttons
@@ -195,13 +206,98 @@ function updateStageTilt() {
     stage.style.setProperty('--stage-rx', `${rx.toFixed(2)}deg`);
 }
 
+function setHeroPhoneFocus(phone, focus) {
+    if (!phone) return;
+    const narrow = reduceMotion || window.innerWidth < 960;
+    const next = narrow ? 'center' : (focus || 'center');
+    const targetClass = `is-focus-${next}`;
+    const changed = phone.dataset.scrollFocus !== next || !phone.classList.contains(targetClass);
+    if (!changed) return;
+
+    if (!narrow) {
+        phone.querySelectorAll('.iphone').forEach(el => {
+            el.style.setProperty('animation', 'none', 'important');
+            el.style.setProperty('translate', '0px');
+        });
+        void phone.offsetWidth;
+    }
+
+    phone.dataset.scrollFocus = next;
+    phone.classList.remove('is-focus-left', 'is-focus-right', 'is-focus-center');
+    phone.classList.add(targetClass);
+
+    if (narrow) return;
+
+    phone.querySelectorAll('.iphone').forEach(el => {
+        el.style.removeProperty('animation');
+        el.style.removeProperty('translate');
+    });
+    const front = phone.querySelector(`.iphone-${next}`);
+    const glint = front?.querySelector('.iphone-glint');
+    if (!glint) return;
+    glint.style.animation = 'none';
+    void glint.offsetWidth;
+    glint.style.animation = '';
+}
+
 function updateHeroScroll() {
     const phone = document.getElementById('heroPhone');
-    if (!phone || reduceMotion) return;
-    const rect = phone.getBoundingClientRect();
+    if (!phone) return;
     const view = window.innerHeight || 1;
-    const progress = Math.min(1, Math.max(0, (view * 0.55 - rect.top) / (view * 0.85)));
-    phone.style.setProperty('--lift', `${(progress * -6).toFixed(1)}px`);
+
+    if (reduceMotion) {
+        phone.style.setProperty('--ry', '0deg');
+        phone.style.setProperty('--rx', '0deg');
+        phone.style.setProperty('--lift', '0px');
+        setHeroPhoneFocus(phone, 'center');
+        return;
+    }
+
+    // Continuous cluster turn/tilt while the film (hero + story) scrolls.
+    const film = document.getElementById('film') || phone;
+    const filmRect = film.getBoundingClientRect();
+    const span = Math.max(filmRect.height - view * 0.4, view);
+    const travel = Math.min(1, Math.max(0, (view * 0.4 - filmRect.top) / span));
+    // Keep tilt gentle so 3D rotation stays inside the stage column.
+    const ry = (travel - 0.45) * 10;
+    const rx = (0.5 - travel) * 4;
+    const lift = travel * -8;
+    phone.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+    phone.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+    phone.style.setProperty('--lift', `${lift.toFixed(1)}px`);
+
+    const narrow = window.innerWidth < 960;
+    if (narrow) {
+        setHeroPhoneFocus(phone, 'center');
+        return;
+    }
+
+    // Keep the default three-phone hero composition until story beats enter the reading band.
+    const hero = document.querySelector('.film .hero');
+    const heroBottom = hero?.getBoundingClientRect().bottom ?? 0;
+    if (heroBottom > view * 0.58) {
+        setHeroPhoneFocus(phone, 'center');
+        return;
+    }
+
+    const mark = view * 0.42;
+    let focus = 'center';
+    let best = Infinity;
+    let found = false;
+    const active = document.querySelector('#story .beat.is-active');
+    document.querySelectorAll('#story .beat').forEach(beat => {
+        const rect = beat.getBoundingClientRect();
+        if (rect.top > view * 0.72 || rect.bottom < view * 0.22) return;
+        const mid = (rect.top + rect.bottom) * 0.5;
+        const dist = Math.abs(mid - mark);
+        if (dist < best) {
+            best = dist;
+            focus = beat.dataset.phone || 'center';
+            found = true;
+        }
+    });
+    if (!found && active?.dataset.phone) focus = active.dataset.phone;
+    setHeroPhoneFocus(phone, focus);
 }
 
 function updateStoryParallax() {
@@ -583,6 +679,121 @@ function bindFlowSteps() {
     steps.forEach(step => observer.observe(step));
 }
 
+function formatMoney(amount) {
+    const rounded = Math.round(Number(amount) || 0);
+    const grouped = String(Math.abs(rounded)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const signed = rounded < 0 ? `-${grouped}` : grouped;
+    return `${signed} ${t('landing.calcs.currency', 'so‘m')}`;
+}
+
+function formatPercent(value) {
+    const n = Number(value);
+    const text = Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, '');
+    return `${text}%`;
+}
+
+function readCalcNumber(input, fallback) {
+    if (!input) return fallback;
+    const raw = Number(input.value);
+    if (!Number.isFinite(raw)) return fallback;
+    let value = raw;
+    if (input.min !== '') {
+        const min = Number(input.min);
+        if (Number.isFinite(min)) value = Math.max(min, value);
+    }
+    if (input.max !== '') {
+        const max = Number(input.max);
+        if (Number.isFinite(max)) value = Math.min(max, value);
+    }
+    return value;
+}
+
+function syncRangeOutput(range, output) {
+    if (!range) return;
+    const text = formatPercent(range.value);
+    if (output) output.textContent = text;
+    range.setAttribute('aria-valuenow', range.value);
+    range.setAttribute('aria-valuetext', text);
+}
+
+function updateDealCalcs() {
+    const root = document.getElementById('dealCalcs');
+    if (!root) return;
+
+    const commPrice = readCalcNumber(document.getElementById('commPrice'), 200000);
+    const commRate = readCalcNumber(document.getElementById('commRate'), 4);
+    const commShifo = commPrice * (commRate / 100);
+    const commClinic = commPrice - commShifo;
+    syncRangeOutput(document.getElementById('commRate'), document.getElementById('commRateOut'));
+    const commShifoEl = document.getElementById('commShifo');
+    const commClinicEl = document.getElementById('commClinic');
+    if (commShifoEl) commShifoEl.textContent = formatMoney(commShifo);
+    if (commClinicEl) commClinicEl.textContent = formatMoney(commClinic);
+
+    const promoPrice = readCalcNumber(document.getElementById('promoPrice'), 200000);
+    const promoRate = readCalcNumber(document.getElementById('promoRate'), 10);
+    const patientRate = promoRate / 2;
+    const clinicReturnRate = promoRate * 0.2;
+    const shifoRate = promoRate * 0.3;
+    const patientPays = promoPrice * (1 - patientRate / 100);
+    const clinicRevenue = promoPrice * (1 - shifoRate / 100);
+    const shifoNet = promoPrice * (shifoRate / 100);
+    syncRangeOutput(document.getElementById('promoRate'), document.getElementById('promoRateOut'));
+    const splitHint = document.getElementById('promoSplitHint');
+    if (splitHint) {
+        const template = t(
+            'landing.calcs.promoSplitHint',
+            '{rate}% = {patient}% chegirma · {clinic}% klinikaga qaytadi · {shifo}% ShifoYo‘lda'
+        );
+        splitHint.textContent = template
+            .replace('{rate}', formatPercent(promoRate).replace('%', ''))
+            .replace('{patient}', formatPercent(patientRate).replace('%', ''))
+            .replace('{clinic}', formatPercent(clinicReturnRate).replace('%', ''))
+            .replace('{shifo}', formatPercent(shifoRate).replace('%', ''));
+    }
+    const promoPatientEl = document.getElementById('promoPatient');
+    const promoClinicEl = document.getElementById('promoClinic');
+    const promoShifoEl = document.getElementById('promoShifo');
+    if (promoPatientEl) promoPatientEl.textContent = formatMoney(patientPays);
+    if (promoClinicEl) promoClinicEl.textContent = formatMoney(clinicRevenue);
+    if (promoShifoEl) promoShifoEl.textContent = formatMoney(shifoNet);
+}
+
+function bindDealCalcs() {
+    const root = document.getElementById('dealCalcs');
+    if (!root) return;
+
+    const onInput = (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLInputElement)) return;
+        if (target.type === 'number') {
+            const min = Number(target.min);
+            if (Number.isFinite(min) && Number(target.value) < min && target.value !== '') {
+                // Keep typing free; clamp only on blur / calc via readCalcNumber.
+            }
+        }
+        updateDealCalcs();
+    };
+
+    root.querySelectorAll('input').forEach(input => {
+        input.addEventListener('input', onInput);
+        input.addEventListener('change', onInput);
+        if (input.type === 'number') {
+            input.addEventListener('blur', () => {
+                const value = readCalcNumber(input, Number(input.defaultValue) || 200000);
+                if (String(value) !== input.value) input.value = String(Math.round(value));
+                updateDealCalcs();
+            });
+        }
+    });
+
+    root.querySelectorAll('form').forEach(form => {
+        form.addEventListener('submit', event => event.preventDefault());
+    });
+
+    updateDealCalcs();
+}
+
 function bindClinicFlow() {
     const root = document.getElementById('clinicFlow');
     if (!root) return;
@@ -775,9 +986,17 @@ function bindStory() {
             if (on) link.setAttribute('aria-current', 'true');
             else link.removeAttribute('aria-current');
         });
-        beats.forEach(beat => beat.classList.toggle('is-active', beat.id === id));
+        beats.forEach(beat => {
+            const on = beat.id === id;
+            beat.classList.toggle('is-active', on);
+            if (on) beat.classList.add('is-in');
+        });
         const beat = document.getElementById(id);
         if (beat?.dataset.shot) setShot(beat.dataset.shot);
+        const heroPhone = document.getElementById('heroPhone');
+        if (heroPhone) {
+            updateHeroScroll();
+        }
     };
 
     if (!reduce) document.documentElement.classList.add('motion', 'story-ready');
@@ -798,10 +1017,17 @@ function bindStory() {
     const syncStory = () => {
         const focus = window.innerHeight * 0.42;
         let active = null;
+        let best = Infinity;
         beats.forEach(beat => {
             const rect = beat.getBoundingClientRect();
             if (rect.top < window.innerHeight * 0.82 && rect.bottom > 64) beat.classList.add('is-in');
-            if (rect.top <= focus && rect.bottom >= focus) active = beat;
+            if (rect.bottom < 72 || rect.top > window.innerHeight - 72) return;
+            const mid = (rect.top + rect.bottom) * 0.5;
+            const dist = Math.abs(mid - focus);
+            if (dist < best) {
+                best = dist;
+                active = beat;
+            }
         });
         if (active) setActive(active.id);
     };
@@ -814,9 +1040,21 @@ function bindStory() {
         });
     }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
 
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            const id = (link.getAttribute('href') || '').replace(/^#/, '');
+            if (!id) return;
+            window.requestAnimationFrame(() => setActive(id));
+        });
+    });
+
     window.requestAnimationFrame(() => {
         revealVisible();
         syncStory();
+        if (beats[0] && !document.querySelector('.beat.is-active')) {
+            beats[0].classList.add('is-in', 'is-active');
+            setActive(beats[0].id);
+        }
         beats.forEach(beat => {
             if (!beat.classList.contains('is-in')) reveal.observe(beat);
         });
@@ -975,6 +1213,112 @@ function bindReveal() {
     document.documentElement.classList.add('has-reveal');
 }
 
+function loadAnalytics() {
+    if (window.__analyticsLoaded) return;
+    window.__analyticsLoaded = true;
+    const amplitudeScript = document.createElement('script');
+    amplitudeScript.src = 'https://cdn.amplitude.com/script/b22d7dd7890a5c8e5aec95701817435e.js';
+    amplitudeScript.onload = () => {
+        try {
+            if (window.amplitude && window.sessionReplay && typeof window.amplitude.add === 'function') {
+                window.amplitude.add(window.sessionReplay.plugin({ sampleRate: 0.1 }));
+                window.amplitude.init('b22d7dd7890a5c8e5aec95701817435e', {
+                    fetchRemoteConfig: true,
+                    autocapture: {
+                        attribution: true,
+                        fileDownloads: true,
+                        formInteractions: true,
+                        pageViews: true,
+                        sessions: true,
+                        elementInteractions: true,
+                        webVitals: true
+                    }
+                });
+                window.amplitude.track('landing_visit');
+            }
+        } catch (e) {}
+    };
+    document.head.appendChild(amplitudeScript);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', 'G-XWDFW6MCDQ', { anonymize_ip: true });
+    const gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-XWDFW6MCDQ';
+    document.head.appendChild(gtagScript);
+}
+
+function syncTelegramLinks() {
+    const tg = window.SHIFOYOL_TELEGRAM;
+    if (!tg) return;
+
+    const blocked = new Set((tg.blockedPublicHandles || []).map(h => String(h).toLowerCase()));
+    const isBlocked = (href) => {
+        if (!href) return false;
+        try {
+            const u = new URL(href, window.location.origin);
+            if (u.hostname !== 't.me' && u.hostname !== 'telegram.me') return false;
+            const handle = u.pathname.replace(/^\//, '').split('/')[0].toLowerCase();
+            return blocked.has(handle);
+        } catch {
+            return false;
+        }
+    };
+
+    document.querySelectorAll('a[href*="t.me/"], a[href*="telegram.me/"]').forEach(link => {
+        const href = link.getAttribute('href') || '';
+        if (isBlocked(href)) {
+            link.setAttribute('href', tg.patientBotStart);
+            return;
+        }
+
+        const patient =
+            link.classList.contains('open-bot') ||
+            link.classList.contains('floating-contact') ||
+            link.classList.contains('contact-bot-cta') ||
+            link.matches('a.icon-link[href*="shifoyol_bot"]') ||
+            /@?shifoyol_bot\b/i.test(link.textContent || '');
+
+        if (patient) {
+            link.setAttribute('href', tg.patientBotStart);
+            return;
+        }
+
+        const clinic =
+            link.classList.contains('clinic-register') ||
+            link.classList.contains('clinic-path-link') ||
+            link.classList.contains('clinic-support-link') ||
+            /@?shifoyol_admin\b/i.test(link.textContent || '');
+
+        if (clinic) {
+            link.setAttribute('href', tg.clinicAdmin);
+            return;
+        }
+
+        if (/t\.me\/shifo_yol\b/i.test(href) || /telegram\.me\/shifo_yol\b/i.test(href)) {
+            link.setAttribute('href', tg.channel);
+        }
+    });
+}
+
+function bindCookies() {
+    const banner = document.getElementById('cookieBanner');
+    let choice = '';
+    try { choice = localStorage.getItem('cookie-choice') || ''; } catch (e) {}
+    if (choice === 'all') loadAnalytics();
+    if (!banner) return;
+    banner.hidden = Boolean(choice);
+    banner.querySelectorAll('[data-cookie]').forEach(button => {
+        button.addEventListener('click', () => {
+            const value = button.getAttribute('data-cookie');
+            try { localStorage.setItem('cookie-choice', value); } catch (e) {}
+            banner.hidden = true;
+            if (value === 'all') loadAnalytics();
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const revealFailsafe = window.setTimeout(() => {
         document.querySelectorAll('.reveal, .faq-item, .device, #contact .section-head, #clinics .section-head').forEach(el => {
@@ -985,15 +1329,12 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
     document.documentElement.classList.toggle('reduced-motion', reduceMotion);
 
-    if (typeof amplitude !== 'undefined' && typeof amplitude.track === 'function') {
-        amplitude.track('landing_visit');
-    }
-
     prepareServiceMarquee();
 
-    // Set initial language
-    const savedLang = localStorage.getItem('language') || 'uz';
-    switchLanguage(savedLang);
+    const urlLang = langFromUrl();
+    switchLanguage(urlLang || localStorage.getItem('language') || 'uz', { updateUrl: Boolean(urlLang) });
+    syncTelegramLinks();
+    bindCookies();
 
     if (document.getElementById('navbar')) {
         let ticking = false;
@@ -1017,7 +1358,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Add click listeners for language switcher
     document.querySelectorAll('.language-switcher button').forEach(button => {
-        button.addEventListener('click', () => switchLanguage(button.dataset.lang));
+        button.addEventListener('click', () => switchLanguage(button.dataset.lang, { updateUrl: true }));
     });
 
     document.querySelectorAll('a.clinic-register, button.open-registration').forEach(control => {
@@ -1072,11 +1413,32 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const clinicName = document.getElementById('clinicName')?.value?.trim();
             const phoneNumber = document.getElementById('clinicPhone')?.value?.trim();
-
-            if (!clinicName || !phoneNumber) return;
-
+            const consent = document.getElementById('clinicConsent');
+            const honeypot = clinicForm.querySelector('input[name="website"]');
             const submitBtn = clinicForm.querySelector('button[type="submit"]');
             const successMsg = document.getElementById('successMessage');
+            const showError = (key, fallback) => {
+                const err = document.getElementById('clinicPhoneError');
+                if (!err) return;
+                err.textContent = t(key, fallback);
+                err.hidden = false;
+            };
+
+            if (!clinicName || !phoneNumber) return;
+            if (consent && !consent.checked) {
+                showError('modal.error.consent', 'Davom etish uchun maxfiylik siyosatiga rozilik kerak.');
+                return;
+            }
+            if (honeypot && honeypot.value) {
+                clinicForm.reset();
+                if (successMsg) successMsg.hidden = false;
+                return;
+            }
+            const lastLead = Number(localStorage.getItem('clinicLeadAt') || 0);
+            if (Date.now() - lastLead < 60000) {
+                showError('modal.error.rate', 'So‘rov yuborildi. Bir daqiqadan keyin qayta urinib ko‘ring.');
+                return;
+            }
             const hideFields = () => {
                 const nameError = document.getElementById('clinicNameError');
                 const phoneError = document.getElementById('clinicPhoneError');
@@ -1095,6 +1457,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 if (res.ok) {
+                    localStorage.setItem('clinicLeadAt', String(Date.now()));
                     clinicForm.reset();
                     if (successMsg) successMsg.hidden = false;
                     setTimeout(() => {
@@ -1139,6 +1502,7 @@ document.addEventListener('DOMContentLoaded', () => {
     bindAppDemo();
     bindFlowSteps();
     bindClinicFlow();
+    bindDealCalcs();
     bindMagnetic();
     bindFaq();
     bindMobileMenu();

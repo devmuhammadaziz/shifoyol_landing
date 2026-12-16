@@ -26,20 +26,24 @@
     <meta name="keywords"
         content="shifoyol, shifo, клиника, клиники ташкента, частная клиника ташкент, лучшие клиники ташкента, dental clinic, зубная клиника, medical center, медицинский центр, family clinic, семейная клиника, глазная клиника, лор клиника, анализ, номер клиники, doctor tashkent, доктор ташкент, klinika 24/7, klinikalar, doctor uz">
     <link rel="canonical" href="https://shifoyol.uz/">
+    <link rel="alternate" hreflang="uz" href="https://shifoyol.uz/?lang=uz">
+    <link rel="alternate" hreflang="ru" href="https://shifoyol.uz/?lang=ru">
+    <link rel="alternate" hreflang="en" href="https://shifoyol.uz/?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://shifoyol.uz/?lang=uz">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://shifoyol.uz/">
     <meta property="og:title" content="ShifoYo'l — Kerakli shifokorni topish endi osonroq">
     <meta property="og:description"
         content="Klinikalarni qidiring, xizmatlar narxlarini solishtiring va o'zingizga qulay shifokorni tanlang.">
-    <meta property="og:locale" content="ru_UZ">
-    <meta property="og:locale:alternate" content="uz_UZ">
+    <meta property="og:locale" content="uz_UZ">
+    <meta property="og:locale:alternate" content="ru_UZ">
     <meta property="og:site_name" content="ShifoYo'l">
     <meta property="og:image" content="https://shifoyol.uz/images/2026-02-06_18.13.05-removebg-preview.png">
     <meta property="og:image:alt" content="ShifoYo'l">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ShifoYo'l — Клиники Ташкента | Медицинский центр">
+    <meta name="twitter:title" content="ShifoYo'l — Kerakli shifokorni topish endi osonroq">
     <meta name="twitter:description"
-        content="Поиск клиник Ташкента, онлайн-запись, частные клиники, dental clinic, medical center.">
+        content="Klinikalarni qidiring, xizmatlar narxlarini solishtiring va o'zingizga qulay shifokorni tanlang.">
     <meta name="twitter:image" content="https://shifoyol.uz/images/2026-02-06_18.13.05-removebg-preview.png">
     <meta name="theme-color" content="#ffffff">
     <meta property="og:locale:alternate" content="en_US">
@@ -48,33 +52,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="public/favicon.ico">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
-    <link rel="stylesheet" href="css/site.css?v=49">
-    <script src="https://cdn.amplitude.com/script/b22d7dd7890a5c8e5aec95701817435e.js"></script>
-    <script>
-        try {
-            if (window.amplitude && window.sessionReplay && typeof window.amplitude.add === 'function') {
-                window.amplitude.add(window.sessionReplay.plugin({ sampleRate: 1 }));
-                window.amplitude.init('b22d7dd7890a5c8e5aec95701817435e', {
-                    fetchRemoteConfig: true,
-                    autocapture: {
-                        attribution: true,
-                        fileDownloads: true,
-                        formInteractions: true,
-                        pageViews: true,
-                        sessions: true,
-                        elementInteractions: true,
-                        networkTracking: true,
-                        webVitals: true,
-                        frustrationInteractions: {
-                            errorClicks: true,
-                            deadClicks: true,
-                            rageClicks: true
-                        }
-                    }
-                });
-            }
-        } catch (e) {}
-    </script>
+    <link rel="stylesheet" href="css/site.css?v=79">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -99,13 +77,6 @@
         "description": "Умная платформа для управления здоровьем. Поиск клиник Ташкента, онлайн-запись, напоминания о лекарствах."
     }
     </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XWDFW6MCDQ"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-XWDFW6MCDQ');
-    </script>
 </head>
 
 <body>
@@ -116,14 +87,13 @@
     <header class="site-header" id="navbar">
         <div class="wrap header-bar">
             <a href="index.html" class="logo logo-text">
-                <img src="images/2026-02-06_18.13.05-removebg-preview.png" alt="" width="36" height="36">
+                <img class="logo-mark" src="images/2026-02-06_18.13.05-removebg-preview.png" alt="" width="58" height="58">
                 <span>ShifoYo'l</span>
             </a>
             <nav class="desktop-nav" data-i18n-aria="nav.primary" aria-label="Asosiy">
+                <a href="#about" data-i18n="nav.how">Qanday ishlaydi</a>
                 <a href="#story" data-i18n="narrative.eyebrow">Muammo va yechimlar</a>
                 <a href="#benefits" data-i18n="nav.benefits">Imkoniyatlar</a>
-                <a href="#clinic-partners" data-i18n="nav.forClinics">Klinikalar uchun</a>
-                <a href="#faq" data-i18n="nav.faq">Savollar</a>
                 <a href="#contact" data-i18n="nav.contact">Kontaktlar</a>
             </nav>
             <div class="nav-actions">
@@ -144,76 +114,30 @@
             </div>
         </div>
         <div id="mobileMenu" class="mobile-panel" hidden>
+            <a href="#about" data-i18n="nav.how">Qanday ishlaydi</a>
             <a href="#story" data-i18n="narrative.eyebrow">Muammo va yechimlar</a>
             <a href="#benefits" data-i18n="nav.benefits">Imkoniyatlar</a>
-            <a href="#clinic-partners" data-i18n="nav.forClinics">Klinikalar uchun</a>
-            <a href="#faq" data-i18n="nav.faq">Savollar</a>
             <a href="#contact" data-i18n="nav.contact">Kontaktlar</a>
             <a href="https://t.me/shifoyol_admin" target="_blank" rel="noopener noreferrer" class="btn btn-primary clinic-register" data-i18n="nav.cta">Klinikani ro'yxatdan o'tkazish</a>
         </div>
     </header>
 
     <main id="content">
-        <header class="hero">
+        <div class="film" id="film">
+        <header class="hero film-copy">
             <div class="hero-beam" aria-hidden="true"></div>
             <div class="hero-beam hero-beam-2" aria-hidden="true"></div>
             <div class="wrap hero-layout">
                 <div class="hero-copy">
                     <p class="eyebrow" data-i18n="hero.eyebrow">ShifoYo'l</p>
                     <h1>
-                        <span data-i18n="hero.title1">Kerakli shifokorni topish</span>
-                        <span class="accent" data-i18n="hero.title2">endi osonroq.</span>
+                        <span data-i18n="hero.title1">Shifokor qabuliga yozilish uchun</span>
+                        <span class="accent" data-i18n="hero.title2">soatlab qo‘ng‘iroq qilasizmi?</span>
                     </h1>
-                    <p class="lead" data-i18n="landing.hero.lead">Klinikani toping, xizmatni solishtiring va qabulga ilovada yoziling.</p>
-                    <div class="cta-stack" id="app">
-                        <div class="store-row">
-                            <a id="details-button" class="store-badge" href="https://apps.apple.com/uz/app/shifoyol/id6762605003" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store">
-                                <img class="badge-on-light" src="images/badge-app-store.svg" alt="" width="120" height="40">
-                                <img class="badge-on-dark" src="images/badge-app-store-white.svg" alt="" width="120" height="40">
-                            </a>
-                            <a class="store-badge" href="https://play.google.com/store/apps/details?id=uz.shifoyol.mobile" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
-                                <img src="images/badge-google-play.png" alt="" width="135" height="52">
-                            </a>
-                        </div>
-                        <p class="follow-caption" data-i18n="landing.follow.caption">Ulanib oling, kuzatib boring va yangiliklardan xabardor bo‘ling.</p>
-                        <div class="follow-row">
-                            <a class="follow-link" href="https://www.instagram.com/shifoyol?igsh=dmRybnI3cGc5d3F6&utm_source=qr" target="_blank" rel="noopener noreferrer" data-i18n-aria="nav.instagram" aria-label="Instagram">
-                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 4.6A4.4 4.4 0 1 0 16.4 12 4.4 4.4 0 0 0 12 7.6zm6.1-.9a1.05 1.05 0 1 0 1.05 1.05A1.05 1.05 0 0 0 18.1 6.7zM12 9.2A2.8 2.8 0 1 1 9.2 12 2.8 2.8 0 0 1 12 9.2z"/></svg>
-                                <span data-i18n="nav.instagram">Instagram</span>
-                            </a>
-                            <a class="follow-link" href="https://t.me/shifo_yol" target="_blank" rel="noopener noreferrer" data-i18n-aria="nav.telegram" aria-label="Telegram">
-                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
-                                <span data-i18n="nav.telegram">Telegram</span>
-                            </a>
-                        </div>
+                    <p class="lead" data-i18n="landing.hero.lead">Klinikani, shifokorni va dorixonani toping, xizmatni solishtiring va qabulga ilovada yoziling. Bemorlar uchun bepul.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#app" data-i18n="hero.cta.app">Ilovani yuklab olish</a>
                     </div>
-                </div>
-                <div class="hero-stage" id="heroStage">
-                    <div class="stage-glow" aria-hidden="true"></div>
-                    <div class="phone-cluster phone-cluster-solo" id="heroPhone">
-                        <figure class="iphone iphone-hero">
-                            <div class="iphone-body">
-                                <span class="iphone-btn silent" aria-hidden="true"></span>
-                                <span class="iphone-btn vol-up" aria-hidden="true"></span>
-                                <span class="iphone-btn vol-down" aria-hidden="true"></span>
-                                <span class="iphone-btn power" aria-hidden="true"></span>
-                                <div class="iphone-bezel">
-                                    <div class="iphone-screen">
-                                        <img src="images/shifoyol-app-home.png" width="473" height="1024" alt="ShifoYo‘l ilovasining bosh sahifasi" data-i18n-alt="landing.phones.home" fetchpriority="high" decoding="async">
-                                        <span class="iphone-glint" aria-hidden="true"></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </figure>
-                        <div class="brand-chip" data-depth="10">
-                            <svg class="brand-ecg" viewBox="0 0 120 56" aria-hidden="true">
-                                <path class="brand-ecg-base" d="M4 28 H28 l6 0 5-12 8 24 6-28 5 16 8 0 H116"/>
-                                <path class="brand-ecg-pulse" d="M4 28 H28 l6 0 5-12 8 24 6-28 5 16 8 0 H116"/>
-                            </svg>
-                            <img src="images/2026-02-06_18.13.05-removebg-preview.png" alt="" width="44" height="44">
-                        </div>
-                    </div>
-                    <div class="stage-floor" aria-hidden="true"></div>
                 </div>
             </div>
             <svg class="hero-ecg" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
@@ -221,6 +145,85 @@
                 <path class="ecg-pulse" d="M0 46 H160 l14 0 10-16 16 32 14-42 12 26 18 0 H1200"/>
             </svg>
         </header>
+        <div class="film-stage" id="heroStage" aria-hidden="false">
+            <div class="stage-glow" aria-hidden="true"></div>
+            <div class="phone-cluster is-focus-center" id="heroPhone" data-scroll-focus="center">
+                <figure class="iphone iphone-left" aria-hidden="true">
+                    <div class="iphone-body">
+                        <span class="iphone-btn silent" aria-hidden="true"></span>
+                        <span class="iphone-btn vol-up" aria-hidden="true"></span>
+                        <span class="iphone-btn vol-down" aria-hidden="true"></span>
+                        <span class="iphone-btn power" aria-hidden="true"></span>
+                        <div class="iphone-bezel">
+                            <div class="iphone-screen">
+                                <img src="images/app-clinic-map.jpg" width="471" height="1024" alt="" loading="lazy" decoding="async">
+                                <span class="iphone-glint" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+                </figure>
+                <figure class="iphone iphone-right" aria-hidden="true">
+                    <div class="iphone-body">
+                        <span class="iphone-btn silent" aria-hidden="true"></span>
+                        <span class="iphone-btn vol-up" aria-hidden="true"></span>
+                        <span class="iphone-btn vol-down" aria-hidden="true"></span>
+                        <span class="iphone-btn power" aria-hidden="true"></span>
+                        <div class="iphone-bezel">
+                            <div class="iphone-screen">
+                                <img src="images/app-booking-confirm.jpg" width="473" height="1024" alt="" loading="lazy" decoding="async">
+                                <span class="iphone-glint" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+                </figure>
+                <figure class="iphone iphone-center">
+                    <div class="iphone-body">
+                        <span class="iphone-btn silent" aria-hidden="true"></span>
+                        <span class="iphone-btn vol-up" aria-hidden="true"></span>
+                        <span class="iphone-btn vol-down" aria-hidden="true"></span>
+                        <span class="iphone-btn power" aria-hidden="true"></span>
+                        <div class="iphone-bezel">
+                            <div class="iphone-screen">
+                                <img src="images/shifoyol-app-home.png" width="473" height="1024" alt="ShifoYo‘l ilovasining bosh sahifasi" data-i18n-alt="landing.phones.home" fetchpriority="high" decoding="async">
+                                <span class="iphone-glint" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+                </figure>
+                <div class="brand-chip" data-depth="10">
+                    <svg class="brand-ecg" viewBox="0 0 120 56" aria-hidden="true">
+                        <path class="brand-ecg-base" d="M4 28 H28 l6 0 5-12 8 24 6-28 5 16 8 0 H116"/>
+                        <path class="brand-ecg-pulse" d="M4 28 H28 l6 0 5-12 8 24 6-28 5 16 8 0 H116"/>
+                    </svg>
+                    <img src="images/2026-02-06_18.13.05-removebg-preview.png" alt="" width="44" height="44">
+                </div>
+            </div>
+            <div class="stage-floor" aria-hidden="true"></div>
+        </div>
+        <div class="hero-cta film-cta" id="app">
+            <div class="wrap">
+                <div class="cta-stack">
+                    <p class="value-chip patient-free-chip" data-i18n="landing.capabilities.patientFree">Bemorlar uchun bepul</p>
+                    <div class="store-row">
+                        <a id="details-button" class="store-badge" href="https://apps.apple.com/uz/app/shifoyol/id6762605003" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store">
+                            <img class="badge-on-light" src="images/badge-app-store.svg" alt="" width="120" height="40">
+                            <img class="badge-on-dark" src="images/badge-app-store-white.svg" alt="" width="120" height="40">
+                        </a>
+                        <a class="store-badge" href="https://play.google.com/store/apps/details?id=uz.shifoyol.mobile" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
+                            <img src="images/badge-google-play.png" alt="" width="135" height="52">
+                        </a>
+                    </div>
+                    <a class="btn btn-secondary open-bot" href="https://t.me/shifoyol_bot?start=site" target="_blank" rel="noopener noreferrer" data-i18n="landing.paths.openBot">Telegramda ochish</a>
+                    <a class="clinic-path-link" href="https://t.me/shifoyol_admin" target="_blank" rel="noopener noreferrer" data-i18n-aria="landing.paths.clinicsAria" aria-label="Klinikalar uchun — @shifoyol_admin">
+                        <svg class="icon-telegram" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
+                        <span class="clinic-path-text">
+                            <strong data-i18n="landing.contact.label">Bog‘lanish</strong>
+                            <small>@shifoyol_admin</small>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
 
         <section class="section band story" id="story" aria-labelledby="storyHeading">
             <div class="wrap">
@@ -239,7 +242,7 @@
                     </nav>
                     <div class="story-stage">
                         <div class="story-beats">
-                        <article class="beat problem-card" id="beat-1" data-beat="1" style="--d:0">
+                        <article class="beat problem-card" id="beat-1" data-beat="1" data-phone="left" style="--d:0">
                             <div class="problem-main">
                                 <p class="problem-num">01</p>
                                 <div class="problem-icon" aria-hidden="true">
@@ -252,7 +255,6 @@
                                     <p class="problem-kicker solution-kicker" data-i18n="narrative.solution">Yechim</p>
                                     <p class="solution-text" data-i18n="narrative.b1.solution">ShifoYo'l orqali klinikalarni qidiring va ular haqidagi ma'lumotlarni bir joyda ko'ring.</p>
                                 </div>
-                                <a class="text-link" href="#clinics" hidden data-i18n="hero.cta.discover">Klinikalarni topish</a>
                             </div>
                             <div class="problem-visual">
                                 <div class="story-frame story-viz story-viz-map" aria-hidden="true">
@@ -269,7 +271,7 @@
                             </div>
                         </article>
 
-                        <article class="beat problem-card" id="beat-2" data-beat="2" style="--d:1">
+                        <article class="beat problem-card" id="beat-2" data-beat="2" data-phone="center" style="--d:1">
                             <div class="problem-main">
                                 <p class="problem-num">02</p>
                                 <div class="problem-icon" aria-hidden="true">
@@ -306,7 +308,7 @@
                             </div>
                         </article>
 
-                        <article class="beat problem-card" id="beat-3" data-beat="3" style="--d:2">
+                        <article class="beat problem-card" id="beat-3" data-beat="3" data-phone="right" style="--d:2">
                             <div class="problem-main">
                                 <p class="problem-num">03</p>
                                 <div class="problem-icon" aria-hidden="true">
@@ -330,7 +332,7 @@
                             </div>
                         </article>
 
-                        <article class="beat problem-card" id="beat-4" data-beat="4" style="--d:3">
+                        <article class="beat problem-card" id="beat-4" data-beat="4" data-phone="right" style="--d:3">
                             <div class="problem-main">
                                 <p class="problem-num">04</p>
                                 <div class="problem-icon" aria-hidden="true">
@@ -355,7 +357,7 @@
                             </div>
                         </article>
 
-                        <article class="beat problem-card" id="beat-5" data-beat="5" style="--d:4">
+                        <article class="beat problem-card" id="beat-5" data-beat="5" data-phone="center" style="--d:4">
                             <div class="problem-main">
                                 <p class="problem-num">05</p>
                                 <div class="problem-icon" aria-hidden="true">
@@ -383,145 +385,159 @@
                 </div>
             </div>
         </section>
+        </div>
+
+        <section class="section product-intro" id="about" aria-labelledby="aboutHeading">
+            <div class="wrap">
+                <header class="section-head reveal">
+                    <p class="eyebrow" data-i18n="productIntro.eyebrow">ShifoYo‘l nima?</p>
+                    <h2 id="aboutHeading" data-i18n="productIntro.title">Bemorlar va klinikalar uchun bitta tibbiy platforma</h2>
+                    <p class="lead" data-i18n="productIntro.lead">ShifoYo‘l orqali bemor klinikani, shifokorni va dorixonani topadi, qabulga yoziladi. Klinika esa shifokorlari, xizmatlari va yozuvlarini onlayn ko‘rsatadi.</p>
+                </header>
+                <p class="product-soon reveal" data-i18n="productIntro.soon">Tez orada — ko‘proq funksiya va yangiliklar.</p>
+                <div class="product-intro-grid reveal">
+                    <article class="product-intro-card">
+                        <p class="lane-chip lane-chip-patient" data-i18n="productIntro.patients.kicker">Bemorlar uchun</p>
+                        <h3 data-i18n="productIntro.patients.title">Kimlar uchun?</h3>
+                        <p data-i18n="productIntro.patients.text">Toshkentda shifokor, klinika yoki dorixona qidirayotgan bemorlar. Ilova bepul: qidiruv, xarita, xizmatlar, onlayn yozuv va dori eslatmasi.</p>
+                    </article>
+                    <article class="product-intro-card">
+                        <p class="lane-chip lane-chip-clinic" data-i18n="productIntro.clinics.kicker">Klinikalar uchun</p>
+                        <h3 data-i18n="productIntro.clinics.title">Klinikalar nima oladi?</h3>
+                        <p data-i18n="productIntro.clinics.text">Profil, shifokorlar va xizmatlar bemorlarga ochiq ko‘rinadi. Onlayn yozuvlar keladi, shifokor esa Telegram botda ularni ko‘rib chiqadi.</p>
+                    </article>
+                    <article class="product-intro-card product-intro-card-wide">
+                        <p class="lane-chip" data-i18n="productIntro.how.kicker">Qanday ishlaydi?</p>
+                        <h3 data-i18n="productIntro.how.title">3 qadam</h3>
+                        <ol class="product-how-list">
+                            <li data-i18n="productIntro.how.s1">Bemor ilova yoki Telegram orqali klinikani va shifokorni topadi.</li>
+                            <li data-i18n="productIntro.how.s2">Qulay vaqtni tanlab qabulga onlayn yoziladi — qo‘ng‘iroqsiz.</li>
+                            <li data-i18n="productIntro.how.s3">Yozuv klinikaga yetadi, shifokor botda ko‘radi va tasdiqlashi mumkin.</li>
+                        </ol>
+                    </article>
+                </div>
+            </div>
+        </section>
 
         <section class="section benefits" id="benefits" aria-labelledby="benefitsHeading">
             <div class="wrap">
                 <header class="section-head reveal benefits-intro">
                     <p class="eyebrow" data-i18n="nav.benefits">Imkoniyatlar</p>
-                    <h2 id="benefitsHeading" data-i18n="landing.capabilities.title">Bemorlar va klinikalar uchun aniq imkoniyatlar</h2>
-                    <p class="lead" data-i18n="landing.capabilities.text">Qidiruv, solishtirish, yozilish va klinikani onlayn ko‘rsatish — bitta platformada.</p>
+                    <h2 id="benefitsHeading" data-i18n="landing.capabilities.title">Bemor tinchroq topadi. Klinika aniqroq ko‘rinadi.</h2>
+                    <p class="lead" data-i18n="landing.capabilities.text">Qidiruv, onlayn yozuv va shifokor botida tasdiq — bitta bog‘langan oqim.</p>
                 </header>
 
                 <article class="audience audience-patients" id="features" aria-labelledby="patientBenefitsHeading">
-                    <header class="section-head reveal">
-                        <p class="value-chip" data-i18n="landing.capabilities.patientFree">Bemorlar uchun bepul</p>
-                        <p class="eyebrow" data-i18n="benefits.users.title">Bemorlar uchun</p>
-                        <h2 id="patientBenefitsHeading" data-i18n="benefits.scene.patientTitle">Sog'lig'ingiz uchun kerakli yechimlar bir joyda.</h2>
-                        <p class="lead" data-i18n="landing.flow.text">ShifoYo‘l bemorlarga klinika va shifokorni tez topishga yordam beradi.</p>
+                    <header class="section-head section-head-compact reveal">
+                        <p class="lane-chip lane-chip-patient" data-i18n="landing.flow.kicker">Bemorlar uchun</p>
+                        <h2 id="patientBenefitsHeading" data-i18n="landing.flow.title">Toping. Tanlang. Yoziling.</h2>
+                        <p class="lead lead-tight" data-i18n="landing.flow.text">Kerakli yordam bir joyda — xarita, xizmatlar, onlayn yozuv va dori eslatmasi.</p>
                     </header>
-                    <ul class="scene-grid">
-                        <li class="scene-card scene-find reveal">
-                            <div class="scene-media">
-                                <img class="scene-photo" src="images/benefit-building.jpg" width="1400" height="1867" alt="Zamonaviy klinika binosi" data-i18n-alt="benefits.scene.buildingAlt" data-story-parallax loading="lazy" decoding="async">
-                                <img class="scene-ui scene-ui-search" src="images/ui-clinic-search.png" width="437" height="160" alt="">
+                    <ul class="capability-list visual-steps">
+                        <li class="reveal">
+                            <span class="step-marker">01</span>
+                            <div>
+                                <h3 data-i18n="landing.flow.s1.title">Toping</h3>
+                                <p data-i18n="landing.capabilities.patientSearch">Xarita va qidiruvda yaqin klinika, shifokor va dorixonani toping.</p>
                             </div>
-                            <div class="scene-copy">
-                                <h3 data-i18n="benefits.scene.p1.title">Klinikalar</h3>
-                                <p data-i18n="landing.capabilities.patientSearch">Xarita va qidiruv orqali yaqin klinikalarni toping.</p>
-                            </div>
+                            <figure class="capability-shot" aria-hidden="true">
+                                <img src="images/app-clinic-map.jpg" width="471" height="1024" alt="" loading="lazy" decoding="async">
+                            </figure>
                         </li>
-                        <li class="scene-card scene-prices reveal">
-                            <div class="scene-media scene-media-stack">
-                                <img class="scene-ui-block" src="images/ui-clinic-search.png" width="437" height="160" alt="">
-                                <img class="scene-ui-block scene-ui-block-tile" src="images/ui-clinics-tile.png" width="214" height="128" alt="">
+                        <li class="reveal">
+                            <span class="step-marker">02</span>
+                            <div>
+                                <h3 data-i18n="landing.flow.s2.title">Tanlang</h3>
+                                <p data-i18n="landing.capabilities.patientPrices">Klinikalar ko‘rsatgan xizmatlarni yonma-yon solishtiring.</p>
                             </div>
-                            <div class="scene-copy">
-                                <h3 data-i18n="benefits.scene.p2.title">Narxlarni solishtirish</h3>
-                                <p data-i18n="landing.capabilities.patientPrices">Klinikalar ko‘rsatgan xizmat narxlarini solishtiring.</p>
-                            </div>
+                            <figure class="capability-shot" aria-hidden="true">
+                                <img src="images/ui-clinics-tile.png" width="214" height="128" alt="" loading="lazy" decoding="async">
+                            </figure>
                         </li>
-                        <li class="scene-card scene-specialist reveal">
-                            <div class="scene-media">
-                                <img class="scene-photo scene-photo-face" src="images/benefit-doctor.jpg" width="1400" height="933" alt="Oq xalatdagi shifokor zamonaviy klinika ichida" data-i18n-alt="benefits.scene.doctorAlt" data-story-parallax loading="lazy" decoding="async">
-                                <img class="scene-ui scene-ui-banner" src="images/ui-doctor-banner.png" width="437" height="200" alt="">
+                        <li class="reveal">
+                            <span class="step-marker">03</span>
+                            <div>
+                                <h3 data-i18n="landing.flow.s3.title">Yoziling</h3>
+                                <p data-i18n="landing.capabilities.patientDoctors">Qabulni ilova yoki Telegram orqali onlayn band qiling.</p>
                             </div>
-                            <div class="scene-copy">
-                                <h3 data-i18n="benefits.scene.p3.title">Shifokorlar</h3>
-                                <p data-i18n="landing.capabilities.patientDoctors">Shifokor va xizmatlar haqidagi ma’lumotni ko‘ring, mavjud bo‘lsa qabulga yoziling.</p>
-                            </div>
+                            <figure class="capability-shot" aria-hidden="true">
+                                <img src="images/app-appointments.jpg" width="473" height="1024" alt="" loading="lazy" decoding="async">
+                            </figure>
                         </li>
-                        <li class="scene-card scene-remind reveal">
-                            <div class="scene-media scene-media-remind">
-                                <div class="scene-remind-viz" aria-hidden="true">
-                                    <span class="remind-bell"></span>
-                                    <img class="scene-ui scene-ui-pill" src="images/ui-medication.png" width="216" height="126" alt="">
-                                </div>
+                        <li class="reveal">
+                            <span class="step-marker">04</span>
+                            <div>
+                                <h3 data-i18n="landing.capabilities.pharmacyTitle">Dorixonalar</h3>
+                                <p data-i18n="landing.capabilities.patientPharmacy">Yaqin dorixonalarni xaritada ko‘ring va kerakli joyini tanlang.</p>
                             </div>
-                            <div class="scene-copy">
-                                <h3 data-i18n="benefits.scene.p4.title">Dori eslatmalari</h3>
-                                <p data-i18n="landing.capabilities.patientReminders">Dori ichish vaqtini eslatma bilan kuzatib boring.</p>
-                            </div>
+                            <figure class="capability-shot" aria-hidden="true">
+                                <img src="images/app-clinic-map.jpg" width="471" height="1024" alt="" loading="lazy" decoding="async">
+                            </figure>
                         </li>
                     </ul>
 
-                    <div class="patient-demo" id="patientDemo">
-                        <header class="section-head reveal">
-                            <h3 id="flowHeading" data-i18n="landing.flow.title">Toping. Tanlang. Yoziling.</h3>
-                            <p class="lead" data-i18n="landing.capabilities.demoLead">Ilovadagi asosiy yo‘l — qisqa va tushunarli.</p>
-                        </header>
-                        <div class="product-layout">
-                            <ol class="flow" id="patientFlow">
-                                <li class="flow-step" data-flow-step="1">
-                                    <span class="flow-num" aria-hidden="true">1</span>
-                                    <div>
-                                        <h3 data-i18n="landing.flow.s1.title">Toping</h3>
-                                        <p data-i18n="landing.flow.s1.text">Xarita va qidiruvda yaqin klinikalarni ko‘ring.</p>
-                                    </div>
-                                </li>
-                                <li class="flow-step" data-flow-step="2">
-                                    <span class="flow-num" aria-hidden="true">2</span>
-                                    <div>
-                                        <h3 data-i18n="landing.flow.s2.title">Tanlang</h3>
-                                        <p data-i18n="landing.flow.s2.text">Xizmat, narx va shifokorni solishtiring.</p>
-                                    </div>
-                                </li>
-                                <li class="flow-step" data-flow-step="3">
-                                    <span class="flow-num" aria-hidden="true">3</span>
-                                    <div>
-                                        <h3 data-i18n="landing.flow.s3.title">Yoziling</h3>
-                                        <p data-i18n="landing.flow.s3.text">Qabulni ilovada tasdiqlang va dori eslatmasini sozlang.</p>
-                                    </div>
-                                </li>
-                            </ol>
-                            <div class="product-visual reveal" id="appDemo">
-                                <div class="demo-stack demo-stack-solo">
-                                    <figure class="iphone iphone-solo">
-                                        <div class="iphone-body">
-                                            <span class="iphone-btn silent" aria-hidden="true"></span>
-                                            <span class="iphone-btn vol-up" aria-hidden="true"></span>
-                                            <span class="iphone-btn vol-down" aria-hidden="true"></span>
-                                            <span class="iphone-btn power" aria-hidden="true"></span>
-                                            <div class="iphone-bezel">
-                                                <div class="iphone-screen" id="demoScreen">
-                                                    <img src="images/shifoyol-app-home.png" width="473" height="1024" alt="ShifoYo‘l ilovasining bosh sahifasi" data-i18n-alt="landing.phones.home" loading="lazy" decoding="async" data-demo-img>
-                                                    <span class="iphone-glint" aria-hidden="true"></span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </figure>
-                                </div>
-                                <div class="demo-controls" role="group" data-i18n-aria="landing.demo.group" aria-label="Ilova ekranlari">
-                                    <button type="button" class="demo-tab is-active" data-demo="home" aria-pressed="true" data-i18n="landing.demo.home">Bosh sahifa</button>
-                                    <button type="button" class="demo-tab" data-demo="map" aria-pressed="false" data-i18n="landing.demo.map">Xarita</button>
-                                    <button type="button" class="demo-tab" data-demo="ai" aria-pressed="false" data-i18n="landing.demo.ai">AI</button>
-                                    <button type="button" class="demo-tab" data-demo="book" aria-pressed="false" data-i18n="landing.demo.book">Qabul</button>
-                                </div>
-                            </div>
+                    <aside class="ai-assist reveal" aria-labelledby="aiAssistHeading">
+                        <div class="ai-assist-copy">
+                            <p class="problem-kicker" data-i18n="landing.ai.kicker">AI yordamchi</p>
+                            <h3 id="aiAssistHeading" data-i18n="landing.ai.title">Savolingizga dastlabki yo‘l-yo‘riq</h3>
+                            <p data-i18n="landing.ai.text">Alomatlar, umumiy ma’lumot va klinika tanlashga yordam. Bu shifokor emas — tibbiy qaror uchun mutaxassisga boring.</p>
                         </div>
-                    </div>
+                        <figure class="ai-assist-shot">
+                            <img src="images/app-ai-consultant.jpg" width="473" height="1024" alt="ShifoYo‘l AI konsultant ekrani" data-i18n-alt="landing.phones.ai" loading="lazy" decoding="async">
+                        </figure>
+                    </aside>
+                    <p class="patient-extra reveal" data-i18n="landing.capabilities.patientReminders">Dori ichish vaqtini eslatma bilan kuzatib boring.</p>
+                    <p class="patient-extra patient-soon reveal" data-i18n="productIntro.soon">Tez orada — ko‘proq funksiya va yangiliklar.</p>
                 </article>
 
                 <article class="audience audience-clinics" id="clinic-partners" aria-labelledby="clinicBenefitsHeading">
-                    <header class="section-head reveal">
-                        <p class="value-chip value-chip-clinic" data-i18n="landing.capabilities.clinicJoin">Klinikaga ulanish bepul • muvaffaqiyatli qabullardan kelishilgan komissiya</p>
-                        <p class="eyebrow" data-i18n="landing.clinics.kicker">Klinikalar uchun</p>
-                        <h2 id="clinicBenefitsHeading" data-i18n="landing.clinics.title">Klinikangiz ko‘proq bemorlarga ko‘rinsin</h2>
-                        <p class="lead" data-i18n="landing.clinics.text">ShifoYo‘l klinikangizni yangi bemorlarga tanitishga va onlayn yozuvlarni qabul qilishga yordam beradi.</p>
+                    <header class="section-head section-head-compact reveal">
+                        <p class="lane-chip lane-chip-clinic" data-i18n="landing.clinics.kicker">Klinikalar uchun</p>
+                        <h2 id="clinicBenefitsHeading" data-i18n="landing.clinics.title">Klinikangizni bemorlar osonroq topsin</h2>
+                        <p class="lead" data-i18n="landing.clinics.text">Ko‘rinish, onlayn yozuv va shifokor Telegram botida qabulni boshqarish.</p>
                     </header>
+
+                    <div class="clinic-visual-band clinic-visual-band-people reveal" aria-hidden="true">
+                        <img src="images/benefit-building.jpg" width="1400" height="1867" alt="" loading="lazy" decoding="async">
+                        <img src="images/benefit-doctor.jpg" width="1400" height="933" alt="" loading="lazy" decoding="async">
+                    </div>
+
+                    <ul class="clinic-benefit-grid">
+                        <li class="reveal">
+                            <span class="step-marker step-marker-sm">01</span>
+                            <strong data-i18n="landing.clinics.point2">Ko‘proq potensial bemorlarga yetib borasiz</strong>
+                            <p data-i18n="landing.clinicBenefits.discover">Qidiruv, xarita va katalogda klinikangiz topiladi.</p>
+                        </li>
+                        <li class="reveal">
+                            <span class="step-marker step-marker-sm">02</span>
+                            <strong data-i18n="landing.clinics.point1">Klinikangiz, shifokorlaringiz va xizmatlaringiz onlayn tanitiladi</strong>
+                            <p data-i18n="landing.clinicBenefits.profile">Profil orqali shifokorlar va xizmatlar ochiq ko‘rinadi.</p>
+                        </li>
+                        <li class="reveal">
+                            <span class="step-marker step-marker-sm">03</span>
+                            <strong data-i18n="landing.clinics.point3">Bemorlarning onlayn yozuvlarini qabul qilasiz</strong>
+                            <p data-i18n="landing.clinicBenefits.booking">Bemor o‘zi vaqt tanlaydi — kamroq qo‘ng‘iroq va navbat.</p>
+                        </li>
+                        <li class="reveal">
+                            <span class="step-marker step-marker-sm">04</span>
+                            <strong data-i18n="landing.clinics.point5">Shifokorlar yozilgan qabullar haqida Telegram bot orqali xabarnoma va eslatmalar oladi</strong>
+                            <p data-i18n="landing.clinicBenefits.doctorBot">Doctor bot orqali yozuvni ko‘rib chiqish va tasdiqlash qulayroq.</p>
+                        </li>
+                    </ul>
 
                     <div class="clinic-flow reveal" id="clinicFlow" aria-label="Klinikadan Telegramgacha oqim">
                         <ol class="clinic-flow-track">
                             <li class="clinic-flow-step" data-flow="1">
                                 <div class="clinic-flow-icon" aria-hidden="true">
-                                    <img src="images/ui-clinics-tile.png" width="214" height="128" alt="">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7.5h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-11z"/><path d="M8 7.5V5.8A1.8 1.8 0 0 1 9.8 4h4.4A1.8 1.8 0 0 1 16 5.8v1.7"/><path d="M8 12h8M8 15.5h5"/></svg>
                                 </div>
                                 <strong data-i18n="landing.clinicFlow.profile">Klinika profili</strong>
                                 <span data-i18n="landing.clinicFlow.profileHint">Ko‘rinish va xizmatlar</span>
                             </li>
                             <li class="clinic-flow-arrow" aria-hidden="true"></li>
                             <li class="clinic-flow-step" data-flow="2">
-                                <div class="clinic-flow-icon clinic-flow-icon-shot" aria-hidden="true">
-                                    <img src="images/app-booking-confirm.jpg" width="473" height="1024" alt="">
+                                <div class="clinic-flow-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3.5v4M16 3.5v4M3.5 10h17"/></svg>
                                 </div>
                                 <strong data-i18n="landing.clinicFlow.booking">Bemor yozuvi</strong>
                                 <span data-i18n="landing.clinicFlow.bookingHint">Onlayn so‘rov</span>
@@ -529,77 +545,15 @@
                             <li class="clinic-flow-arrow" aria-hidden="true"></li>
                             <li class="clinic-flow-step" data-flow="3">
                                 <div class="clinic-flow-icon clinic-flow-icon-tg" aria-hidden="true">
-                                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4z"/></svg>
+                                    <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4z"/></svg>
                                 </div>
-                                <strong data-i18n="landing.clinicFlow.notify">Telegram eslatma</strong>
+                                <strong data-i18n="landing.clinicFlow.notify">Doctor Telegram bot</strong>
                                 <span data-i18n="landing.clinicFlow.notifyHint">Shifokorga xabar</span>
                             </li>
                         </ol>
                     </div>
 
-                    <ul class="scene-grid">
-                        <li class="scene-card scene-consult reveal">
-                            <div class="scene-media">
-                                <img class="scene-photo scene-photo-consult" src="images/benefit-patient.jpg" width="1400" height="933" alt="Shifokor bemor bilan zamonaviy klinika xonasida suhbatlashmoqda" data-i18n-alt="benefits.scene.patientAlt" data-story-parallax loading="lazy" decoding="async">
-                                <img class="scene-ui scene-ui-banner" src="images/ui-doctor-banner.png" width="437" height="200" alt="">
-                            </div>
-                            <div class="scene-copy">
-                                <h3 data-i18n="benefits.scene.c1.title">Yangi bemorlar</h3>
-                                <p data-i18n="landing.clinics.point2">Ko‘proq potensial bemorlarga yetib borasiz</p>
-                            </div>
-                        </li>
-                        <li class="scene-card scene-profile reveal">
-                            <div class="scene-media">
-                                <img class="scene-photo scene-photo-room" src="images/benefit-interior.jpg" width="1400" height="936" alt="Yorug' xususiy klinika xonasi" data-i18n-alt="benefits.scene.interiorAlt" data-story-parallax loading="lazy" decoding="async">
-                                <img class="scene-ui scene-ui-tile" src="images/ui-clinics-tile.png" width="214" height="128" alt="">
-                            </div>
-                            <div class="scene-copy">
-                                <h3 data-i18n="benefits.scene.c2.title">Onlayn profil</h3>
-                                <p data-i18n="b2b.visibility.text">Klinika profili orqali bemorlar sizni topishi mumkin.</p>
-                            </div>
-                        </li>
-                        <li class="scene-card scene-services reveal">
-                            <div class="scene-media scene-media-split">
-                                <img class="scene-photo scene-photo-room" src="images/benefit-interior.jpg" width="1400" height="936" alt="" data-story-parallax loading="lazy" decoding="async">
-                                <div class="scene-stack">
-                                    <img class="scene-ui-block" src="images/ui-clinic-search.png" width="437" height="160" alt="">
-                                    <img class="scene-ui-block scene-ui-block-tile" src="images/ui-clinics-tile.png" width="214" height="128" alt="">
-                                </div>
-                            </div>
-                            <div class="scene-copy">
-                                <h3 data-i18n="benefits.scene.c3.title">Xizmatlar va narxlar</h3>
-                                <p data-i18n="landing.clinics.point1">Klinikangiz, shifokorlaringiz va xizmatlaringiz onlayn tanitiladi</p>
-                            </div>
-                        </li>
-                        <li class="scene-card scene-booking reveal">
-                            <div class="scene-media scene-media-book">
-                                <img class="scene-shot-card" src="images/app-booking-confirm.jpg" width="473" height="1024" alt="ShifoYo‘l ilovasida tasdiqlangan qabul" data-i18n-alt="landing.phones.book" loading="lazy" decoding="async">
-                                <div class="book-confirm" aria-hidden="true">
-                                    <span class="book-check"></span>
-                                </div>
-                            </div>
-                            <div class="scene-copy">
-                                <h3 data-i18n="b2b.appointments.title">Qabullar</h3>
-                                <p data-i18n="landing.clinics.point3">Bemorlarning onlayn yozuvlarini qabul qilasiz</p>
-                            </div>
-                        </li>
-                        <li class="scene-card scene-roster reveal">
-                            <div class="scene-media scene-media-roster">
-                                <img class="scene-photo scene-photo-face" src="images/benefit-doctor.jpg" width="1400" height="933" alt="Oq xalatdagi shifokor zamonaviy klinika ichida" data-i18n-alt="benefits.scene.doctorAlt" data-story-parallax loading="lazy" decoding="async">
-                                <img class="scene-photo scene-photo-face" src="images/benefit-portrait.jpg" width="1100" height="1650" alt="Oq xalatdagi shifokor portreti" data-i18n-alt="benefits.scene.portraitAlt" data-story-parallax loading="lazy" decoding="async">
-                                <img class="scene-ui scene-ui-banner" src="images/ui-doctor-banner.png" width="437" height="200" alt="">
-                            </div>
-                            <div class="scene-copy">
-                                <h3 data-i18n="benefits.scene.c4.title">Shifokorlar profili</h3>
-                                <p data-i18n="landing.clinics.point5">Shifokorlar yozilgan qabullar haqida Telegram bot orqali xabarnoma va eslatmalar oladi</p>
-                            </div>
-                        </li>
-                    </ul>
                     <div class="clinic-benefits-footer reveal">
-                        <div class="commission-note">
-                            <strong data-i18n="landing.clinics.modelTitle">Hamkorlik modeli</strong>
-                            <p data-i18n="landing.clinics.modelText">Klinikaga ulanish va profil ochish uchun qat’iy oylik to‘lov yo‘q. Muvaffaqiyatli qabul yoki tranzaksiyadan kelishilgan komissiya olinishi mumkin; foiz klinikaga mos kelishiladi.</p>
-                        </div>
                         <div class="clinic-support">
                             <p class="clinic-support-label" data-i18n="landing.clinics.supportTitle">Klinikalar uchun aloqa</p>
                             <div class="clinic-support-links">
@@ -639,7 +593,7 @@
                             <span data-i18n="landing.faq.modelQuestion">Klinikalar bilan hamkorlik qanday ishlaydi?</span>
                             <span class="faq-icon" aria-hidden="true"></span>
                         </button>
-                        <div class="faq-panel"><div><p data-i18n="landing.faq.modelAnswer">Klinikaga ulanish va profil ochish uchun qat’iy oylik to‘lov yo‘q. Muvaffaqiyatli qabul yoki tranzaksiyadan kelishilgan komissiya olinishi mumkin.</p></div></div>
+                        <div class="faq-panel"><div><p data-i18n="landing.faq.modelAnswer">Klinikangiz profili, shifokorlar va xizmatlar bemorlarga ko‘rinadi. Onlayn yozuvlar keladi, shifokor esa doctor Telegram botida ularni ko‘rib chiqadi. Batafsil shartlar uchun @shifoyol_admin bilan bog‘laning.</p></div></div>
                     </div>
                     <div class="faq-item">
                         <button type="button" class="faq-trigger" aria-expanded="false">
@@ -667,7 +621,7 @@
                             <span data-i18n="faq.q6.q">Qo'llab-quvvatlash bilan qanday bog'lanaman?</span>
                             <span class="faq-icon" aria-hidden="true"></span>
                         </button>
-                        <div class="faq-panel"><div><p data-i18n="faq.q6.a">Bemorlar: Telegram bot @shifoyol_contact_bot. Klinikalar: telefon +998 88 416 17 27, Telegram @shifoyol_admin. Email: shifo.yol@gmail.com.</p></div></div>
+                        <div class="faq-panel"><div><p data-i18n="faq.q6.a">Bemorlar: Telegram bot @shifoyol_bot. Klinikalar: telefon +998 88 416 17 27, Telegram @shifoyol_admin. Email: shifo.yol@gmail.com.</p></div></div>
                     </div>
                     <div class="faq-item">
                         <button type="button" class="faq-trigger" aria-expanded="false">
@@ -683,38 +637,60 @@
         <section class="section finale" aria-labelledby="ctaHeading">
             <div class="wrap">
                 <p class="eyebrow reveal" data-i18n="cta_banner.kicker">Keyingi qadam</p>
-                <h2 id="ctaHeading" class="reveal" data-i18n="cta_banner.title">Sog'lig'ingiz uchun to'g'ri tanlovni qiling.</h2>
-                <p class="lead reveal" data-i18n="cta_banner.description">ShifoYo'l ilovasini yuklab oling va kerakli tibbiy xizmatlarni topishni osonlashtiring.</p>
-                <div class="hero-actions">
-                    <a class="btn btn-primary clinic-register" href="https://t.me/shifoyol_admin" target="_blank" rel="noopener noreferrer" data-i18n="cta_banner.button1">Klinikani ro'yxatdan o'tkazish</a>
-                    <a class="btn btn-secondary" href="#app" data-i18n="cta_banner.button2">Ilovani yuklab olish</a>
-                </div>
-                <div class="cta-stack cta-stack-center">
-                    <div class="store-row">
-                        <a class="store-badge" href="https://apps.apple.com/uz/app/shifoyol/id6762605003" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store">
-                            <img class="badge-on-light" src="images/badge-app-store.svg" alt="" width="120" height="40">
-                            <img class="badge-on-dark" src="images/badge-app-store-white.svg" alt="" width="120" height="40">
-                        </a>
-                        <a class="store-badge" href="https://play.google.com/store/apps/details?id=uz.shifoyol.mobile" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
-                            <img src="images/badge-google-play.png" alt="" width="135" height="52">
+                <h2 id="ctaHeading" class="reveal" data-i18n="cta_banner.title">Boshlash oson — yo‘lingizni tanlang.</h2>
+                <p class="lead reveal" data-i18n="cta_banner.description">Bemor sifatida ilovani oching. Klinika sifatida ShifoYo‘l bilan bog‘laning.</p>
+                <div class="finale-paths reveal">
+                    <div class="finale-path finale-path-patient">
+                        <p class="path-label" data-i18n="landing.paths.patients">Bemorlar uchun — ilovani yuklab oling</p>
+                        <div class="store-row">
+                            <a class="store-badge" href="https://apps.apple.com/uz/app/shifoyol/id6762605003" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store">
+                                <img class="badge-on-light" src="images/badge-app-store.svg" alt="" width="120" height="40">
+                                <img class="badge-on-dark" src="images/badge-app-store-white.svg" alt="" width="120" height="40">
+                            </a>
+                            <a class="store-badge" href="https://play.google.com/store/apps/details?id=uz.shifoyol.mobile" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
+                                <img src="images/badge-google-play.png" alt="" width="135" height="52">
+                            </a>
+                        </div>
+                        <a class="btn btn-secondary open-bot" href="https://t.me/shifoyol_bot?start=site" target="_blank" rel="noopener noreferrer">
+                            <svg class="icon-telegram" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
+                            <span data-i18n="landing.paths.openBot">Telegramda ochish</span>
                         </a>
                     </div>
+                    <div class="finale-path finale-path-clinic">
+                        <p class="path-label" data-i18n="landing.paths.clinics">Klinikalar uchun — ulanishni boshlang</p>
+                        <a class="btn btn-primary clinic-register" href="https://t.me/shifoyol_admin" target="_blank" rel="noopener noreferrer" data-i18n="cta_banner.button1">Klinikani ro'yxatdan o'tkazish</a>
+                        <a class="clinic-path-link" href="https://t.me/shifoyol_admin" target="_blank" rel="noopener noreferrer" data-i18n-aria="landing.paths.clinicsAria" aria-label="Klinikalar uchun — @shifoyol_admin">
+                            <svg class="icon-telegram" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
+                            <span class="clinic-path-text">
+                                <strong data-i18n="landing.contact.label">Bog‘lanish</strong>
+                                <small>@shifoyol_admin</small>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="finale-social reveal">
                     <p class="follow-caption" data-i18n="landing.follow.caption">Ulanib oling, kuzatib boring va yangiliklardan xabardor bo‘ling.</p>
-                    <div class="follow-row">
-                        <a class="follow-link" href="https://www.instagram.com/shifoyol?igsh=dmRybnI3cGc5d3F6&utm_source=qr" target="_blank" rel="noopener noreferrer" data-i18n-aria="nav.instagram" aria-label="Instagram">
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 4.6A4.4 4.4 0 1 0 16.4 12 4.4 4.4 0 0 0 12 7.6zm6.1-.9a1.05 1.05 0 1 0 1.05 1.05A1.05 1.05 0 0 0 18.1 6.7zM12 9.2A2.8 2.8 0 1 1 9.2 12 2.8 2.8 0 0 1 12 9.2z"/></svg>
+                    <div class="follow-row follow-row-center">
+                        <a class="follow-link follow-link--instagram" href="https://www.instagram.com/shifoyol/" target="_blank" rel="noopener noreferrer" data-i18n-aria="nav.instagram" aria-label="Instagram">
+                            <svg class="icon-instagram" viewBox="0 0 24 24" aria-hidden="true">
+                                <defs>
+                                    <radialGradient id="igGradFinale" cx="30%" cy="107%" r="150%">
+                                        <stop offset="0%" stop-color="#fdf497"/>
+                                        <stop offset="45%" stop-color="#fd5949"/>
+                                        <stop offset="60%" stop-color="#d6249f"/>
+                                        <stop offset="90%" stop-color="#285AEB"/>
+                                    </radialGradient>
+                                </defs>
+                                <path fill="url(#igGradFinale)" d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.8c.1-3.3 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7 .1 2.7.3.3 2.7.1 7 0 8.3 0 8.7 0 12s0 3.7.1 5c.2 4.3 2.6 6.7 6.9 6.9 1.3.1 1.7.1 5 .1s3.7 0 5-.1c4.3-.2 6.7-2.6 6.9-6.9.1-1.3.1-1.7.1-5s0-3.7-.1-5C23.7 2.7 21.3.3 17 .1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/>
+                            </svg>
                             <span data-i18n="nav.instagram">Instagram</span>
                         </a>
-                        <a class="follow-link" href="https://t.me/shifo_yol" target="_blank" rel="noopener noreferrer" data-i18n-aria="nav.telegram" aria-label="Telegram">
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
-                            <span data-i18n="nav.telegram">Telegram</span>
+                        <a class="follow-link" href="https://t.me/shifo_yol" target="_blank" rel="noopener noreferrer" data-i18n-aria="nav.channel" aria-label="Kanal">
+                            <svg class="icon-telegram" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
+                            <span data-i18n="nav.channel">Kanal</span>
                         </a>
                     </div>
-                    <a class="contact-bot-cta" href="https://t.me/shifoyol_contact_bot" target="_blank" rel="noopener noreferrer" data-i18n-aria="landing.contact.aria" aria-label="ShifoYo‘l bilan Telegram orqali bog‘lanish">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
-                        <span data-i18n="landing.contact.label">Bog‘lanish</span>
-                        <small data-i18n="landing.contact.hint">Telegram bot</small>
-                    </a>
                 </div>
 
                 <div id="contact">
@@ -738,7 +714,7 @@
                         </div>
                         <div>
                             <h3 data-i18n="landing.contact.botLabel">Bemorlar Telegram bot</h3>
-                            <a href="https://t.me/shifoyol_contact_bot" target="_blank" rel="noopener noreferrer">@shifoyol_contact_bot</a>
+                            <a href="https://t.me/shifoyol_bot?start=site" target="_blank" rel="noopener noreferrer">@shifoyol_bot</a>
                         </div>
                         <div>
                             <h3 data-i18n="contact.info.address.label">Manzil</h3>
@@ -751,13 +727,13 @@
 
         <section class="seo-note" aria-label="ShifoYo'l">
             <div class="wrap">
-                <h2 data-i18n="seo_section.title">ShifoYo'l — Toshkent klinikalari va bemorlari uchun platforma</h2>
-                <p data-i18n="seo_section.paragraph"></p>
+                <h2 data-i18n="seo_section.title">ShifoYo'l — Toshkentdagi klinikalar va bemorlar uchun</h2>
+                <p data-i18n="seo_section.paragraph">ShifoYo'l orqali Toshkentdagi klinikalarni va dorixonalarni qidirish, shifokorlarni ko'rish, xizmatlarni solishtirish va qabulga yozilishni bir joyda davom ettirish mumkin. Bemorlar uchun ilova bepul. Klinikalar o'z profili, shifokorlari va xizmatlarini joylaydi. Tez orada ko‘proq funksiya va yangiliklar.</p>
             </div>
         </section>
     </main>
 
-    <a class="floating-contact" href="https://t.me/shifoyol_contact_bot" target="_blank" rel="noopener noreferrer" data-i18n-aria="landing.contact.aria" aria-label="ShifoYo‘l bilan Telegram orqali bog‘lanish">
+    <a class="floating-contact" href="https://t.me/shifoyol_bot?start=site" target="_blank" rel="noopener noreferrer" data-i18n-aria="landing.contact.aria" aria-label="ShifoYo‘l bilan Telegram orqali bog‘lanish">
         <img src="images/2026-02-06_18.13.05-removebg-preview.png" alt="" width="40" height="40">
         <span data-i18n="landing.contact.label">Bog‘lanish</span>
     </a>
@@ -770,6 +746,7 @@
                     <span>ShifoYo'l</span>
                 </a>
                 <nav class="footer-links" data-i18n-aria="footer.links.title" aria-label="Havolalar">
+                    <a href="#about" data-i18n="nav.how">Qanday ishlaydi</a>
                     <a href="#story" data-i18n="narrative.eyebrow">Muammo va yechimlar</a>
                     <a href="#benefits" data-i18n="nav.benefits">Imkoniyatlar</a>
                     <a href="#clinic-partners" data-i18n="nav.forClinics">Klinikalar uchun</a>
@@ -777,10 +754,20 @@
                     <a href="#contact" data-i18n="nav.contact">Kontaktlar</a>
                 </nav>
                 <div class="footer-social">
-                    <a class="icon-link" href="https://www.instagram.com/shifoyol?igsh=dmRybnI3cGc5d3F6&utm_source=qr" target="_blank" rel="noopener noreferrer" data-i18n-aria="nav.instagram" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 4.6A4.4 4.4 0 1 0 16.4 12 4.4 4.4 0 0 0 12 7.6zm6.1-.9a1.05 1.05 0 1 0 1.05 1.05A1.05 1.05 0 0 0 18.1 6.7zM12 9.2A2.8 2.8 0 1 1 9.2 12 2.8 2.8 0 0 1 12 9.2z"/></svg>
+                    <a class="icon-link icon-link--instagram" href="https://www.instagram.com/shifoyol/" target="_blank" rel="noopener noreferrer" data-i18n-aria="nav.instagram" aria-label="Instagram">
+                        <svg class="icon-instagram" viewBox="0 0 24 24" aria-hidden="true">
+                            <defs>
+                                <radialGradient id="igGradFooter" cx="30%" cy="107%" r="150%">
+                                    <stop offset="0%" stop-color="#fdf497"/>
+                                    <stop offset="45%" stop-color="#fd5949"/>
+                                    <stop offset="60%" stop-color="#d6249f"/>
+                                    <stop offset="90%" stop-color="#285AEB"/>
+                                </radialGradient>
+                            </defs>
+                            <path fill="url(#igGradFooter)" d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.8c.1-3.3 1.7-4.8 4.9-4.9 1.2-.1 1.6-.1 4.8-.1zm0-2.2C8.7 0 8.3 0 7 .1 2.7.3.3 2.7.1 7 0 8.3 0 8.7 0 12s0 3.7.1 5c.2 4.3 2.6 6.7 6.9 6.9 1.3.1 1.7.1 5 .1s3.7 0 5-.1c4.3-.2 6.7-2.6 6.9-6.9.1-1.3.1-1.7.1-5s0-3.7-.1-5C23.7 2.7 21.3.3 17 .1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/>
+                        </svg>
                     </a>
-                    <a class="icon-link" href="https://t.me/shifo_yol" target="_blank" rel="noopener noreferrer" data-i18n-aria="nav.telegram" aria-label="Telegram">
+                    <a class="icon-link" href="https://t.me/shifoyol_bot?start=site" target="_blank" rel="noopener noreferrer" data-i18n-aria="landing.paths.openBot" aria-label="Telegramda ochish">
                         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
                     </a>
                 </div>
@@ -789,7 +776,8 @@
                 <p data-i18n="footer.copyright">© 2026 ShifoYo'l. Barcha huquqlar himoyalangan.</p>
                 <div class="footer-links">
                     <a href="privacy.html" data-i18n="footer.privacy">Maxfiylik siyosati</a>
-                    <a href="terms.html" data-i18n="footer.terms">Foydalanish shartlari</a>
+                    <a href="terms.html#clinic-offer" data-i18n="footer.terms">Foydalanish shartlari</a>
+                    <a href="cookies.html" data-i18n="footer.cookies">Cookie</a>
                 </div>
             </div>
         </div>
@@ -814,21 +802,36 @@
                     <input type="tel" id="clinicPhone" name="phoneNumber" required autocomplete="tel" placeholder="+998901234567">
                     <span class="field-error" id="clinicPhoneError" hidden data-i18n="modal.error.phone">To'g'ri telefon raqamini kiriting</span>
                 </label>
-                <button type="submit" class="btn btn-primary" data-i18n="modal.submit">Ro'yxatdan o'tish</button>
+                <label class="consent">
+                    <input type="checkbox" id="clinicConsent" name="consent" required>
+                    <span data-i18n="modal.consent">Ma’lumotlarimni qayta ishlashga roziman. <a href="privacy.html">Maxfiylik siyosati</a></span>
+                </label>
+                <div class="hp-field" aria-hidden="true">
+                    <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="modal.submit">So‘rov yuborish</button>
             </form>
             <p class="fine">
                 <span data-i18n="contact.info.telegram.label">Telegram</span>:
                 <a href="https://t.me/shifoyol_admin" target="_blank" rel="noopener noreferrer">@shifoyol_admin</a>
             </p>
             <div id="successMessage" class="success" hidden>
-                <p data-i18n="modal.success">Ro'yxatdan o'tish muvaffaqiyatli yakunlandi!</p>
+                <p data-i18n="modal.success">So‘rov yuborildi. Tez orada bog‘lanamiz.</p>
             </div>
         </div>
     </div>
 
     <script src="js/api-config.js"></script>
-    <script src="js/main.js?v=47"></script>
-    <script id="dhws-dataInjector" src="public/dhws-data-injector.js"></script>
+    <script src="js/telegram-config.js"></script>
+    <div id="cookieBanner" class="cookie-banner" hidden>
+        <p data-i18n="cookies.banner">Sayt qanday ishlatilishini tushunish uchun analitika ishlatiladi. Yozuvlar faqat rozilikdan keyin, va faqat sessiyalarning bir qismida yoziladi. <a href="cookies.html">Cookie</a></p>
+        <div class="cookie-actions">
+            <button type="button" class="btn btn-secondary" data-cookie="essential" data-i18n="cookies.essential">Faqat zarur</button>
+            <button type="button" class="btn btn-primary" data-cookie="all" data-i18n="cookies.accept">Qabul qilish</button>
+        </div>
+    </div>
+
+    <script src="js/main.js?v=74"></script>
 </body>
 
 </html>
