@@ -52,7 +52,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="public/favicon.ico">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
-    <link rel="stylesheet" href="css/site.css?v=79">
+    <link rel="stylesheet" href="css/site.css?v=85">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -134,9 +134,17 @@
                         <span data-i18n="hero.title1">Shifokor qabuliga yozilish uchun</span>
                         <span class="accent" data-i18n="hero.title2">soatlab qo‘ng‘iroq qilasizmi?</span>
                     </h1>
-                    <p class="lead" data-i18n="landing.hero.lead">Klinikani, shifokorni va dorixonani toping, xizmatni solishtiring va qabulga ilovada yoziling. Bemorlar uchun bepul.</p>
-                    <div class="hero-actions">
-                        <a class="btn btn-primary" href="#app" data-i18n="hero.cta.app">Ilovani yuklab olish</a>
+                    <p class="lead" data-i18n="landing.hero.lead">Klinikani, shifokorni va dorixonani toping, xizmatni solishtiring va qabulga ilovada yoziling.</p>
+                    <p class="value-chip patient-free-chip" data-i18n="landing.capabilities.patientFree">Bemorlar uchun bepul</p>
+                    <p class="download-hint" data-i18n="landing.paths.downloadHere">Ilovani shu yerda yuklab olish mumkin:</p>
+                    <div class="store-row hero-store-row" id="app">
+                        <a id="details-button" class="store-badge" href="https://apps.apple.com/uz/app/shifoyol/id6762605003" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store">
+                            <img class="badge-on-light" src="images/badge-app-store.svg" alt="" width="120" height="40">
+                            <img class="badge-on-dark" src="images/badge-app-store-white.svg" alt="" width="120" height="40">
+                        </a>
+                        <a class="store-badge" href="https://play.google.com/store/apps/details?id=uz.shifoyol.mobile" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
+                            <img src="images/badge-google-play.png" alt="" width="135" height="52">
+                        </a>
                     </div>
                 </div>
             </div>
@@ -200,20 +208,13 @@
             </div>
             <div class="stage-floor" aria-hidden="true"></div>
         </div>
-        <div class="hero-cta film-cta" id="app">
+        <div class="hero-cta film-cta">
             <div class="wrap">
                 <div class="cta-stack">
-                    <p class="value-chip patient-free-chip" data-i18n="landing.capabilities.patientFree">Bemorlar uchun bepul</p>
-                    <div class="store-row">
-                        <a id="details-button" class="store-badge" href="https://apps.apple.com/uz/app/shifoyol/id6762605003" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store">
-                            <img class="badge-on-light" src="images/badge-app-store.svg" alt="" width="120" height="40">
-                            <img class="badge-on-dark" src="images/badge-app-store-white.svg" alt="" width="120" height="40">
-                        </a>
-                        <a class="store-badge" href="https://play.google.com/store/apps/details?id=uz.shifoyol.mobile" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
-                            <img src="images/badge-google-play.png" alt="" width="135" height="52">
-                        </a>
-                    </div>
-                    <a class="btn btn-secondary open-bot" href="https://t.me/shifoyol_bot?start=site" target="_blank" rel="noopener noreferrer" data-i18n="landing.paths.openBot">Telegramda ochish</a>
+                    <a class="btn btn-secondary open-bot" href="https://t.me/shifoyol_bot?start=site" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon-telegram" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
+                        <span data-i18n="landing.paths.openBot">Telegramda ochish</span>
+                    </a>
                     <a class="clinic-path-link" href="https://t.me/shifoyol_admin" target="_blank" rel="noopener noreferrer" data-i18n-aria="landing.paths.clinicsAria" aria-label="Klinikalar uchun — @shifoyol_admin">
                         <svg class="icon-telegram" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
                         <span class="clinic-path-text">
@@ -641,20 +642,12 @@
                 <p class="lead reveal" data-i18n="cta_banner.description">Bemor sifatida ilovani oching. Klinika sifatida ShifoYo‘l bilan bog‘laning.</p>
                 <div class="finale-paths reveal">
                     <div class="finale-path finale-path-patient">
-                        <p class="path-label" data-i18n="landing.paths.patients">Bemorlar uchun — ilovani yuklab oling</p>
-                        <div class="store-row">
-                            <a class="store-badge" href="https://apps.apple.com/uz/app/shifoyol/id6762605003" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store">
-                                <img class="badge-on-light" src="images/badge-app-store.svg" alt="" width="120" height="40">
-                                <img class="badge-on-dark" src="images/badge-app-store-white.svg" alt="" width="120" height="40">
-                            </a>
-                            <a class="store-badge" href="https://play.google.com/store/apps/details?id=uz.shifoyol.mobile" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play">
-                                <img src="images/badge-google-play.png" alt="" width="135" height="52">
-                            </a>
-                        </div>
+                        <p class="path-label" data-i18n="landing.paths.patients">Bemorlar uchun — Telegramda oching</p>
                         <a class="btn btn-secondary open-bot" href="https://t.me/shifoyol_bot?start=site" target="_blank" rel="noopener noreferrer">
                             <svg class="icon-telegram" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
                             <span data-i18n="landing.paths.openBot">Telegramda ochish</span>
                         </a>
+                        <a class="text-link download-jump" href="#app" data-i18n="landing.paths.downloadJump">Ilova do‘konlari yuqorida</a>
                     </div>
                     <div class="finale-path finale-path-clinic">
                         <p class="path-label" data-i18n="landing.paths.clinics">Klinikalar uchun — ulanishni boshlang</p>
@@ -823,15 +816,7 @@
 
     <script src="js/api-config.js"></script>
     <script src="js/telegram-config.js"></script>
-    <div id="cookieBanner" class="cookie-banner" hidden>
-        <p data-i18n="cookies.banner">Sayt qanday ishlatilishini tushunish uchun analitika ishlatiladi. Yozuvlar faqat rozilikdan keyin, va faqat sessiyalarning bir qismida yoziladi. <a href="cookies.html">Cookie</a></p>
-        <div class="cookie-actions">
-            <button type="button" class="btn btn-secondary" data-cookie="essential" data-i18n="cookies.essential">Faqat zarur</button>
-            <button type="button" class="btn btn-primary" data-cookie="all" data-i18n="cookies.accept">Qabul qilish</button>
-        </div>
-    </div>
-
-    <script src="js/main.js?v=74"></script>
+    <script src="js/main.js?v=76"></script>
 </body>
 
 </html>

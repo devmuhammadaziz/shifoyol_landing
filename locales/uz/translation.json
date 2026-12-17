@@ -749,14 +749,16 @@
   },
   "landing": {
     "hero": {
-      "lead": "Klinikani, shifokorni va dorixonani toping, xizmatni solishtiring va qabulga ilovada yoziling. Bemorlar uchun bepul."
+      "lead": "Klinikani, shifokorni va dorixonani toping, xizmatni solishtiring va qabulga ilovada yoziling."
     },
     "paths": {
-      "patients": "Bemorlar uchun — ilovani yuklab oling",
+      "patients": "Bemorlar uchun — Telegramda oching",
       "clinics": "Klinikalar uchun — ulanishni boshlang",
       "clinicsAria": "Klinikalar uchun bog‘lanish — @shifoyol_admin",
       "openBot": "Telegramda ochish",
-      "webApp": "Veb-ilova"
+      "webApp": "Veb-ilova",
+      "downloadHere": "Ilovani shu yerda yuklab olish mumkin:",
+      "downloadJump": "Ilova do‘konlari yuqorida"
     },
     "phones": {
       "home": "ShifoYo‘l ilovasining bosh sahifasi",

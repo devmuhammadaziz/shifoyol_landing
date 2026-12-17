@@ -18,7 +18,7 @@ function t(key, fallback) {
 async function setLanguage(lang) {
     let response;
     try {
-        response = await fetch(`locales/${lang}/translation.json?v=74`);
+        response = await fetch(`locales/${lang}/translation.json?v=75`);
         if (!response.ok) throw new Error('missing locale');
     } catch {
         if (lang !== 'uz') switchLanguage('uz');
@@ -1302,23 +1302,6 @@ function syncTelegramLinks() {
     });
 }
 
-function bindCookies() {
-    const banner = document.getElementById('cookieBanner');
-    let choice = '';
-    try { choice = localStorage.getItem('cookie-choice') || ''; } catch (e) {}
-    if (choice === 'all') loadAnalytics();
-    if (!banner) return;
-    banner.hidden = Boolean(choice);
-    banner.querySelectorAll('[data-cookie]').forEach(button => {
-        button.addEventListener('click', () => {
-            const value = button.getAttribute('data-cookie');
-            try { localStorage.setItem('cookie-choice', value); } catch (e) {}
-            banner.hidden = true;
-            if (value === 'all') loadAnalytics();
-        });
-    });
-}
-
 document.addEventListener('DOMContentLoaded', () => {
     const revealFailsafe = window.setTimeout(() => {
         document.querySelectorAll('.reveal, .faq-item, .device, #contact .section-head, #clinics .section-head').forEach(el => {
@@ -1334,7 +1317,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const urlLang = langFromUrl();
     switchLanguage(urlLang || localStorage.getItem('language') || 'uz', { updateUrl: Boolean(urlLang) });
     syncTelegramLinks();
-    bindCookies();
 
     if (document.getElementById('navbar')) {
         let ticking = false;

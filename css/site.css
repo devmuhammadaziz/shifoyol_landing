@@ -28,12 +28,12 @@
   --glass: rgba(255, 255, 255, 0.72);
   --glass-line: rgba(11, 61, 145, 0.16);
   --page-bg:
-    radial-gradient(900px 480px at 100% -10%, rgba(11, 61, 145, 0.1), transparent 60%),
-    linear-gradient(180deg, #eaf2ff 0%, #f7fbff 420px, #ffffff 880px);
+    radial-gradient(900px 480px at 88% -8%, rgba(11, 61, 145, 0.08), transparent 58%),
+    linear-gradient(180deg, #f5f8ff 0%, #fafcff 360px, #ffffff 820px);
   --hero-bg:
-    radial-gradient(720px 520px at 78% 38%, rgba(11, 79, 212, 0.16), transparent 62%),
-    radial-gradient(480px 320px at 6% 92%, rgba(198, 220, 255, 0.72), transparent 70%),
-    linear-gradient(180deg, #f3f7ff 0%, #ffffff 76%);
+    radial-gradient(720px 520px at 78% 38%, rgba(11, 79, 212, 0.12), transparent 62%),
+    radial-gradient(480px 320px at 6% 92%, rgba(198, 220, 255, 0.45), transparent 70%),
+    linear-gradient(180deg, #f5f8ff 0%, #ffffff 76%);
   --finale-bg:
     radial-gradient(720px 320px at 50% 0%, rgba(11, 61, 145, 0.1), transparent 64%),
     linear-gradient(180deg, #f3f8ff 0%, #ffffff 100%);
@@ -41,39 +41,38 @@
 }
 
 html[data-theme="dark"] {
-  --bg: #06101c;
-  --bg-elev: #0c1a2e;
-  --band: #091626;
-  --ink: #f4f8ff;
-  --muted: #c5d4ea;
-  --line: rgba(186, 210, 245, 0.16);
-  --accent: #9cc6ff;
-  --accent-text: #c5dcff;
-  --accent-soft: rgba(156, 198, 255, 0.14);
-  --button-bg: #8ebfff;
-  --button-text: #04101c;
-  --button-hover: #c5dcff;
-  --header: rgba(6, 16, 28, 0.84);
-  --shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
-  --shadow-lg: 0 36px 70px rgba(0, 0, 0, 0.4);
+  --bg: #070f1a;
+  --bg-elev: #0d1726;
+  --band: #0a1422;
+  --ink: #e8eef8;
+  --muted: #9eb0c9;
+  --line: rgba(150, 178, 220, 0.18);
+  --accent: #6ea8f0;
+  --accent-text: #9ec4f5;
+  --accent-soft: rgba(110, 168, 240, 0.12);
+  --button-bg: #1a3d73;
+  --button-text: #eef5ff;
+  --button-hover: #275391;
+  --header: rgba(7, 15, 26, 0.9);
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 36px 70px rgba(0, 0, 0, 0.46);
   --danger: #ffb4c4;
-  --ok: #c5dcff;
+  --ok: #9ec4f5;
   --phone: #040b16;
-  --focus: #9cc6ff;
-  --surface: #102033;
-  --ecg: #9cc6ff;
-  --glass: rgba(12, 26, 48, 0.72);
-  --glass-line: rgba(156, 198, 255, 0.28);
+  --focus: #6ea8f0;
+  --surface: #121c2c;
+  --ecg: #6ea8f0;
+  --glass: rgba(12, 22, 38, 0.78);
+  --glass-line: rgba(110, 168, 240, 0.22);
   --page-bg:
-    radial-gradient(900px 480px at 100% -10%, rgba(142, 191, 255, 0.12), transparent 60%),
-    #06101c;
+    radial-gradient(720px 420px at 88% -8%, rgba(60, 110, 180, 0.08), transparent 58%),
+    #070f1a;
   --hero-bg:
-    radial-gradient(720px 520px at 78% 36%, rgba(80, 150, 255, 0.32), transparent 62%),
-    radial-gradient(420px 320px at 8% 92%, rgba(90, 150, 255, 0.14), transparent 70%),
-    linear-gradient(165deg, #06101f 0%, #0a2148 50%, #040a14 100%);
+    radial-gradient(560px 400px at 80% 30%, rgba(50, 100, 170, 0.1), transparent 64%),
+    #070f1a;
   --finale-bg:
-    radial-gradient(720px 340px at 50% 12%, rgba(80, 150, 255, 0.28), transparent 64%),
-    linear-gradient(180deg, #061428 0%, #0a2148 100%);
+    radial-gradient(560px 280px at 50% 0%, rgba(50, 100, 170, 0.08), transparent 66%),
+    #070f1a;
   color-scheme: dark;
 }
 
@@ -203,19 +202,19 @@ p { margin: 0; }
 .logo {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   color: var(--ink);
   text-decoration: none;
   font-weight: 780;
   letter-spacing: -0.035em;
-  font-size: 1.58rem;
+  font-size: 1.32rem;
   line-height: 1;
   flex: none;
 }
 .logo img,
 .logo .logo-mark {
-  width: 58px;
-  height: 58px;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
   background: transparent;
   border: 0;
@@ -388,9 +387,9 @@ html[data-theme="dark"] .theme-toggle .theme-icon-sun { display: block; }
   .desktop-nav a { font-size: 1.04rem; }
   .menu-toggle { display: none; }
   .header-cta { display: inline-flex; }
-  .logo { font-size: 1.68rem; }
+  .logo { font-size: 1.48rem; }
   .logo img,
-  .logo .logo-mark { width: 62px; height: 62px; }
+  .logo .logo-mark { width: 44px; height: 44px; }
 }
 
 @media (max-width: 340px) {
@@ -402,7 +401,7 @@ html[data-theme="dark"] .theme-toggle .theme-icon-sun { display: block; }
   .header-bar { min-height: 68px; gap: 8px; }
   .logo { gap: 8px; font-size: 1.12rem; min-width: 0; }
   .logo img,
-  .logo .logo-mark { width: 44px; height: 44px; }
+  .logo .logo-mark { width: 36px; height: 36px; }
   .nav-actions { gap: 6px; }
   .theme-toggle,
   .menu-toggle { width: 44px; height: 44px; flex: none; }
@@ -2190,8 +2189,8 @@ html.motion .device-back { animation: back-float 7.4s ease-in-out infinite; }
   }
 }
 html[data-theme="dark"] #story .problem-card {
-  background:
-    linear-gradient(180deg, rgba(16, 32, 56, 0.92), rgba(10, 28, 58, 0.88));
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  box-shadow: none;
 }
 #story .problem-card:hover,
 #story .problem-card.is-active,
@@ -2919,13 +2918,13 @@ html.motion #story .story-ui-tile { animation-delay: -1.4s; }
   padding: 0 16px;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   text-decoration: none;
   font-weight: 700;
   font-size: 0.92rem;
   box-shadow: var(--shadow);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
 .follow-link svg,
 .follow-link .icon-instagram,
@@ -3866,11 +3865,11 @@ html[data-theme="dark"] .clinic-benefit-num {
   padding: 10px 16px;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   text-decoration: none;
   box-shadow: var(--shadow);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
 .clinic-path-link .icon-telegram {
   width: 26px;
@@ -3967,9 +3966,9 @@ html[data-theme="dark"] .clinic-benefit-num {
   height: 64px;
   min-height: 64px;
   padding: 0;
-  border: 1px solid rgba(10, 79, 212, 0.18);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
   border-radius: 50%;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   text-decoration: none;
   box-shadow: 0 12px 28px rgba(11, 47, 120, 0.16);
@@ -4019,11 +4018,42 @@ html[data-theme="dark"] .iphone-bezel {
 html[data-theme="dark"] .commission-note,
 html[data-theme="dark"] .flow li { background: var(--surface); }
 html[data-theme="dark"] .follow-link,
-html[data-theme="dark"] .clinic-path-link {
-  background: #fff;
-  color: #0b1f44;
+html[data-theme="dark"] .clinic-path-link,
+html[data-theme="dark"] .btn-secondary,
+html[data-theme="dark"] .open-bot {
+  background: color-mix(in srgb, var(--surface) 88%, #000);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: none;
 }
-html[data-theme="dark"] .clinic-path-link strong { color: #0b1f44; }
+html[data-theme="dark"] .clinic-path-link strong { color: var(--ink); }
+html[data-theme="dark"] .btn-primary {
+  background: var(--button-bg);
+  color: var(--button-text);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+}
+html[data-theme="dark"] .stage-glow {
+  background: radial-gradient(circle, rgba(60, 110, 180, 0.16), transparent 68%);
+  opacity: 0.7;
+}
+html[data-theme="dark"] .film {
+  background: var(--hero-bg);
+  box-shadow: none;
+}
+html[data-theme="dark"] .finale-path {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+html[data-theme="dark"] .patient-free-chip,
+html[data-theme="dark"] .value-chip {
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--surface));
+  border-color: var(--line);
+  color: var(--accent-text);
+}
+html[data-theme="dark"] .floating-contact {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
 
 @media (max-width: 960px) {
   .hero { padding-bottom: 56px; min-height: auto; }
@@ -4560,24 +4590,27 @@ html.motion #benefits .scene-remind.is-in .remind-bell {
 .film {
   position: relative;
   overflow-x: clip;
-  background: var(--hero-bg);
-}
-.film::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  left: 0;
-  top: 0;
-  bottom: 0;
   width: 100%;
+  margin-inline: 0;
   background: var(--hero-bg);
-  pointer-events: none;
+  box-shadow: none;
+  border: 0;
+}
+.film::before { display: none; }
+.film > .story.band,
+.film > .story {
+  background: transparent;
 }
 .film > .hero,
 .film > .story,
-.film > .film-cta { position: relative; z-index: 1; }
+.film > .film-cta {
+  position: relative;
+  z-index: 3;
+  isolation: isolate;
+}
 .film-stage {
   position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   padding: 8px 8px 28px;
@@ -4594,9 +4627,50 @@ html.motion #benefits .scene-remind.is-in .remind-bell {
   margin-top: 0;
 }
 #story, #benefits, #faq, #contact { scroll-margin-top: 96px; }
-.patient-free-chip {
+.patient-free-chip,
+.hero-copy .value-chip {
+  display: inline-flex;
+  align-items: center;
   width: fit-content;
-  margin: 0;
+  max-width: 100%;
+  margin: 14px 0 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  background: color-mix(in srgb, var(--accent-soft) 85%, var(--surface));
+  color: var(--accent-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  position: relative;
+  z-index: 2;
+}
+.download-hint {
+  margin: 16px 0 8px;
+  color: var(--muted);
+  font-size: 0.98rem;
+  font-weight: 650;
+  position: relative;
+  z-index: 2;
+}
+.hero-store-row {
+  position: relative;
+  z-index: 2;
+  margin-top: 0;
+}
+.film-cta .open-bot {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.film-cta .open-bot .icon-telegram {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.finale-path .download-jump {
+  justify-self: start;
+  font-size: 0.92rem;
+  font-weight: 650;
 }
 .patient-extra {
   margin: 18px 0 0;
@@ -5137,10 +5211,13 @@ html[data-theme="dark"] .lane-chip-clinic {
       "copy stage"
       "cta stage"
       "story stage";
-    width: min(1220px, calc(100% - 48px));
-    margin-inline: auto;
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: max(24px, calc((100% - 1220px) / 2));
     column-gap: 20px;
     align-items: start;
+    box-shadow: none;
   }
   .film .hero {
     grid-area: copy;
@@ -5174,11 +5251,17 @@ html[data-theme="dark"] .lane-chip-clinic {
     width: 100%;
     max-width: 100%;
     height: calc(100dvh - 104px);
-    z-index: 2;
+    z-index: 1;
     padding: 16px 28px 24px 16px;
-    overflow: visible;
+    overflow: hidden;
     justify-self: stretch;
     box-sizing: border-box;
+  }
+  .film .hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 36rem;
+    padding-right: 12px;
   }
   .film-stage .phone-cluster {
     width: min(100%, 360px);
@@ -5268,25 +5351,101 @@ html[data-theme="dark"] .lane-chip-clinic {
   border-radius: 12px;
   background: var(--accent-soft);
 }
-.cookie-banner {
-  position: fixed;
-  z-index: 70;
-  left: 12px;
-  right: 12px;
-  bottom: max(12px, env(safe-area-inset-bottom));
-  display: grid;
-  gap: 12px;
-  max-width: 720px;
-  margin-inline: auto;
-  padding: 14px 16px;
-  border-radius: 18px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: var(--shadow-lg);
-}
-.cookie-banner p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-.cookie-banner a { font-weight: 700; }
-.cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.cookie-actions .btn { min-height: 44px; }
 .open-bot { min-height: 48px; }
+
+/* Restrained polish — keep landing calm and premium */
+body {
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+.site-header {
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+.site-header.is-scrolled {
+  box-shadow: 0 10px 28px rgba(7, 24, 51, 0.06);
+}
+html[data-theme="dark"] .site-header.is-scrolled {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+html.motion .film .hero-copy > .eyebrow,
+html.motion .film .hero-copy > h1,
+html.motion .film .hero-copy > .lead,
+html.motion .film .hero-copy > .patient-free-chip,
+html.motion .film .hero-copy > .download-hint,
+html.motion .film .hero-copy > .hero-store-row {
+  animation: hero-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html.motion .film .hero-copy > h1 { animation-delay: 70ms; }
+html.motion .film .hero-copy > .lead { animation-delay: 140ms; }
+html.motion .film .hero-copy > .patient-free-chip { animation-delay: 200ms; }
+html.motion .film .hero-copy > .download-hint { animation-delay: 250ms; }
+html.motion .film .hero-copy > .hero-store-row { animation-delay: 300ms; }
+html.motion .film-cta .cta-stack > * {
+  animation: hero-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html.motion .film-cta .cta-stack > *:nth-child(1) { animation-delay: 360ms; }
+html.motion .film-cta .cta-stack > *:nth-child(2) { animation-delay: 420ms; }
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.section-head .eyebrow {
+  position: relative;
+  display: inline-block;
+}
+html.motion .section-head.reveal.is-in .eyebrow::after,
+html.motion .section-head.is-in .eyebrow::after {
+  transform: scaleX(1);
+}
+.section-head .eyebrow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--accent-text) 55%, transparent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.finale-path,
+.product-intro-card,
+.clinic-benefit-grid li {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.finale-path:hover,
+.product-intro-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+  box-shadow: var(--shadow);
+}
+
+.store-badge {
+  border-radius: 10px;
+}
+html.motion .store-badge:focus-visible,
+.follow-link:focus-visible,
+.clinic-path-link:focus-visible,
+.open-bot:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion .film .hero-copy > .eyebrow,
+  html.motion .film .hero-copy > h1,
+  html.motion .film .hero-copy > .lead,
+  html.motion .film .hero-copy > .patient-free-chip,
+  html.motion .film .hero-copy > .download-hint,
+  html.motion .film .hero-copy > .hero-store-row,
+  html.motion .film-cta .cta-stack > * {
+    animation: none;
+  }
+  .section-head .eyebrow::after { transition: none; transform: scaleX(1); }
+  .finale-path:hover,
+  .product-intro-card:hover { transform: none; }
+}

@@ -749,14 +749,16 @@
   },
   "landing": {
     "hero": {
-      "lead": "Find a clinic, doctor, and pharmacy, compare services, and book in the app. Free for patients."
+      "lead": "Find a clinic, doctor, and pharmacy, compare services, and book in the app."
     },
     "paths": {
-      "patients": "For patients — download the app",
+      "patients": "For patients — open in Telegram",
       "clinics": "For clinics — start joining",
       "clinicsAria": "Contact for clinics — @shifoyol_admin",
       "openBot": "Open in Telegram",
-      "webApp": "Web app"
+      "webApp": "Web app",
+      "downloadHere": "You can download the app here:",
+      "downloadJump": "App stores are above"
     },
     "phones": {
       "home": "ShifoYo‘l app home screen",
