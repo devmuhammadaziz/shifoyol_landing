@@ -49,8 +49,10 @@
     <meta property="og:locale:alternate" content="en_US">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/x-icon" href="public/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@500..800&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
     <link rel="stylesheet" href="css/site.css?v=92">
     <script type="application/ld+json">
@@ -77,6 +79,7 @@
         "description": "Умная платформа для управления здоровьем. Поиск клиник Ташкента, онлайн-запись, напоминания о лекарствах."
     }
     </script>
+    <link rel="stylesheet" href="css/polish.css?v=1">
 </head>
 
 <body>
@@ -87,7 +90,7 @@
     <header class="site-header" id="navbar">
         <div class="wrap header-bar">
             <a href="index.html" class="logo logo-text">
-                <img class="logo-mark" src="images/2026-02-06_18.13.05-removebg-preview.png" alt="" width="58" height="58">
+                <img class="logo-mark" src="images/logo-mark-128.webp" alt="" width="58" height="58">
                 <span>ShifoYo'l</span>
             </a>
             <nav class="desktop-nav" data-i18n-aria="nav.primary" aria-label="Asosiy">
@@ -204,7 +207,7 @@
                         <path class="brand-ecg-base" d="M4 28 H28 l6 0 5-12 8 24 6-28 5 16 8 0 H116"/>
                         <path class="brand-ecg-pulse" d="M4 28 H28 l6 0 5-12 8 24 6-28 5 16 8 0 H116"/>
                     </svg>
-                    <img src="images/2026-02-06_18.13.05-removebg-preview.png" alt="" width="44" height="44">
+                    <img src="images/logo-mark-128.webp" alt="" width="44" height="44">
                 </div>
             </div>
             <div class="stage-floor" aria-hidden="true"></div>
@@ -415,7 +418,7 @@
                                         <img class="journey-screen" data-screen="5" src="images/app-eticket.jpg" width="472" height="1024" alt="" loading="lazy" decoding="async">
                                         <div class="journey-screen journey-chat" data-screen="6">
                                             <div class="jc-top">
-                                                <img src="images/2026-02-06_18.13.05-removebg-preview.png" alt="" width="34" height="34">
+                                                <img src="images/logo-mark-128.webp" alt="" width="34" height="34">
                                                 <div><strong>ShifoYo‘l</strong><small data-i18n="journey.chat.bot">bot</small></div>
                                             </div>
                                             <div class="jc-body">
@@ -754,25 +757,25 @@
                             <div class="crm-app">
                                 <nav class="crm-side">
                                     <b class="crm-logo">ShifoYo‘l</b>
-                                    <span class="on">Dashboard</span><span>Bronlar</span><span>Klinika</span><span>Shifokorlar</span><span>Tahlillar</span><span>Sharhlar</span><span>Chegirmalar</span><span>Uyga chaqirish</span>
+                                    <span class="on">Dashboard</span><span data-i18n="crm.mock.bookings">Bronlar</span><span data-i18n="crm.mock.clinic">Klinika</span><span data-i18n="crm.mock.doctors">Shifokorlar</span><span data-i18n="crm.mock.labTests">Tahlillar</span><span data-i18n="crm.mock.reviews">Sharhlar</span><span data-i18n="crm.mock.discounts">Chegirmalar</span><span data-i18n="crm.mock.homeVisit">Uyga chaqirish</span>
                                 </nav>
                                 <div class="crm-main">
                                     <div class="crm-kpis">
-                                        <div><small>Bugungi bronlar</small><strong>24</strong><em class="up">+18%</em></div>
-                                        <div><small>Keldi (QR)</small><strong>19</strong><em class="up">79%</em></div>
-                                        <div><small>Yangi bemorlar</small><strong>11</strong><em class="up">+5</em></div>
-                                        <div><small>O‘rtacha baho</small><strong>4.8</strong><em>★</em></div>
+                                        <div><small data-i18n="crm.mock.todayBookings">Bugungi bronlar</small><strong>24</strong><em class="up">+18%</em></div>
+                                        <div><small data-i18n="crm.mock.arrivedQr">Keldi (QR)</small><strong>19</strong><em class="up">79%</em></div>
+                                        <div><small data-i18n="crm.mock.newPatients">Yangi bemorlar</small><strong>11</strong><em class="up">+5</em></div>
+                                        <div><small data-i18n="crm.mock.avgRating">O‘rtacha baho</small><strong>4.8</strong><em>★</em></div>
                                     </div>
                                     <div class="crm-chart">
-                                        <small>Haftalik bronlar</small>
+                                        <small data-i18n="crm.mock.weeklyBookings">Haftalik bronlar</small>
                                         <div class="crm-bars">
-                                            <span style="--h:42%"><i>Du</i></span><span style="--h:58%"><i>Se</i></span><span style="--h:51%"><i>Ch</i></span><span style="--h:74%"><i>Pa</i></span><span style="--h:66%"><i>Ju</i></span><span style="--h:88%"><i>Sh</i></span><span style="--h:35%"><i>Ya</i></span>
+                                            <span style="--h:42%"><i data-i18n="crm.mock.d1">Du</i></span><span style="--h:58%"><i data-i18n="crm.mock.d2">Se</i></span><span style="--h:51%"><i data-i18n="crm.mock.d3">Ch</i></span><span style="--h:74%"><i data-i18n="crm.mock.d4">Pa</i></span><span style="--h:66%"><i data-i18n="crm.mock.d5">Ju</i></span><span style="--h:88%"><i data-i18n="crm.mock.d6">Sh</i></span><span style="--h:35%"><i data-i18n="crm.mock.d7">Ya</i></span>
                                         </div>
                                     </div>
                                     <div class="crm-table">
-                                        <div><span>09:00</span><span>Kardiolog</span><span class="pill pill-ok">Keldi</span></div>
-                                        <div><span>09:30</span><span>Stomatolog</span><span class="pill pill-blue">Tasdiqlandi</span></div>
-                                        <div><span>10:00</span><span>Pediatr</span><span class="pill pill-wait">Kutilmoqda</span></div>
+                                        <div><span>09:00</span><span data-i18n="crm.mock.cardiologist">Kardiolog</span><span class="pill pill-ok" data-i18n="crm.mock.arrived">Keldi</span></div>
+                                        <div><span>09:30</span><span data-i18n="crm.mock.dentist">Stomatolog</span><span class="pill pill-blue" data-i18n="crm.mock.confirmed">Tasdiqlandi</span></div>
+                                        <div><span>10:00</span><span data-i18n="crm.mock.pediatrician">Pediatr</span><span class="pill pill-wait" data-i18n="crm.mock.pending">Kutilmoqda</span></div>
                                     </div>
                                 </div>
                             </div>
@@ -793,23 +796,23 @@
                             <div class="crm-app">
                                 <nav class="crm-side">
                                     <b class="crm-logo">ShifoYo‘l</b>
-                                    <span class="on">Bugun</span><span>Qabullar</span><span>Bemorlar</span><span>Uyga chaqirish</span><span>Xabarlar</span><span>Xizmatlarim</span>
+                                    <span class="on" data-i18n="crm.mock.today">Bugun</span><span data-i18n="crm.mock.appointments">Qabullar</span><span data-i18n="crm.mock.patients">Bemorlar</span><span data-i18n="crm.mock.homeVisit">Uyga chaqirish</span><span data-i18n="crm.mock.messages">Xabarlar</span><span data-i18n="crm.mock.myServices">Xizmatlarim</span>
                                 </nav>
                                 <div class="crm-main crm-split">
                                     <div class="crm-timeline">
-                                        <small>Bugun · 6 ta qabul</small>
-                                        <div class="done"><b>09:00</b><span>Bemor A. · Kardiolog konsultatsiyasi</span><em class="pill pill-ok">Yakunlandi</em></div>
-                                        <div class="now"><b>10:00</b><span>Bemor B. · EKG + konsultatsiya</span><em class="pill pill-blue">Qabulda</em></div>
-                                        <div><b>11:30</b><span>Bemor C. · Qayta ko‘rik</span><em class="pill pill-wait">Keldi (QR)</em></div>
-                                        <div><b>14:00</b><span>Bemor D. · Konsultatsiya</span><em class="pill pill-wait">Tasdiqlandi</em></div>
+                                        <small data-i18n="crm.mock.todayCount">Bugun · 6 ta qabul</small>
+                                        <div class="done"><b>09:00</b><span data-i18n="crm.mock.visitA">Bemor A. · Kardiolog konsultatsiyasi</span><em class="pill pill-ok" data-i18n="crm.mock.completed">Yakunlandi</em></div>
+                                        <div class="now"><b>10:00</b><span data-i18n="crm.mock.visitB">Bemor B. · EKG + konsultatsiya</span><em class="pill pill-blue" data-i18n="crm.mock.inVisit">Qabulda</em></div>
+                                        <div><b>11:30</b><span data-i18n="crm.mock.visitC">Bemor C. · Qayta ko‘rik</span><em class="pill pill-wait" data-i18n="crm.mock.arrivedQr">Keldi (QR)</em></div>
+                                        <div><b>14:00</b><span data-i18n="crm.mock.visitD">Bemor D. · Konsultatsiya</span><em class="pill pill-wait" data-i18n="crm.mock.confirmed">Tasdiqlandi</em></div>
                                     </div>
                                     <div class="crm-rx">
-                                        <small>Retsept</small>
-                                        <div class="crm-rx-row"><b>Dori</b><span>Magniy B6</span></div>
-                                        <div class="crm-rx-row"><b>Doza</b><span>1 tabletka</span></div>
-                                        <div class="crm-rx-row"><b>Kuniga</b><span>2 mahal · 14 kun</span></div>
-                                        <div class="crm-rx-row"><b>Qachon</b><span>Ovqatdan keyin</span></div>
-                                        <div class="crm-rx-send">✓ Bemorga botda eslatma yuboriladi</div>
+                                        <small data-i18n="crm.mock.prescription">Retsept</small>
+                                        <div class="crm-rx-row"><b data-i18n="crm.mock.drug">Dori</b><span data-i18n="crm.mock.magnesium">Magniy B6</span></div>
+                                        <div class="crm-rx-row"><b data-i18n="crm.mock.dose">Doza</b><span data-i18n="crm.mock.oneTablet">1 tabletka</span></div>
+                                        <div class="crm-rx-row"><b data-i18n="crm.mock.perDay">Kuniga</b><span data-i18n="crm.mock.twiceFor14">2 mahal · 14 kun</span></div>
+                                        <div class="crm-rx-row"><b data-i18n="crm.mock.when">Qachon</b><span data-i18n="crm.mock.afterMeals">Ovqatdan keyin</span></div>
+                                        <div class="crm-rx-send" data-i18n="crm.mock.rxSend">✓ Bemorga botda eslatma yuboriladi</div>
                                     </div>
                                 </div>
                             </div>
@@ -830,24 +833,24 @@
                             <div class="crm-app">
                                 <nav class="crm-side">
                                     <b class="crm-logo">ShifoYo‘l</b>
-                                    <span>Bugun</span><span>Qabullar</span><span>Bemorlar</span><span class="on">Profil</span><span>Jadval</span><span>Xizmatlarim</span>
+                                    <span data-i18n="crm.mock.today">Bugun</span><span data-i18n="crm.mock.appointments">Qabullar</span><span data-i18n="crm.mock.patients">Bemorlar</span><span class="on" data-i18n="crm.mock.profile">Profil</span><span data-i18n="crm.mock.schedule">Jadval</span><span data-i18n="crm.mock.myServices">Xizmatlarim</span>
                                 </nav>
                                 <div class="crm-main crm-split">
                                     <div class="crm-profile">
                                         <div class="crm-avatar">DN</div>
-                                        <b>Dr. Namuna</b><small>Terapevt · 12 yil tajriba</small>
-                                        <span class="crm-stars">★★★★★ <em>4.9 · 86 sharh</em></span>
+                                        <b data-i18n="crm.mock.drSample">Dr. Namuna</b><small data-i18n="crm.mock.therapist12">Terapevt · 12 yil tajriba</small>
+                                        <span class="crm-stars">★★★★★ <em data-i18n="crm.mock.rating86">4.9 · 86 sharh</em></span>
                                         <div class="crm-services">
-                                            <span>Konsultatsiya</span><span>Uyga chaqirish</span><span>Qayta ko‘rik</span>
+                                            <span data-i18n="crm.mock.consultation">Konsultatsiya</span><span data-i18n="crm.mock.homeVisit">Uyga chaqirish</span><span data-i18n="crm.mock.followUp">Qayta ko‘rik</span>
                                         </div>
                                     </div>
                                     <div class="crm-week">
-                                        <small>Ish jadvali</small>
-                                        <div><b>Du</b><span class="slot on">09–13</span><span class="slot on">15–18</span></div>
-                                        <div><b>Se</b><span class="slot on">09–13</span><span class="slot">—</span></div>
-                                        <div><b>Ch</b><span class="slot on">09–13</span><span class="slot on">15–18</span></div>
-                                        <div><b>Pa</b><span class="slot">—</span><span class="slot on">15–19</span></div>
-                                        <div><b>Ju</b><span class="slot on">09–13</span><span class="slot">—</span></div>
+                                        <small data-i18n="crm.mock.workHours">Ish jadvali</small>
+                                        <div><b data-i18n="crm.mock.d1">Du</b><span class="slot on">09–13</span><span class="slot on">15–18</span></div>
+                                        <div><b data-i18n="crm.mock.d2">Se</b><span class="slot on">09–13</span><span class="slot">—</span></div>
+                                        <div><b data-i18n="crm.mock.d3">Ch</b><span class="slot on">09–13</span><span class="slot on">15–18</span></div>
+                                        <div><b data-i18n="crm.mock.d4">Pa</b><span class="slot">—</span><span class="slot on">15–19</span></div>
+                                        <div><b data-i18n="crm.mock.d5">Ju</b><span class="slot on">09–13</span><span class="slot">—</span></div>
                                     </div>
                                 </div>
                             </div>
@@ -1016,7 +1019,7 @@
     </main>
 
     <a class="floating-contact" href="https://t.me/shifoyol_bot?start=site" target="_blank" rel="noopener noreferrer" data-i18n-aria="landing.contact.aria" aria-label="ShifoYo‘l bilan Telegram orqali bog‘lanish">
-        <img src="images/2026-02-06_18.13.05-removebg-preview.png" alt="" width="40" height="40">
+        <img src="images/logo-mark-128.webp" alt="" width="40" height="40">
         <span data-i18n="landing.contact.label">Bog‘lanish</span>
     </a>
 
@@ -1024,7 +1027,7 @@
         <div class="wrap">
             <div class="footer-row">
                 <a href="index.html" class="logo logo-text">
-                    <img src="images/2026-02-06_18.13.05-removebg-preview.png" alt="" width="36" height="36">
+                    <img src="images/logo-mark-128.webp" alt="" width="36" height="36">
                     <span>ShifoYo'l</span>
                 </a>
                 <nav class="footer-links" data-i18n-aria="footer.links.title" aria-label="Havolalar">
