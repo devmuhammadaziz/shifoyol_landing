@@ -506,7 +506,7 @@
     "cookies": "Cookies"
   },
   "cookies": {
-    "banner": "Analytics helps us understand how the site is used. Recordings start only after you accept, and only for a sample of sessions. <a href=\"cookies.html\">Cookies</a>",
+    "banner": "Analytics helps us understand how the site is used. Recordings start only after you accept, and only for a sample of sessions. <a href=\"/cookies\">Cookies</a>",
     "essential": "Essential only",
     "accept": "Accept",
     "title": "Cookies",
@@ -518,7 +518,7 @@
     "phone": "Phone number",
     "submit": "Send request",
     "close": "Close",
-    "consent": "I agree to the processing of this information. <a href=\"privacy.html\">Privacy policy</a>",
+    "consent": "I agree to the processing of this information. <a href=\"/privacy\">Privacy policy</a>",
     "success": "Request sent. We will contact you soon.",
     "error": {
       "clinic_name": "Clinic name is required",
@@ -909,5 +909,131 @@
       "title": "First guidance for your question",
       "text": "Helps with symptoms, general info, and finding a clinic. This is not a doctor — see a specialist for medical decisions."
     }
+  },
+  "journey": {
+    "eyebrow": "How it works",
+    "title": "Open Telegram — ShifoYo‘l does the rest",
+    "lead": "Nothing to install. Book a doctor in minutes through the app inside @shifoyol_bot — for free.",
+    "badgeFree": "Free",
+    "chat": {
+      "bot": "bot",
+      "title": "💊 Time for your medicine!",
+      "text": "Tap the button below once you have taken it.",
+      "taken": "✅ Taken",
+      "later": "⏭ Skip",
+      "med": "Iodine"
+    },
+    "s1": {
+      "title": "Open it in Telegram",
+      "text": "Open @shifoyol_bot and tap “Ilova” — the app opens right inside Telegram. No download, no password.",
+      "chip": "One tap"
+    },
+    "s2": {
+      "title": "Find a clinic nearby",
+      "text": "See clinics, doctors and pharmacies around you on the map. Services and addresses in one place.",
+      "chip": "Map + search"
+    },
+    "s3": {
+      "title": "Ask the AI Doctor",
+      "text": "Describe your symptoms and the AI Doctor suggests which specialist to see; the “10 questions” check helps you gauge how you feel. It is not a diagnosis — a doctor decides.",
+      "chip": "24/7 · free"
+    },
+    "s4": {
+      "title": "Book a time that suits you",
+      "text": "Pick a doctor and a free slot — no phone calls, no queues.",
+      "chip": "No calls"
+    },
+    "s5": {
+      "title": "Arrive with a QR e-ticket",
+      "text": "Your booking becomes an e-ticket with clinic, doctor, date and time. Show the QR code at the clinic — done.",
+      "chip": "E-ticket"
+    },
+    "s6": {
+      "title": "Take medicine on time",
+      "text": "The bot reminds you when to take your medicine. Tap “Taken” and never miss a dose.",
+      "chip": "Telegram reminder"
+    }
+  },
+  "freeBand": {
+    "eyebrow": "For patients",
+    "title1": "All of it is",
+    "title2": "free.",
+    "lead": "Search, AI Doctor, online booking, e-tickets and medicine reminders — patients never pay.",
+    "n1": "0 UZS",
+    "c1": "cost for patients",
+    "c2": "AI Doctor availability",
+    "c3": "questions to check how you feel",
+    "c4": "calls and queues",
+    "cta": "Start free in Telegram",
+    "note": "Or download the app from the App Store and Google Play."
+  },
+  "clinicModel": {
+    "kicker": "Partnership model",
+    "title": "Clinics risk nothing — they only gain new patients",
+    "lead": "No monthly fee and no setup fee. A small percentage only for each patient who comes through ShifoYo‘l — no patient, no payment.",
+    "zero": "0 UZS",
+    "c1": "monthly subscription",
+    "c2": "onboarding and setup",
+    "c3": "only per patient we bring",
+    "p1t": "A patient finds you",
+    "p1": "Via the map, search and AI Doctor suggestions",
+    "p2t": "They book online",
+    "p2": "Into a free slot — no calls to reception",
+    "p3t": "The doctor sees it in the bot",
+    "p3": "Notifications and reminders in Telegram",
+    "p4t": "The patient arrives with a QR",
+    "p4": "The visit is confirmed by e-ticket",
+    "p5t": "Only then — a commission",
+    "p5": "Patient arrives = revenue for you"
+  },
+  "crm": {
+    "nav": "For clinics",
+    "eyebrow": "For clinics and doctors",
+    "title": "A free web CRM: bookings, patients and analytics in one panel",
+    "lead": "Every connected clinic or doctor gets the clinic.shifoyol.uz panel. Bookings from the app land here — manage, confirm and report in one place.",
+    "roles": {
+      "admin": "Clinic owner / admin",
+      "doctor": "Clinic doctor",
+      "solo": "Independent doctor"
+    },
+    "admin": {
+      "f1t": "Every booking in one flow",
+      "f1": "Pending → confirmed → arrived → completed. The status of each booking is always visible.",
+      "f2t": "Analytics",
+      "f2": "Daily and weekly bookings, new patients, cancellations and average rating.",
+      "f3t": "Clinic profile",
+      "f3": "Branches, services, categories and doctors — exactly as patients see them in the app.",
+      "f4t": "Staff accounts",
+      "f4": "Separate logins for doctors — each sees their own appointments.",
+      "f5t": "Reviews, discounts, home visits",
+      "f5": "Patient ratings, promotions and home-visit requests in one panel."
+    },
+    "doctor": {
+      "f1t": "Today’s appointments",
+      "f1": "The day at a glance: who, when and for which service.",
+      "f2t": "Patient card and history",
+      "f2": "Past visits and prescriptions are visible before the appointment.",
+      "f3t": "Prescription → patient reminder",
+      "f3": "Medicine, dose, times a day, number of days, before or after meals — the patient gets reminders in the bot.",
+      "f4t": "Telegram bot",
+      "f4": "Doctors hear about new bookings and changes right away.",
+      "f5t": "Home visits and messages",
+      "f5": "Home-visit requests and patient chat inside the panel."
+    },
+    "solo": {
+      "f1t": "Your own profile in the app",
+      "f1": "Doctors without a clinic also appear on the map and in search.",
+      "f2t": "Your own schedule",
+      "f2": "Set your days and hours — patients can only book free slots.",
+      "f3t": "Services and prices",
+      "f3": "Show consultations, home visits and other services.",
+      "f4t": "Patient records",
+      "f4": "Each patient’s history, prescriptions and follow-up date are kept.",
+      "f5t": "Rating and reviews",
+      "f5": "Patient ratings bring you new patients."
+    },
+    "cta": "Connect a clinic or doctor",
+    "login": "Sign in to the panel",
+    "note": "Setup and monthly fee: 0. The panel view is an illustration."
   }
 }

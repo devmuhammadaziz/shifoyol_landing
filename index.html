@@ -52,7 +52,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="icon" type="image/x-icon" href="public/favicon.ico">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
-    <link rel="stylesheet" href="css/site.css?v=85">
+    <link rel="stylesheet" href="css/site.css?v=92">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -91,7 +91,7 @@
                 <span>ShifoYo'l</span>
             </a>
             <nav class="desktop-nav" data-i18n-aria="nav.primary" aria-label="Asosiy">
-                <a href="#about" data-i18n="nav.how">Qanday ishlaydi</a>
+                <a href="#how-it-works" data-i18n="nav.how">Qanday ishlaydi</a>
                 <a href="#story" data-i18n="narrative.eyebrow">Muammo va yechimlar</a>
                 <a href="#benefits" data-i18n="nav.benefits">Imkoniyatlar</a>
                 <a href="#contact" data-i18n="nav.contact">Kontaktlar</a>
@@ -114,9 +114,10 @@
             </div>
         </div>
         <div id="mobileMenu" class="mobile-panel" hidden>
-            <a href="#about" data-i18n="nav.how">Qanday ishlaydi</a>
+            <a href="#how-it-works" data-i18n="nav.how">Qanday ishlaydi</a>
             <a href="#story" data-i18n="narrative.eyebrow">Muammo va yechimlar</a>
             <a href="#benefits" data-i18n="nav.benefits">Imkoniyatlar</a>
+            <a href="#crm" data-i18n="crm.nav">Klinikalar uchun</a>
             <a href="#contact" data-i18n="nav.contact">Kontaktlar</a>
             <a href="https://t.me/shifoyol_admin" target="_blank" rel="noopener noreferrer" class="btn btn-primary clinic-register" data-i18n="nav.cta">Klinikani ro'yxatdan o'tkazish</a>
         </div>
@@ -388,6 +389,129 @@
         </section>
         </div>
 
+        <section class="section journey" id="how-it-works" aria-labelledby="journeyHeading">
+            <div class="wrap">
+                <header class="section-head reveal journey-head">
+                    <p class="eyebrow" data-i18n="journey.eyebrow">Qanday ishlaydi?</p>
+                    <h2 id="journeyHeading" data-i18n="journey.title">Telegramni oching — qolganini ShifoYo‘l qiladi</h2>
+                    <p class="lead" data-i18n="journey.lead">Hech narsa o‘rnatish shart emas. @shifoyol_bot ichidagi ilova orqali bir necha daqiqada qabulga yoziling — bepul.</p>
+                </header>
+
+                <div class="journey-grid" id="journey">
+                    <div class="journey-stage" aria-hidden="true">
+                        <div class="journey-glow"></div>
+                        <figure class="iphone journey-phone">
+                            <div class="iphone-body">
+                                <span class="iphone-btn silent"></span>
+                                <span class="iphone-btn vol-up"></span>
+                                <span class="iphone-btn vol-down"></span>
+                                <span class="iphone-btn power"></span>
+                                <div class="iphone-bezel">
+                                    <div class="iphone-screen journey-screens">
+                                        <img class="journey-screen is-active" data-screen="1" src="images/miniapp-home.jpg?v=2" width="560" height="1133" alt="" decoding="async">
+                                        <img class="journey-screen" data-screen="2" src="images/miniapp-clinics.jpg?v=2" width="560" height="1133" alt="" decoding="async">
+                                        <img class="journey-screen" data-screen="3" src="images/app-ai-consultant.jpg" width="473" height="1024" alt="" loading="lazy" decoding="async">
+                                        <img class="journey-screen" data-screen="4" src="images/app-booking-confirm.jpg" width="471" height="1024" alt="" loading="lazy" decoding="async">
+                                        <img class="journey-screen" data-screen="5" src="images/app-eticket.jpg" width="472" height="1024" alt="" loading="lazy" decoding="async">
+                                        <div class="journey-screen journey-chat" data-screen="6">
+                                            <div class="jc-top">
+                                                <img src="images/2026-02-06_18.13.05-removebg-preview.png" alt="" width="34" height="34">
+                                                <div><strong>ShifoYo‘l</strong><small data-i18n="journey.chat.bot">bot</small></div>
+                                            </div>
+                                            <div class="jc-body">
+                                                <p class="jc-time">09:00</p>
+                                                <div class="jc-msg">
+                                                    <b data-i18n="journey.chat.title">💊 Dori ichish vaqti!</b>
+                                                    <span>🧴 <span data-i18n="journey.chat.med">Yod</span></span>
+                                                    <span>🕘 09:00</span>
+                                                    <span data-i18n="journey.chat.text">Ichganingizdan keyin pastdagi tugmani bosing.</span>
+                                                </div>
+                                                <div class="jc-actions">
+                                                    <span class="jc-btn jc-btn-ok" data-i18n="journey.chat.taken">✅ Ichdim</span>
+                                                    <span class="jc-btn" data-i18n="journey.chat.later">⏭ O‘tkazib yuborish</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span class="iphone-glint"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </figure>
+                        <span class="journey-badge journey-badge-tg">
+                            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
+                            @shifoyol_bot
+                        </span>
+                        <span class="journey-badge journey-badge-free" data-i18n="journey.badgeFree">0 so‘m</span>
+                        <ol class="journey-dots">
+                            <li class="is-active"></li><li></li><li></li><li></li><li></li><li></li>
+                        </ol>
+                    </div>
+
+                    <ol class="journey-steps">
+                        <li class="journey-step is-active" data-step="1">
+                            <span class="journey-num">01</span>
+                            <h3 data-i18n="journey.s1.title">Telegramda oching</h3>
+                            <p data-i18n="journey.s1.text">@shifoyol_bot ni oching va «Ilova» tugmasini bosing. Yuklab olish, ro‘yxatdan o‘tish va parol — kerak emas.</p>
+                            <span class="journey-chip" data-i18n="journey.s1.chip">1 bosishda</span>
+                        </li>
+                        <li class="journey-step" data-step="2">
+                            <span class="journey-num">02</span>
+                            <h3 data-i18n="journey.s2.title">Yaqin klinikani toping</h3>
+                            <p data-i18n="journey.s2.text">Xaritada atrofingizdagi klinika, shifokor va dorixonalarni ko‘ring. Xizmatlar va manzillar bir joyda.</p>
+                            <span class="journey-chip" data-i18n="journey.s2.chip">Xarita + qidiruv</span>
+                        </li>
+                        <li class="journey-step" data-step="3">
+                            <span class="journey-num">03</span>
+                            <h3 data-i18n="journey.s3.title">AI Doktordan so‘rang</h3>
+                            <p data-i18n="journey.s3.text">Alomatlaringizni yozing — AI Doktor qaysi mutaxassisga borishni tushuntiradi. «10 ta savol» testi holatingizni baholashga yordam beradi.</p>
+                            <span class="journey-chip" data-i18n="journey.s3.chip">24/7 · bepul</span>
+                        </li>
+                        <li class="journey-step" data-step="4">
+                            <span class="journey-num">04</span>
+                            <h3 data-i18n="journey.s4.title">Qulay vaqtga yoziling</h3>
+                            <p data-i18n="journey.s4.text">Shifokorni va bo‘sh vaqtni tanlang — qo‘ng‘iroq qilmasdan, navbatda turmasdan qabulga yoziling.</p>
+                            <span class="journey-chip" data-i18n="journey.s4.chip">Qo‘ng‘iroqsiz</span>
+                        </li>
+                        <li class="journey-step" data-step="5">
+                            <span class="journey-num">05</span>
+                            <h3 data-i18n="journey.s5.title">QR e-bilet bilan boring</h3>
+                            <p data-i18n="journey.s5.text">Yozuvingiz e-biletga aylanadi: klinika, shifokor, sana va vaqt. Klinikada QR kodni ko‘rsatasiz — tamom.</p>
+                            <span class="journey-chip" data-i18n="journey.s5.chip">E-bilet</span>
+                        </li>
+                        <li class="journey-step" data-step="6">
+                            <span class="journey-num">06</span>
+                            <h3 data-i18n="journey.s6.title">Dorini o‘z vaqtida iching</h3>
+                            <p data-i18n="journey.s6.text">Bot dori ichish vaqtini eslatadi. «Ichdim» tugmasini bosasiz — davolanish kursi esdan chiqmaydi.</p>
+                            <span class="journey-chip" data-i18n="journey.s6.chip">Telegram eslatma</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section class="section free-band" aria-labelledby="freeHeading">
+            <div class="wrap">
+                <header class="section-head reveal free-head">
+                    <p class="eyebrow" data-i18n="freeBand.eyebrow">Bemorlar uchun</p>
+                    <h2 id="freeHeading"><span data-i18n="freeBand.title1">Hammasi</span> <span class="free-word" data-i18n="freeBand.title2">bepul.</span></h2>
+                    <p class="lead" data-i18n="freeBand.lead">Qidiruv, AI Doktor, onlayn yozuv, e-bilet va dori eslatmasi — bemordan bir so‘m ham olinmaydi.</p>
+                </header>
+                <ul class="free-grid">
+                    <li class="free-card reveal"><strong class="free-num" data-i18n="freeBand.n1">0 so‘m</strong><span data-i18n="freeBand.c1">bemor uchun narx</span></li>
+                    <li class="free-card reveal" style="--reveal-delay:90ms"><strong class="free-num">24/7</strong><span data-i18n="freeBand.c2">AI Doktor javob beradi</span></li>
+                    <li class="free-card reveal" style="--reveal-delay:180ms"><strong class="free-num" data-count="10">10</strong><span data-i18n="freeBand.c3">savolda holatni baholash</span></li>
+                    <li class="free-card reveal" style="--reveal-delay:270ms"><strong class="free-num">0</strong><span data-i18n="freeBand.c4">qo‘ng‘iroq va navbat</span></li>
+                </ul>
+                <div class="free-cta reveal">
+                    <a class="btn btn-primary btn-xl open-bot" href="https://t.me/shifoyol_bot?start=site" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon-telegram" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
+                        <span data-i18n="freeBand.cta">Telegramda bepul boshlash</span>
+                    </a>
+                    <p class="free-cta-note" data-i18n="freeBand.note">Yoki ilovani App Store va Google Play’dan yuklab oling.</p>
+                </div>
+            </div>
+        </section>
+
         <section class="section product-intro" id="about" aria-labelledby="aboutHeading">
             <div class="wrap">
                 <header class="section-head reveal">
@@ -498,7 +622,27 @@
                         <p class="lead" data-i18n="landing.clinics.text">Ko‘rinish, onlayn yozuv va shifokor Telegram botida qabulni boshqarish.</p>
                     </header>
 
-                    <div class="clinic-visual-band clinic-visual-band-people reveal" aria-hidden="true">
+                    <div class="clinic-model reveal" id="clinicModel">
+                    <div class="clinic-model-head">
+                        <p class="lane-chip lane-chip-clinic" data-i18n="clinicModel.kicker">Hamkorlik modeli</p>
+                        <h3 data-i18n="clinicModel.title">Klinika hech narsa yo‘qotmaydi — faqat yangi bemor oladi</h3>
+                        <p data-i18n="clinicModel.lead">Oylik to‘lov ham, ulanish narxi ham yo‘q. ShifoYo‘l orqali kelgan har bir bemor uchun kichik foiz — bemor kelmasa, to‘lov ham yo‘q.</p>
+                    </div>
+                    <ul class="clinic-model-cards">
+                        <li><strong data-i18n="clinicModel.zero">0 so‘m</strong><span data-i18n="clinicModel.c1">oylik abonent to‘lovi</span></li>
+                        <li><strong data-i18n="clinicModel.zero">0 so‘m</strong><span data-i18n="clinicModel.c2">ulanish va sozlash</span></li>
+                        <li class="is-accent"><strong>%</strong><span data-i18n="clinicModel.c3">faqat bizdan kelgan bemor uchun</span></li>
+                    </ul>
+                    <ol class="clinic-path" id="clinicPath">
+                        <li><span class="clinic-path-dot">1</span><b data-i18n="clinicModel.p1t">Bemor sizni topadi</b><small data-i18n="clinicModel.p1">Xarita, qidiruv va AI Doktor tavsiyasi orqali</small></li>
+                        <li><span class="clinic-path-dot">2</span><b data-i18n="clinicModel.p2t">Onlayn yoziladi</b><small data-i18n="clinicModel.p2">Bo‘sh vaqtga — administrator qo‘ng‘irog‘isiz</small></li>
+                        <li><span class="clinic-path-dot">3</span><b data-i18n="clinicModel.p3t">Shifokor botda ko‘radi</b><small data-i18n="clinicModel.p3">Telegramda xabar va eslatma keladi</small></li>
+                        <li><span class="clinic-path-dot">4</span><b data-i18n="clinicModel.p4t">Bemor QR bilan keladi</b><small data-i18n="clinicModel.p4">E-bilet orqali tashrif tasdiqlanadi</small></li>
+                        <li class="is-final"><span class="clinic-path-dot">%</span><b data-i18n="clinicModel.p5t">Faqat shundan keyin — komissiya</b><small data-i18n="clinicModel.p5">Kelgan bemor = sizga daromad</small></li>
+                    </ol>
+                </div>
+
+                <div class="clinic-visual-band clinic-visual-band-people reveal" aria-hidden="true">
                         <img src="images/benefit-building.jpg" width="1400" height="1867" alt="" loading="lazy" decoding="async">
                         <img src="images/benefit-doctor.jpg" width="1400" height="933" alt="" loading="lazy" decoding="async">
                     </div>
@@ -571,6 +715,151 @@
                         <a class="btn btn-primary clinic-register" href="https://t.me/shifoyol_admin" target="_blank" rel="noopener noreferrer" data-i18n="landing.clinics.cta">Klinikani ulash</a>
                     </div>
                 </article>
+            </div>
+        </section>
+
+        <section class="section crm" id="crm" aria-labelledby="crmHeading">
+            <div class="wrap">
+                <header class="section-head reveal crm-head">
+                    <p class="eyebrow" data-i18n="crm.eyebrow">Klinikalar va shifokorlar uchun</p>
+                    <h2 id="crmHeading" data-i18n="crm.title">Bepul web CRM: bron, bemorlar va analitika — bitta panelda</h2>
+                    <p class="lead" data-i18n="crm.lead">ShifoYo‘lga ulangan klinika va shifokor clinic.shifoyol.uz panelini oladi. Ilovadan kelgan yozuvlar shu yerga tushadi — boshqarish, tasdiqlash va hisobot bir joyda.</p>
+                </header>
+
+                <div class="crm-tabs reveal" role="tablist" aria-label="CRM">
+                    <button class="crm-tab is-active" role="tab" id="crm-tab-admin" aria-controls="crm-panel-admin" aria-selected="true" data-role="admin">
+                        <span class="crm-tab-ico">🏥</span><span data-i18n="crm.roles.admin">Klinika rahbari / admin</span>
+                    </button>
+                    <button class="crm-tab" role="tab" id="crm-tab-doctor" aria-controls="crm-panel-doctor" aria-selected="false" tabindex="-1" data-role="doctor">
+                        <span class="crm-tab-ico">🩺</span><span data-i18n="crm.roles.doctor">Klinika shifokori</span>
+                    </button>
+                    <button class="crm-tab" role="tab" id="crm-tab-solo" aria-controls="crm-panel-solo" aria-selected="false" tabindex="-1" data-role="solo">
+                        <span class="crm-tab-ico">👨‍⚕️</span><span data-i18n="crm.roles.solo">Individual shifokor</span>
+                    </button>
+                    <span class="crm-tab-timer" aria-hidden="true"></span>
+                </div>
+
+                <div class="crm-body" id="crmBody">
+                    <!-- ADMIN -->
+                    <div class="crm-panel is-active" role="tabpanel" id="crm-panel-admin" aria-labelledby="crm-tab-admin" data-role="admin">
+                        <ul class="crm-features">
+                            <li><b data-i18n="crm.admin.f1t">Bronlar bir oqimda</b><span data-i18n="crm.admin.f1">Kutilmoqda → tasdiqlandi → keldi → yakunlandi. Har bir yozuv holati ko‘rinib turadi.</span></li>
+                            <li><b data-i18n="crm.admin.f2t">Analitika</b><span data-i18n="crm.admin.f2">Kunlik va haftalik bronlar, yangi bemorlar, bekor qilinganlar va o‘rtacha baho.</span></li>
+                            <li><b data-i18n="crm.admin.f3t">Klinika profili</b><span data-i18n="crm.admin.f3">Filiallar, xizmatlar, toifalar va shifokorlar — ilovada shu ko‘rinishda chiqadi.</span></li>
+                            <li><b data-i18n="crm.admin.f4t">Xodimlar hisoblari</b><span data-i18n="crm.admin.f4">Shifokorlarga alohida kirish, har kim o‘z qabullarini ko‘radi.</span></li>
+                            <li><b data-i18n="crm.admin.f5t">Sharhlar, chegirmalar, uyga chaqirish</b><span data-i18n="crm.admin.f5">Bemor baholari, aksiyalar va uyga chaqiruv so‘rovlari bitta panelda.</span></li>
+                        </ul>
+                        <div class="crm-window" aria-hidden="true">
+                            <div class="crm-bar"><i></i><i></i><i></i><span>clinic.shifoyol.uz/dashboard</span></div>
+                            <div class="crm-app">
+                                <nav class="crm-side">
+                                    <b class="crm-logo">ShifoYo‘l</b>
+                                    <span class="on">Dashboard</span><span>Bronlar</span><span>Klinika</span><span>Shifokorlar</span><span>Tahlillar</span><span>Sharhlar</span><span>Chegirmalar</span><span>Uyga chaqirish</span>
+                                </nav>
+                                <div class="crm-main">
+                                    <div class="crm-kpis">
+                                        <div><small>Bugungi bronlar</small><strong>24</strong><em class="up">+18%</em></div>
+                                        <div><small>Keldi (QR)</small><strong>19</strong><em class="up">79%</em></div>
+                                        <div><small>Yangi bemorlar</small><strong>11</strong><em class="up">+5</em></div>
+                                        <div><small>O‘rtacha baho</small><strong>4.8</strong><em>★</em></div>
+                                    </div>
+                                    <div class="crm-chart">
+                                        <small>Haftalik bronlar</small>
+                                        <div class="crm-bars">
+                                            <span style="--h:42%"><i>Du</i></span><span style="--h:58%"><i>Se</i></span><span style="--h:51%"><i>Ch</i></span><span style="--h:74%"><i>Pa</i></span><span style="--h:66%"><i>Ju</i></span><span style="--h:88%"><i>Sh</i></span><span style="--h:35%"><i>Ya</i></span>
+                                        </div>
+                                    </div>
+                                    <div class="crm-table">
+                                        <div><span>09:00</span><span>Kardiolog</span><span class="pill pill-ok">Keldi</span></div>
+                                        <div><span>09:30</span><span>Stomatolog</span><span class="pill pill-blue">Tasdiqlandi</span></div>
+                                        <div><span>10:00</span><span>Pediatr</span><span class="pill pill-wait">Kutilmoqda</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- CLINIC DOCTOR -->
+                    <div class="crm-panel" role="tabpanel" id="crm-panel-doctor" aria-labelledby="crm-tab-doctor" data-role="doctor" hidden>
+                        <ul class="crm-features">
+                            <li><b data-i18n="crm.doctor.f1t">Bugungi qabullar</b><span data-i18n="crm.doctor.f1">Kun jadvali bir qarashda: kim, qachon, qaysi xizmatga yozilgan.</span></li>
+                            <li><b data-i18n="crm.doctor.f2t">Bemor kartasi va tarixi</b><span data-i18n="crm.doctor.f2">Oldingi tashriflar va tayinlovlar qabul oldidan ko‘rinadi.</span></li>
+                            <li><b data-i18n="crm.doctor.f3t">Retsept → bemorga eslatma</b><span data-i18n="crm.doctor.f3">Dori, doza, kuniga necha mahal, necha kun, ovqatdan oldin yoki keyin — bemorga botda eslatma bo‘lib boradi.</span></li>
+                            <li><b data-i18n="crm.doctor.f4t">Telegram bot</b><span data-i18n="crm.doctor.f4">Yangi yozuv va o‘zgarishlar haqida shifokorga darhol xabar keladi.</span></li>
+                            <li><b data-i18n="crm.doctor.f5t">Uyga chaqirish va xabarlar</b><span data-i18n="crm.doctor.f5">Uyga chaqiruvlar va bemor bilan yozishma panelning o‘zida.</span></li>
+                        </ul>
+                        <div class="crm-window" aria-hidden="true">
+                            <div class="crm-bar"><i></i><i></i><i></i><span>clinic.shifoyol.uz/doctor/today</span></div>
+                            <div class="crm-app">
+                                <nav class="crm-side">
+                                    <b class="crm-logo">ShifoYo‘l</b>
+                                    <span class="on">Bugun</span><span>Qabullar</span><span>Bemorlar</span><span>Uyga chaqirish</span><span>Xabarlar</span><span>Xizmatlarim</span>
+                                </nav>
+                                <div class="crm-main crm-split">
+                                    <div class="crm-timeline">
+                                        <small>Bugun · 6 ta qabul</small>
+                                        <div class="done"><b>09:00</b><span>Bemor A. · Kardiolog konsultatsiyasi</span><em class="pill pill-ok">Yakunlandi</em></div>
+                                        <div class="now"><b>10:00</b><span>Bemor B. · EKG + konsultatsiya</span><em class="pill pill-blue">Qabulda</em></div>
+                                        <div><b>11:30</b><span>Bemor C. · Qayta ko‘rik</span><em class="pill pill-wait">Keldi (QR)</em></div>
+                                        <div><b>14:00</b><span>Bemor D. · Konsultatsiya</span><em class="pill pill-wait">Tasdiqlandi</em></div>
+                                    </div>
+                                    <div class="crm-rx">
+                                        <small>Retsept</small>
+                                        <div class="crm-rx-row"><b>Dori</b><span>Magniy B6</span></div>
+                                        <div class="crm-rx-row"><b>Doza</b><span>1 tabletka</span></div>
+                                        <div class="crm-rx-row"><b>Kuniga</b><span>2 mahal · 14 kun</span></div>
+                                        <div class="crm-rx-row"><b>Qachon</b><span>Ovqatdan keyin</span></div>
+                                        <div class="crm-rx-send">✓ Bemorga botda eslatma yuboriladi</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SOLO DOCTOR -->
+                    <div class="crm-panel" role="tabpanel" id="crm-panel-solo" aria-labelledby="crm-tab-solo" data-role="solo" hidden>
+                        <ul class="crm-features">
+                            <li><b data-i18n="crm.solo.f1t">Shaxsiy profil ilovada</b><span data-i18n="crm.solo.f1">Klinikasiz ishlaydigan shifokor ham bemorlarga xaritada va qidiruvda ko‘rinadi.</span></li>
+                            <li><b data-i18n="crm.solo.f2t">O‘z jadvalingiz</b><span data-i18n="crm.solo.f2">Ish kunlari va soatlarini o‘zingiz belgilaysiz — bemor faqat bo‘sh vaqtga yoziladi.</span></li>
+                            <li><b data-i18n="crm.solo.f3t">Xizmatlar va narxlar</b><span data-i18n="crm.solo.f3">Konsultatsiya, uyga chaqirish va boshqa xizmatlaringizni ko‘rsating.</span></li>
+                            <li><b data-i18n="crm.solo.f4t">Bemorlar bazasi</b><span data-i18n="crm.solo.f4">Har bir bemor tarixi, retsept va qayta ko‘rik sanasi saqlanadi.</span></li>
+                            <li><b data-i18n="crm.solo.f5t">Reyting va sharhlar</b><span data-i18n="crm.solo.f5">Bemor baholari yangi bemorlarni olib keladi.</span></li>
+                        </ul>
+                        <div class="crm-window" aria-hidden="true">
+                            <div class="crm-bar"><i></i><i></i><i></i><span>clinic.shifoyol.uz/settings</span></div>
+                            <div class="crm-app">
+                                <nav class="crm-side">
+                                    <b class="crm-logo">ShifoYo‘l</b>
+                                    <span>Bugun</span><span>Qabullar</span><span>Bemorlar</span><span class="on">Profil</span><span>Jadval</span><span>Xizmatlarim</span>
+                                </nav>
+                                <div class="crm-main crm-split">
+                                    <div class="crm-profile">
+                                        <div class="crm-avatar">DN</div>
+                                        <b>Dr. Namuna</b><small>Terapevt · 12 yil tajriba</small>
+                                        <span class="crm-stars">★★★★★ <em>4.9 · 86 sharh</em></span>
+                                        <div class="crm-services">
+                                            <span>Konsultatsiya</span><span>Uyga chaqirish</span><span>Qayta ko‘rik</span>
+                                        </div>
+                                    </div>
+                                    <div class="crm-week">
+                                        <small>Ish jadvali</small>
+                                        <div><b>Du</b><span class="slot on">09–13</span><span class="slot on">15–18</span></div>
+                                        <div><b>Se</b><span class="slot on">09–13</span><span class="slot">—</span></div>
+                                        <div><b>Ch</b><span class="slot on">09–13</span><span class="slot on">15–18</span></div>
+                                        <div><b>Pa</b><span class="slot">—</span><span class="slot on">15–19</span></div>
+                                        <div><b>Ju</b><span class="slot on">09–13</span><span class="slot">—</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crm-cta reveal">
+                    <a class="btn btn-primary clinic-register" href="https://t.me/shifoyol_admin" target="_blank" rel="noopener noreferrer" data-i18n="crm.cta">Klinikani yoki shifokorni ulash</a>
+                    <a class="btn btn-secondary" href="https://clinic.shifoyol.uz" target="_blank" rel="noopener" data-i18n="crm.login">Panelga kirish</a>
+                    <p class="crm-note" data-i18n="crm.note">Ulanish va oylik to‘lov — 0 so‘m. Panel ko‘rinishi namuna sifatida berilgan.</p>
+                </div>
             </div>
         </section>
 
@@ -739,7 +1028,7 @@
                     <span>ShifoYo'l</span>
                 </a>
                 <nav class="footer-links" data-i18n-aria="footer.links.title" aria-label="Havolalar">
-                    <a href="#about" data-i18n="nav.how">Qanday ishlaydi</a>
+                    <a href="#how-it-works" data-i18n="nav.how">Qanday ishlaydi</a>
                     <a href="#story" data-i18n="narrative.eyebrow">Muammo va yechimlar</a>
                     <a href="#benefits" data-i18n="nav.benefits">Imkoniyatlar</a>
                     <a href="#clinic-partners" data-i18n="nav.forClinics">Klinikalar uchun</a>
@@ -768,9 +1057,9 @@
             <div class="footer-meta">
                 <p data-i18n="footer.copyright">© 2026 ShifoYo'l. Barcha huquqlar himoyalangan.</p>
                 <div class="footer-links">
-                    <a href="privacy.html" data-i18n="footer.privacy">Maxfiylik siyosati</a>
-                    <a href="terms.html#clinic-offer" data-i18n="footer.terms">Foydalanish shartlari</a>
-                    <a href="cookies.html" data-i18n="footer.cookies">Cookie</a>
+                    <a href="/privacy" data-i18n="footer.privacy">Maxfiylik siyosati</a>
+                    <a href="/terms#clinic-offer" data-i18n="footer.terms">Foydalanish shartlari</a>
+                    <a href="/cookies" data-i18n="footer.cookies">Cookie</a>
                 </div>
             </div>
         </div>
@@ -797,7 +1086,7 @@
                 </label>
                 <label class="consent">
                     <input type="checkbox" id="clinicConsent" name="consent" required>
-                    <span data-i18n="modal.consent">Ma’lumotlarimni qayta ishlashga roziman. <a href="privacy.html">Maxfiylik siyosati</a></span>
+                    <span data-i18n="modal.consent">Ma’lumotlarimni qayta ishlashga roziman. <a href="/privacy">Maxfiylik siyosati</a></span>
                 </label>
                 <div class="hp-field" aria-hidden="true">
                     <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
@@ -816,7 +1105,7 @@
 
     <script src="js/api-config.js"></script>
     <script src="js/telegram-config.js"></script>
-    <script src="js/main.js?v=76"></script>
+    <script src="js/main.js?v=79"></script>
 </body>
 
 </html>

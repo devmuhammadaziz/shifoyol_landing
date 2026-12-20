@@ -506,7 +506,7 @@
     "cookies": "Cookie"
   },
   "cookies": {
-    "banner": "Sayt qanday ishlatilishini tushunish uchun analitika ishlatiladi. Yozuvlar faqat rozilikdan keyin va sessiyalarning bir qismida yoziladi. <a href=\"cookies.html\">Cookie</a>",
+    "banner": "Sayt qanday ishlatilishini tushunish uchun analitika ishlatiladi. Yozuvlar faqat rozilikdan keyin va sessiyalarning bir qismida yoziladi. <a href=\"/cookies\">Cookie</a>",
     "essential": "Faqat zarur",
     "accept": "Qabul qilish",
     "title": "Cookie",
@@ -518,7 +518,7 @@
     "phone": "Telefon raqami",
     "submit": "So‘rov yuborish",
     "close": "Yopish",
-    "consent": "Ma’lumotlarimni qayta ishlashga roziman. <a href=\"privacy.html\">Maxfiylik siyosati</a>",
+    "consent": "Ma’lumotlarimni qayta ishlashga roziman. <a href=\"/privacy\">Maxfiylik siyosati</a>",
     "success": "So‘rov yuborildi. Tez orada bog‘lanamiz.",
     "error": {
       "clinic_name": "Klinika nomi kiritilishi shart",
@@ -909,5 +909,131 @@
       "title": "Savolingizga dastlabki yo‘l-yo‘riq",
       "text": "Alomatlar, umumiy ma’lumot va klinika tanlashga yordam. Bu shifokor emas — tibbiy qaror uchun mutaxassisga boring."
     }
+  },
+  "journey": {
+    "eyebrow": "Qanday ishlaydi?",
+    "title": "Telegramni oching — qolganini ShifoYo‘l qiladi",
+    "lead": "Hech narsa o‘rnatish shart emas. @shifoyol_bot ichidagi ilova orqali bir necha daqiqada qabulga yoziling — bepul.",
+    "badgeFree": "0 so‘m",
+    "chat": {
+      "bot": "bot",
+      "title": "💊 Dori ichish vaqti!",
+      "text": "Ichganingizdan keyin pastdagi tugmani bosing.",
+      "taken": "✅ Ichdim",
+      "later": "⏭ O‘tkazib yuborish",
+      "med": "Yod"
+    },
+    "s1": {
+      "title": "Telegramda oching",
+      "text": "@shifoyol_bot ni oching va «Ilova» tugmasini bosing — ilova Telegramning o‘zida ochiladi. Yuklab olish va parol kerak emas.",
+      "chip": "1 bosishda"
+    },
+    "s2": {
+      "title": "Yaqin klinikani toping",
+      "text": "Xaritada atrofingizdagi klinika, shifokor va dorixonalarni ko‘ring. Xizmatlar va manzillar bir joyda.",
+      "chip": "Xarita + qidiruv"
+    },
+    "s3": {
+      "title": "AI Doktordan so‘rang",
+      "text": "Alomatlaringizni yozing — AI Doktor qaysi mutaxassisga borishni tushuntiradi, «10 ta savol» testi holatingizni baholashga yordam beradi. Bu tashxis emas: yakuniy qarorni shifokor qiladi.",
+      "chip": "24/7 · bepul"
+    },
+    "s4": {
+      "title": "Qulay vaqtga yoziling",
+      "text": "Shifokorni va bo‘sh vaqtni tanlang — qo‘ng‘iroq qilmasdan, navbatda turmasdan qabulga yoziling.",
+      "chip": "Qo‘ng‘iroqsiz"
+    },
+    "s5": {
+      "title": "QR e-bilet bilan boring",
+      "text": "Yozuvingiz e-biletga aylanadi: klinika, shifokor, sana va vaqt. Klinikada QR kodni ko‘rsatasiz — tamom.",
+      "chip": "E-bilet"
+    },
+    "s6": {
+      "title": "Dorini o‘z vaqtida iching",
+      "text": "Bot dori ichish vaqtini eslatadi. «Ichdim» tugmasini bosasiz — davolanish kursi esdan chiqmaydi.",
+      "chip": "Telegram eslatma"
+    }
+  },
+  "freeBand": {
+    "eyebrow": "Bemorlar uchun",
+    "title1": "Hammasi",
+    "title2": "bepul.",
+    "lead": "Qidiruv, AI Doktor, onlayn yozuv, e-bilet va dori eslatmasi — bemordan bir so‘m ham olinmaydi.",
+    "n1": "0 so‘m",
+    "c1": "bemor uchun narx",
+    "c2": "AI Doktor javob beradi",
+    "c3": "savolda holatni baholash",
+    "c4": "qo‘ng‘iroq va navbat",
+    "cta": "Telegramda bepul boshlash",
+    "note": "Yoki ilovani App Store va Google Play’dan yuklab oling."
+  },
+  "clinicModel": {
+    "kicker": "Hamkorlik modeli",
+    "title": "Klinika hech narsa yo‘qotmaydi — faqat yangi bemor oladi",
+    "lead": "Oylik to‘lov ham, ulanish narxi ham yo‘q. ShifoYo‘l orqali kelgan har bir bemor uchun kichik foiz — bemor kelmasa, to‘lov ham yo‘q.",
+    "zero": "0 so‘m",
+    "c1": "oylik abonent to‘lovi",
+    "c2": "ulanish va sozlash",
+    "c3": "faqat bizdan kelgan bemor uchun",
+    "p1t": "Bemor sizni topadi",
+    "p1": "Xarita, qidiruv va AI Doktor tavsiyasi orqali",
+    "p2t": "Onlayn yoziladi",
+    "p2": "Bo‘sh vaqtga — administrator qo‘ng‘irog‘isiz",
+    "p3t": "Shifokor botda ko‘radi",
+    "p3": "Telegramda xabar va eslatma keladi",
+    "p4t": "Bemor QR bilan keladi",
+    "p4": "E-bilet orqali tashrif tasdiqlanadi",
+    "p5t": "Faqat shundan keyin — komissiya",
+    "p5": "Kelgan bemor = sizga daromad"
+  },
+  "crm": {
+    "nav": "Klinikalar uchun",
+    "eyebrow": "Klinikalar va shifokorlar uchun",
+    "title": "Bepul web CRM: bron, bemorlar va analitika — bitta panelda",
+    "lead": "ShifoYo‘lga ulangan klinika va shifokor clinic.shifoyol.uz panelini oladi. Ilovadan kelgan yozuvlar shu yerga tushadi — boshqarish, tasdiqlash va hisobot bir joyda.",
+    "roles": {
+      "admin": "Klinika rahbari / admin",
+      "doctor": "Klinika shifokori",
+      "solo": "Individual shifokor"
+    },
+    "admin": {
+      "f1t": "Bronlar bir oqimda",
+      "f1": "Kutilmoqda → tasdiqlandi → keldi → yakunlandi. Har bir yozuv holati ko‘rinib turadi.",
+      "f2t": "Analitika",
+      "f2": "Kunlik va haftalik bronlar, yangi bemorlar, bekor qilinganlar va o‘rtacha baho.",
+      "f3t": "Klinika profili",
+      "f3": "Filiallar, xizmatlar, toifalar va shifokorlar — ilovada shu ko‘rinishda chiqadi.",
+      "f4t": "Xodimlar hisoblari",
+      "f4": "Shifokorlarga alohida kirish, har kim o‘z qabullarini ko‘radi.",
+      "f5t": "Sharhlar, chegirmalar, uyga chaqirish",
+      "f5": "Bemor baholari, aksiyalar va uyga chaqiruv so‘rovlari bitta panelda."
+    },
+    "doctor": {
+      "f1t": "Bugungi qabullar",
+      "f1": "Kun jadvali bir qarashda: kim, qachon, qaysi xizmatga yozilgan.",
+      "f2t": "Bemor kartasi va tarixi",
+      "f2": "Oldingi tashriflar va tayinlovlar qabul oldidan ko‘rinadi.",
+      "f3t": "Retsept → bemorga eslatma",
+      "f3": "Dori, doza, kuniga necha mahal, necha kun, ovqatdan oldin yoki keyin — bemorga botda eslatma bo‘lib boradi.",
+      "f4t": "Telegram bot",
+      "f4": "Yangi yozuv va o‘zgarishlar haqida shifokorga darhol xabar keladi.",
+      "f5t": "Uyga chaqirish va xabarlar",
+      "f5": "Uyga chaqiruvlar va bemor bilan yozishma panelning o‘zida."
+    },
+    "solo": {
+      "f1t": "Shaxsiy profil ilovada",
+      "f1": "Klinikasiz ishlaydigan shifokor ham bemorlarga xaritada va qidiruvda ko‘rinadi.",
+      "f2t": "O‘z jadvalingiz",
+      "f2": "Ish kunlari va soatlarini o‘zingiz belgilaysiz — bemor faqat bo‘sh vaqtga yoziladi.",
+      "f3t": "Xizmatlar va narxlar",
+      "f3": "Konsultatsiya, uyga chaqirish va boshqa xizmatlaringizni ko‘rsating.",
+      "f4t": "Bemorlar bazasi",
+      "f4": "Har bir bemor tarixi, retsept va qayta ko‘rik sanasi saqlanadi.",
+      "f5t": "Reyting va sharhlar",
+      "f5": "Bemor baholari yangi bemorlarni olib keladi."
+    },
+    "cta": "Klinikani yoki shifokorni ulash",
+    "login": "Panelga kirish",
+    "note": "Ulanish va oylik to‘lov — 0 so‘m. Panel ko‘rinishi namuna sifatida berilgan."
   }
 }

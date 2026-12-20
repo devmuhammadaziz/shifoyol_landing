@@ -5,6 +5,54 @@
 # /admin/ is the login page (admin/index.html).
 # /admin/dashboard serves the clinic picker without putting login on the public site.
 
+# One URL per page: *.html -> clean URL (fixes duplicate /privacy and /privacy.html).
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms.html"
+  to = "/terms"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cookies.html"
+  to = "/cookies"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/clinics.html"
+  to = "/clinics"
+  status = 301
+  force = true
+
+# www and http://www go straight to https://shifoyol.uz in one hop.
+[[redirects]]
+  from = "http://www.shifoyol.uz/*"
+  to = "https://shifoyol.uz/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.shifoyol.uz/*"
+  to = "https://shifoyol.uz/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/terms.html"
+  status = 200
+
 [[redirects]]
   from = "/admin/login"
   to = "/admin/"
@@ -47,6 +95,10 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # Report-Only first: browsers log violations in the console but block nothing.
+    # The sha256 values are the inline theme scripts; if you edit one, recompute its hash.
+    # After a week with no violations, rename this header to Content-Security-Policy.
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'sha256-HlXn0ZZX+1qQManYnhMKWKCWhlseDLtzdksrNoSAPBc=' 'sha256-rUpyuUmAIAX+FDLYO3cN5DwPJDjIjlMET4pv0+/6dho=' 'sha256-K26N3Mo64qFYnh07NJmDb0XQKqd/0KZMHMlSzVC3LyM=' 'sha256-oInQvkfAXuBBJ9aqTVGkrJYgslOyg0yCOPHHi32kVl4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://api.shifoyol.uz; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 
 [[headers]]
   for = "/admin/*"

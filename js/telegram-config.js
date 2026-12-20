@@ -14,13 +14,6 @@ window.SHIFOYOL_TELEGRAM = Object.freeze({
 
   /** Public news channel (not a bot) */
   channel: 'https://t.me/shifo_yol',
-  channelHandle: '@shifo_yol',
+  channelHandle: '@shifo_yol'
 
-  /** Never expose these in the public UI */
-  blockedPublicHandles: Object.freeze([
-    'shifoyol_uz',
-    'shifoyol_test_bot',
-    'shifoyol_contact_bot',
-    'syahifoyol_bot'
-  ])
 });
