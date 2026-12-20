@@ -16,16 +16,25 @@ function t(key, fallback) {
 
 // Function to set the language
 async function setLanguage(lang) {
-    let response;
+    let translations = null;
     try {
-        response = await fetch(`locales/${lang}/translation.json?v=77`);
-        if (!response.ok) throw new Error('missing locale');
+        if (window.__i18nPre) {
+            // Early fetch started by the inline <head> script (no flash of Uzbek on ?lang=ru).
+            translations = await window.__i18nPre;
+            window.__i18nPre = null;
+        }
+        if (!translations) {
+            const response = await fetch(`locales/${lang}/translation.json?v=78`);
+            if (!response.ok) throw new Error('missing locale');
+            translations = await response.json();
+        }
     } catch {
+        document.documentElement.classList.remove('i18n-pending');
         if (lang !== 'uz') switchLanguage('uz');
         return;
     }
-    const translations = await response.json();
     currentTranslations = translations;
+    document.documentElement.lang = lang;
 
     applyTranslations(translations);
     if (document.body.classList.contains('clinics-page')) {
@@ -38,6 +47,7 @@ async function setLanguage(lang) {
 
     // Update the lang attribute of the html tag
     document.documentElement.lang = lang;
+    document.documentElement.classList.remove('i18n-pending');
 }
 
 function applyTranslations(translations) {
@@ -58,6 +68,22 @@ function applyTranslations(translations) {
         const translation = getNestedTranslation(translations, element.getAttribute('data-i18n-alt'));
         if (translation) element.setAttribute('alt', translation);
     });
+
+    // <title> and <meta content> per language (tab title, search snippet, link previews).
+    const titleEl = document.querySelector('[data-i18n-title]');
+    if (titleEl) {
+        const title = getNestedTranslation(translations, titleEl.getAttribute('data-i18n-title'));
+        if (title) document.title = title;
+    }
+    document.querySelectorAll('[data-i18n-content]').forEach(element => {
+        const translation = getNestedTranslation(translations, element.getAttribute('data-i18n-content'));
+        if (translation) element.setAttribute('content', translation);
+    });
+    const ogLocale = document.querySelector('meta[data-og-locale]');
+    if (ogLocale) {
+        const lang = document.documentElement.lang;
+        ogLocale.setAttribute('content', lang === 'ru' ? 'ru_UZ' : lang === 'en' ? 'en_US' : 'uz_UZ');
+    }
 
     document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
         const translation = getNestedTranslation(translations, element.getAttribute('data-i18n-placeholder'));

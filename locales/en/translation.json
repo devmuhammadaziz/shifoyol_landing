@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "homeTitle": "ShifoYo'l — finding the right doctor just got easier",
+    "homeDescription": "Search clinics, compare service prices and choose a doctor that suits you. ShifoYo'l is free for patients.",
+    "homeOgDescription": "Search clinics, compare service prices and choose a doctor that suits you."
+  },
   "nav": {
     "features": "Capabilities",
     "clinics": "Clinics",
@@ -610,6 +615,7 @@
   },
   "b2bpage": {
     "metaTitle": "ShifoYo'l for clinics",
+    "metaDescription": "Present your clinic, services and doctors to patients through ShifoYo'l.",
     "eyebrow": "For clinics",
     "navPatients": "For patients",
     "navStory": "How it works",
