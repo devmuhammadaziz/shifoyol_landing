@@ -11,16 +11,6 @@
                 var stored = localStorage.getItem('theme');
                 if (stored === 'light' || stored === 'dark') theme = stored;
             } catch (e) {}
-            try {
-                var q = new URLSearchParams(location.search).get('lang');
-                var lg = (q === 'uz' || q === 'ru' || q === 'en') ? q : (localStorage.getItem('language') || 'uz');
-                if (lg !== 'uz' && (lg === 'ru' || lg === 'en')) {
-                    document.documentElement.lang = lg;
-                    document.documentElement.classList.add('i18n-pending');
-                    setTimeout(function () { document.documentElement.classList.remove('i18n-pending'); }, 2500);
-                    window.__i18nPre = fetch('locales/' + lg + '/translation.json?v=78').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-                }
-            } catch (e) {}
             document.documentElement.setAttribute('data-theme', theme);
             document.documentElement.style.colorScheme = theme;
             try {
@@ -30,6 +20,7 @@
             } catch (e) {}
         })();
     </script>
+    <script src="js/lang-early.js?v=1"></script>
     <title data-i18n-title="meta.homeTitle">ShifoYo'l — Kerakli shifokorni topish endi osonroq</title>
     <meta name="description" data-i18n-content="meta.homeDescription"
         content="Klinikalarni qidiring, xizmatlar narxlarini solishtiring va o'zingizga qulay shifokorni tanlang. ShifoYo'l bemorlar uchun bepul.">
