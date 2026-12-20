@@ -1,4 +1,9 @@
 {
+  "meta": {
+    "homeTitle": "ShifoYo'l — Kerakli shifokorni topish endi osonroq",
+    "homeDescription": "Klinikalarni qidiring, xizmatlar narxlarini solishtiring va o'zingizga qulay shifokorni tanlang. ShifoYo'l bemorlar uchun bepul.",
+    "homeOgDescription": "Klinikalarni qidiring, xizmatlar narxlarini solishtiring va o'zingizga qulay shifokorni tanlang."
+  },
   "nav": {
     "features": "Imkoniyatlar",
     "clinics": "Klinikalar",
@@ -610,6 +615,7 @@
   },
   "b2bpage": {
     "metaTitle": "ShifoYo'l — Klinikalar uchun",
+    "metaDescription": "Klinikangiz, xizmatlaringiz va shifokorlaringiz haqidagi ma'lumotni ShifoYo'l orqali bemorlarga taqdim eting.",
     "eyebrow": "Klinikalar uchun",
     "navPatients": "Bemorlar uchun",
     "navStory": "Qanday ishlaydi",

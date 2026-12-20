@@ -20,8 +20,9 @@
             } catch (e) {}
         })();
     </script>
-    <title>ShifoYo'l — Kerakli shifokorni topish endi osonroq</title>
-    <meta name="description"
+    <script src="js/lang-early.js?v=1"></script>
+    <title data-i18n-title="meta.homeTitle">ShifoYo'l — Kerakli shifokorni topish endi osonroq</title>
+    <meta name="description" data-i18n-content="meta.homeDescription"
         content="Klinikalarni qidiring, xizmatlar narxlarini solishtiring va o'zingizga qulay shifokorni tanlang. ShifoYo'l bemorlar uchun bepul.">
     <meta name="keywords"
         content="shifoyol, shifo, клиника, клиники ташкента, частная клиника ташкент, лучшие клиники ташкента, dental clinic, зубная клиника, medical center, медицинский центр, family clinic, семейная клиника, глазная клиника, лор клиника, анализ, номер клиники, doctor tashkent, доктор ташкент, klinika 24/7, klinikalar, doctor uz">
@@ -32,17 +33,17 @@
     <link rel="alternate" hreflang="x-default" href="https://shifoyol.uz/?lang=uz">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://shifoyol.uz/">
-    <meta property="og:title" content="ShifoYo'l — Kerakli shifokorni topish endi osonroq">
-    <meta property="og:description"
+    <meta property="og:title" data-i18n-content="meta.homeTitle" content="ShifoYo'l — Kerakli shifokorni topish endi osonroq">
+    <meta property="og:description" data-i18n-content="meta.homeOgDescription"
         content="Klinikalarni qidiring, xizmatlar narxlarini solishtiring va o'zingizga qulay shifokorni tanlang.">
-    <meta property="og:locale" content="uz_UZ">
+    <meta property="og:locale" content="uz_UZ" data-og-locale>
     <meta property="og:locale:alternate" content="ru_UZ">
     <meta property="og:site_name" content="ShifoYo'l">
     <meta property="og:image" content="https://shifoyol.uz/images/2026-02-06_18.13.05-removebg-preview.png">
     <meta property="og:image:alt" content="ShifoYo'l">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ShifoYo'l — Kerakli shifokorni topish endi osonroq">
-    <meta name="twitter:description"
+    <meta name="twitter:title" data-i18n-content="meta.homeTitle" content="ShifoYo'l — Kerakli shifokorni topish endi osonroq">
+    <meta name="twitter:description" data-i18n-content="meta.homeOgDescription"
         content="Klinikalarni qidiring, xizmatlar narxlarini solishtiring va o'zingizga qulay shifokorni tanlang.">
     <meta name="twitter:image" content="https://shifoyol.uz/images/2026-02-06_18.13.05-removebg-preview.png">
     <meta name="theme-color" content="#ffffff">
@@ -54,7 +55,7 @@
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
-    <link rel="stylesheet" href="css/site.css?v=92">
+    <link rel="stylesheet" href="css/site.css?v=93">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -139,7 +140,11 @@
                         <span class="accent" data-i18n="hero.title2">soatlab qo‘ng‘iroq qilasizmi?</span>
                     </h1>
                     <p class="lead" data-i18n="landing.hero.lead">Klinikani, shifokorni va dorixonani toping, xizmatni solishtiring va qabulga ilovada yoziling.</p>
-                    <p class="value-chip patient-free-chip" data-i18n="landing.capabilities.patientFree">Bemorlar uchun bepul</p>
+                    <a class="btn btn-primary open-bot hero-primary-cta" href="https://t.me/shifoyol_bot?start=site" target="_blank" rel="noopener noreferrer">
+                        <svg class="icon-telegram" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
+                        <span data-i18n="landing.paths.openBot">Telegramda ochish</span>
+                    </a>
+                    <p class="patient-free-chip" data-i18n="landing.capabilities.patientFree">Bemorlar uchun bepul</p>
                     <p class="download-hint" data-i18n="landing.paths.downloadHere">Ilovani shu yerda yuklab olish mumkin:</p>
                     <div class="store-row hero-store-row" id="app">
                         <a id="details-button" class="store-badge" href="https://apps.apple.com/uz/app/shifoyol/id6762605003" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store">
@@ -215,10 +220,6 @@
         <div class="hero-cta film-cta">
             <div class="wrap">
                 <div class="cta-stack">
-                    <a class="btn btn-secondary open-bot" href="https://t.me/shifoyol_bot?start=site" target="_blank" rel="noopener noreferrer">
-                        <svg class="icon-telegram" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
-                        <span data-i18n="landing.paths.openBot">Telegramda ochish</span>
-                    </a>
                     <a class="clinic-path-link" href="https://t.me/shifoyol_admin" target="_blank" rel="noopener noreferrer" data-i18n-aria="landing.paths.clinicsAria" aria-label="Klinikalar uchun — @shifoyol_admin">
                         <svg class="icon-telegram" viewBox="0 0 24 24" aria-hidden="true"><path fill="#2AABEE" d="M21.5 4.5 2.8 11.2c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.5-2.4 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.7-1.5-1.4zM8.8 13.7l9.6-6c.4-.3.8-.1.5.2l-8 7.2-.3 3.3-1.8-4.7z"/></svg>
                         <span class="clinic-path-text">
@@ -1108,7 +1109,7 @@
 
     <script src="js/api-config.js"></script>
     <script src="js/telegram-config.js"></script>
-    <script src="js/main.js?v=79"></script>
+    <script src="js/main.js?v=80"></script>
 </body>
 
 </html>
