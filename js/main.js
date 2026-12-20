@@ -24,7 +24,7 @@ async function setLanguage(lang) {
             window.__i18nPre = null;
         }
         if (!translations) {
-            const response = await fetch(`locales/${lang}/translation.json?v=78`);
+            const response = await fetch(`locales/${lang}/translation.json?v=79`);
             if (!response.ok) throw new Error('missing locale');
             translations = await response.json();
         }
@@ -54,7 +54,8 @@ function applyTranslations(translations) {
     document.querySelectorAll('[data-i18n]').forEach(element => {
         const key = element.getAttribute('data-i18n');
         const translation = getNestedTranslation(translations, key);
-        if (translation) {
+        // Skip identical markup: re-writing the same text replaces the LCP text node and delays LCP.
+        if (translation && element.innerHTML !== translation) {
             element.innerHTML = translation;
         }
     });
@@ -862,22 +863,22 @@ function bindAppDemo() {
 
     const shots = {
         home: {
-            src: 'images/shifoyol-app-home.png',
+            src: 'images/shifoyol-app-home.webp',
             altKey: 'landing.phones.home',
             fallback: "ShifoYo‘l ilovasining bosh sahifasi"
         },
         map: {
-            src: 'images/app-clinic-map.jpg',
+            src: 'images/app-clinic-map.webp',
             altKey: 'landing.phones.map',
             fallback: "ShifoYo‘l ilovasidagi klinikalar xaritasi"
         },
         ai: {
-            src: 'images/shifoyol-ai-consultant.png',
+            src: 'images/shifoyol-ai-consultant.webp',
             altKey: 'landing.phones.ai',
             fallback: "ShifoYo‘l ilovasidagi AI konsultant"
         },
         book: {
-            src: 'images/app-booking-confirm.jpg',
+            src: 'images/app-booking-confirm.webp',
             altKey: 'landing.phones.book',
             fallback: "ShifoYo‘l ilovasida tasdiqlangan qabul"
         }

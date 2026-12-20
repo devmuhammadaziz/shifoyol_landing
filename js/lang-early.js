@@ -10,7 +10,7 @@
             root.lang = lg;
             root.classList.add('i18n-pending');
             setTimeout(function () { root.classList.remove('i18n-pending'); }, 2500);
-            window.__i18nPre = fetch('locales/' + lg + '/translation.json?v=78')
+            window.__i18nPre = fetch('locales/' + lg + '/translation.json?v=79')
                 .then(function (r) { return r.ok ? r.json() : null; })
                 .catch(function () { return null; });
         }

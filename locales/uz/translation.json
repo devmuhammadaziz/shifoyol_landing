@@ -2,6 +2,8 @@
   "meta": {
     "homeTitle": "ShifoYo'l — Kerakli shifokorni topish endi osonroq",
     "homeDescription": "Klinikalarni qidiring, xizmatlar narxlarini solishtiring va o'zingizga qulay shifokorni tanlang. ShifoYo'l bemorlar uchun bepul.",
+    "ogImage": "https://shifoyol.uz/images/og-shifoyol-uz.png",
+    "ogImageAlt": "ShifoYo'l — Shifokor qabuliga yozilish uchun soatlab qo‘ng‘iroq qilasizmi?",
     "homeOgDescription": "Klinikalarni qidiring, xizmatlar narxlarini solishtiring va o'zingizga qulay shifokorni tanlang."
   },
   "nav": {

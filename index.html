@@ -20,7 +20,7 @@
             } catch (e) {}
         })();
     </script>
-    <script src="js/lang-early.js?v=1"></script>
+    <script src="js/lang-early.js?v=2"></script>
     <title data-i18n-title="meta.homeTitle">ShifoYo'l — Kerakli shifokorni topish endi osonroq</title>
     <meta name="description" data-i18n-content="meta.homeDescription"
         content="Klinikalarni qidiring, xizmatlar narxlarini solishtiring va o'zingizga qulay shifokorni tanlang. ShifoYo'l bemorlar uchun bepul.">
@@ -39,13 +39,17 @@
     <meta property="og:locale" content="uz_UZ" data-og-locale>
     <meta property="og:locale:alternate" content="ru_UZ">
     <meta property="og:site_name" content="ShifoYo'l">
-    <meta property="og:image" content="https://shifoyol.uz/images/2026-02-06_18.13.05-removebg-preview.png">
-    <meta property="og:image:alt" content="ShifoYo'l">
+    <meta property="og:image" data-i18n-content="meta.ogImage" content="https://shifoyol.uz/images/og-shifoyol-uz.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" data-i18n-content="meta.ogImageAlt" content="ShifoYo'l — Shifokor qabuliga yozilish uchun soatlab qo‘ng‘iroq qilasizmi?">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" data-i18n-content="meta.homeTitle" content="ShifoYo'l — Kerakli shifokorni topish endi osonroq">
     <meta name="twitter:description" data-i18n-content="meta.homeOgDescription"
         content="Klinikalarni qidiring, xizmatlar narxlarini solishtiring va o'zingizga qulay shifokorni tanlang.">
-    <meta name="twitter:image" content="https://shifoyol.uz/images/2026-02-06_18.13.05-removebg-preview.png">
+    <meta name="twitter:image" data-i18n-content="meta.ogImage" content="https://shifoyol.uz/images/og-shifoyol-uz.png">
+    <meta name="twitter:image:alt" data-i18n-content="meta.ogImageAlt" content="ShifoYo'l — Shifokor qabuliga yozilish uchun soatlab qo‘ng‘iroq qilasizmi?">
     <meta name="theme-color" content="#ffffff">
     <meta property="og:locale:alternate" content="en_US">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,7 +177,7 @@
                         <span class="iphone-btn power" aria-hidden="true"></span>
                         <div class="iphone-bezel">
                             <div class="iphone-screen">
-                                <img src="images/app-clinic-map.jpg" width="471" height="1024" alt="" loading="lazy" decoding="async">
+                                <img src="images/app-clinic-map.webp" width="471" height="1024" alt="" loading="lazy" decoding="async">
                                 <span class="iphone-glint" aria-hidden="true"></span>
                             </div>
                         </div>
@@ -187,7 +191,7 @@
                         <span class="iphone-btn power" aria-hidden="true"></span>
                         <div class="iphone-bezel">
                             <div class="iphone-screen">
-                                <img src="images/app-booking-confirm.jpg" width="473" height="1024" alt="" loading="lazy" decoding="async">
+                                <img src="images/app-booking-confirm.webp" width="473" height="1024" alt="" loading="lazy" decoding="async">
                                 <span class="iphone-glint" aria-hidden="true"></span>
                             </div>
                         </div>
@@ -201,7 +205,7 @@
                         <span class="iphone-btn power" aria-hidden="true"></span>
                         <div class="iphone-bezel">
                             <div class="iphone-screen">
-                                <img src="images/shifoyol-app-home.png" width="473" height="1024" alt="ShifoYo‘l ilovasining bosh sahifasi" data-i18n-alt="landing.phones.home" fetchpriority="high" decoding="async">
+                                <img src="images/shifoyol-app-home.webp" width="473" height="1024" alt="ShifoYo‘l ilovasining bosh sahifasi" data-i18n-alt="landing.phones.home" fetchpriority="high" decoding="async">
                                 <span class="iphone-glint" aria-hidden="true"></span>
                             </div>
                         </div>
@@ -264,7 +268,7 @@
                             </div>
                             <div class="problem-visual">
                                 <div class="story-frame story-viz story-viz-map" aria-hidden="true">
-                                    <img class="story-photo story-photo-building" src="images/benefit-building.jpg" width="1400" height="1867" alt="" data-story-parallax loading="lazy" decoding="async">
+                                    <img class="story-photo story-photo-building" src="images/benefit-building-1400.webp" srcset="images/benefit-building-700.webp 700w, images/benefit-building-1400.webp 1400w" sizes="(max-width: 899px) 90vw, 480px" width="1400" height="1867" alt="" data-story-parallax loading="lazy" decoding="async">
                                     <svg class="story-map" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice">
                                         <path class="map-route" d="M48 180 C90 150 110 120 150 108 S230 88 268 64"/>
                                         <circle class="map-pin map-pin-a" cx="48" cy="180" r="8"/>
@@ -272,7 +276,7 @@
                                         <circle class="map-pin map-pin-c" cx="268" cy="64" r="9"/>
                                         <circle class="map-pulse" cx="268" cy="64" r="18"/>
                                     </svg>
-                                    <img class="story-float" src="images/ui-clinic-search.png" width="437" height="160" alt="">
+                                    <img class="story-float" src="images/ui-clinic-search.webp" width="437" height="160" alt="" loading="lazy" decoding="async">
                                 </div>
                             </div>
                         </article>
@@ -294,7 +298,7 @@
                             </div>
                             <div class="problem-visual">
                                 <div class="story-frame story-viz story-viz-compare" aria-hidden="true">
-                                    <img class="story-ui" src="images/ui-clinic-search.png" width="437" height="160" alt="">
+                                    <img class="story-ui" src="images/ui-clinic-search.webp" width="437" height="160" alt="" loading="lazy" decoding="async">
                                     <div class="compare-stack">
                                         <div class="compare-card" style="--i:0">
                                             <span data-i18n="landing.story.compareA">Klinika A</span>
@@ -330,9 +334,9 @@
                             </div>
                             <div class="problem-visual">
                                 <div class="story-frame story-viz story-viz-doctor">
-                                    <img class="story-photo story-photo-face" src="images/benefit-doctor.jpg" width="1400" height="933" alt="Oq xalatdagi shifokor zamonaviy klinika ichida" data-i18n-alt="benefits.scene.doctorAlt" data-story-parallax loading="lazy" decoding="async">
+                                    <img class="story-photo story-photo-face" src="images/benefit-doctor-1400.webp" srcset="images/benefit-doctor-700.webp 700w, images/benefit-doctor-1400.webp 1400w" sizes="(max-width: 899px) 90vw, 480px" width="1400" height="933" alt="Oq xalatdagi shifokor zamonaviy klinika ichida" data-i18n-alt="benefits.scene.doctorAlt" data-story-parallax loading="lazy" decoding="async">
                                     <div class="doctor-card-layer" aria-hidden="true">
-                                        <img class="story-float" src="images/ui-doctor-banner.png" width="437" height="200" alt="">
+                                        <img class="story-float" src="images/ui-doctor-banner.webp" width="437" height="200" alt="" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                             </div>
@@ -354,7 +358,7 @@
                             </div>
                             <div class="problem-visual">
                                 <div class="story-frame story-viz story-viz-book">
-                                    <img class="story-shot-card" src="images/app-booking-confirm.jpg" width="473" height="1024" alt="ShifoYo‘l ilovasida tasdiqlangan qabul" data-i18n-alt="landing.phones.book" loading="lazy" decoding="async">
+                                    <img class="story-shot-card" src="images/app-booking-confirm.webp" width="473" height="1024" alt="ShifoYo‘l ilovasida tasdiqlangan qabul" data-i18n-alt="landing.phones.book" loading="lazy" decoding="async">
                                     <div class="book-confirm" aria-hidden="true">
                                         <span class="book-check"></span>
                                         <span data-i18n="landing.story.booked">Tasdiqlandi</span>
@@ -381,7 +385,7 @@
                                 <div class="story-frame story-viz story-viz-remind" aria-hidden="true">
                                     <div class="remind-stage">
                                         <span class="remind-bell" aria-hidden="true"></span>
-                                        <img class="story-pill story-pill-large" src="images/ui-medication.png" width="216" height="126" alt="">
+                                        <img class="story-pill story-pill-large" src="images/ui-medication.webp" width="216" height="126" alt="" loading="lazy" decoding="async">
                                     </div>
                                 </div>
                             </div>
@@ -412,11 +416,11 @@
                                 <span class="iphone-btn power"></span>
                                 <div class="iphone-bezel">
                                     <div class="iphone-screen journey-screens">
-                                        <img class="journey-screen is-active" data-screen="1" src="images/miniapp-home.jpg?v=2" width="560" height="1133" alt="" decoding="async">
-                                        <img class="journey-screen" data-screen="2" src="images/miniapp-clinics.jpg?v=2" width="560" height="1133" alt="" decoding="async">
-                                        <img class="journey-screen" data-screen="3" src="images/app-ai-consultant.jpg" width="473" height="1024" alt="" loading="lazy" decoding="async">
-                                        <img class="journey-screen" data-screen="4" src="images/app-booking-confirm.jpg" width="471" height="1024" alt="" loading="lazy" decoding="async">
-                                        <img class="journey-screen" data-screen="5" src="images/app-eticket.jpg" width="472" height="1024" alt="" loading="lazy" decoding="async">
+                                        <img class="journey-screen is-active" data-screen="1" src="images/miniapp-home.webp?v=2" width="560" height="1133" alt="" loading="lazy" decoding="async">
+                                        <img class="journey-screen" data-screen="2" src="images/miniapp-clinics.webp?v=2" width="560" height="1133" alt="" loading="lazy" decoding="async">
+                                        <img class="journey-screen" data-screen="3" src="images/app-ai-consultant.webp" width="473" height="1024" alt="" loading="lazy" decoding="async">
+                                        <img class="journey-screen" data-screen="4" src="images/app-booking-confirm.webp" width="471" height="1024" alt="" loading="lazy" decoding="async">
+                                        <img class="journey-screen" data-screen="5" src="images/app-eticket.webp" width="472" height="1024" alt="" loading="lazy" decoding="async">
                                         <div class="journey-screen journey-chat" data-screen="6">
                                             <div class="jc-top">
                                                 <img src="images/logo-mark-128.webp" alt="" width="34" height="34">
@@ -570,7 +574,7 @@
                                 <p data-i18n="landing.capabilities.patientSearch">Xarita va qidiruvda yaqin klinika, shifokor va dorixonani toping.</p>
                             </div>
                             <figure class="capability-shot" aria-hidden="true">
-                                <img src="images/app-clinic-map.jpg" width="471" height="1024" alt="" loading="lazy" decoding="async">
+                                <img src="images/app-clinic-map.webp" width="471" height="1024" alt="" loading="lazy" decoding="async">
                             </figure>
                         </li>
                         <li class="reveal">
@@ -580,7 +584,7 @@
                                 <p data-i18n="landing.capabilities.patientPrices">Klinikalar ko‘rsatgan xizmatlarni yonma-yon solishtiring.</p>
                             </div>
                             <figure class="capability-shot" aria-hidden="true">
-                                <img src="images/ui-clinics-tile.png" width="214" height="128" alt="" loading="lazy" decoding="async">
+                                <img src="images/ui-clinics-tile.webp" width="214" height="128" alt="" loading="lazy" decoding="async">
                             </figure>
                         </li>
                         <li class="reveal">
@@ -590,7 +594,7 @@
                                 <p data-i18n="landing.capabilities.patientDoctors">Qabulni ilova yoki Telegram orqali onlayn band qiling.</p>
                             </div>
                             <figure class="capability-shot" aria-hidden="true">
-                                <img src="images/app-appointments.jpg" width="473" height="1024" alt="" loading="lazy" decoding="async">
+                                <img src="images/app-appointments.webp" width="473" height="1024" alt="" loading="lazy" decoding="async">
                             </figure>
                         </li>
                         <li class="reveal">
@@ -600,7 +604,7 @@
                                 <p data-i18n="landing.capabilities.patientPharmacy">Yaqin dorixonalarni xaritada ko‘ring va kerakli joyini tanlang.</p>
                             </div>
                             <figure class="capability-shot" aria-hidden="true">
-                                <img src="images/app-clinic-map.jpg" width="471" height="1024" alt="" loading="lazy" decoding="async">
+                                <img src="images/app-clinic-map.webp" width="471" height="1024" alt="" loading="lazy" decoding="async">
                             </figure>
                         </li>
                     </ul>
@@ -612,7 +616,7 @@
                             <p data-i18n="landing.ai.text">Alomatlar, umumiy ma’lumot va klinika tanlashga yordam. Bu shifokor emas — tibbiy qaror uchun mutaxassisga boring.</p>
                         </div>
                         <figure class="ai-assist-shot">
-                            <img src="images/app-ai-consultant.jpg" width="473" height="1024" alt="ShifoYo‘l AI konsultant ekrani" data-i18n-alt="landing.phones.ai" loading="lazy" decoding="async">
+                            <img src="images/app-ai-consultant.webp" width="473" height="1024" alt="ShifoYo‘l AI konsultant ekrani" data-i18n-alt="landing.phones.ai" loading="lazy" decoding="async">
                         </figure>
                     </aside>
                     <p class="patient-extra reveal" data-i18n="landing.capabilities.patientReminders">Dori ichish vaqtini eslatma bilan kuzatib boring.</p>
@@ -647,8 +651,8 @@
                 </div>
 
                 <div class="clinic-visual-band clinic-visual-band-people reveal" aria-hidden="true">
-                        <img src="images/benefit-building.jpg" width="1400" height="1867" alt="" loading="lazy" decoding="async">
-                        <img src="images/benefit-doctor.jpg" width="1400" height="933" alt="" loading="lazy" decoding="async">
+                        <img src="images/benefit-building-1400.webp" srcset="images/benefit-building-700.webp 700w, images/benefit-building-1400.webp 1400w" sizes="(max-width: 899px) 90vw, 480px" width="1400" height="1867" alt="" loading="lazy" decoding="async">
+                        <img src="images/benefit-doctor-1400.webp" srcset="images/benefit-doctor-700.webp 700w, images/benefit-doctor-1400.webp 1400w" sizes="(max-width: 899px) 90vw, 480px" width="1400" height="933" alt="" loading="lazy" decoding="async">
                     </div>
 
                     <ul class="clinic-benefit-grid">
@@ -1109,7 +1113,7 @@
 
     <script src="js/api-config.js"></script>
     <script src="js/telegram-config.js"></script>
-    <script src="js/main.js?v=80"></script>
+    <script src="js/main.js?v=81"></script>
 </body>
 
 </html>
