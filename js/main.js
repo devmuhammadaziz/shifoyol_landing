@@ -18,7 +18,7 @@ function t(key, fallback) {
 async function setLanguage(lang) {
     let response;
     try {
-        response = await fetch(`locales/${lang}/translation.json?v=75`);
+        response = await fetch(`locales/${lang}/translation.json?v=77`);
         if (!response.ok) throw new Error('missing locale');
     } catch {
         if (lang !== 'uz') switchLanguage('uz');
@@ -1249,18 +1249,177 @@ function loadAnalytics() {
     document.head.appendChild(gtagScript);
 }
 
+function bindJourney() {
+    const root = document.getElementById('journey');
+    if (!root) return;
+    const stage = root.querySelector('.journey-stage');
+    const steps = [...root.querySelectorAll('.journey-step')];
+    const screens = [...root.querySelectorAll('.journey-screen')];
+    const dots = [...root.querySelectorAll('.journey-dots li')];
+    let current = '1';
+    const activate = id => {
+        if (!id || id === current) return;
+        current = id;
+        stage.dataset.active = id;
+        steps.forEach(step => step.classList.toggle('is-active', step.dataset.step === id));
+        screens.forEach(screen => screen.classList.toggle('is-active', screen.dataset.screen === id));
+        dots.forEach((dot, i) => dot.classList.toggle('is-active', String(i + 1) === id));
+    };
+    stage.dataset.active = '1';
+    const setTop = () => {
+        const nav = document.getElementById('navbar');
+        if (nav) root.style.setProperty('--journey-top', `${Math.round(nav.getBoundingClientRect().height) + 8}px`);
+    };
+    setTop();
+    window.addEventListener('resize', setTop, { passive: true });
+    const sync = () => {
+        // The step whose box crosses the focus line becomes active.
+        const focus = window.innerHeight * (window.innerWidth <= 900 ? 0.72 : 0.5);
+        let best = null;
+        let bestDist = Infinity;
+        steps.forEach(step => {
+            const r = step.getBoundingClientRect();
+            const dist = r.top <= focus && r.bottom >= focus ? 0 : Math.min(Math.abs(r.top - focus), Math.abs(r.bottom - focus));
+            if (dist < bestDist) { bestDist = dist; best = step; }
+        });
+        if (best) activate(best.dataset.step);
+    };
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { sync(); ticking = false; });
+    }, { passive: true });
+    window.addEventListener('resize', sync, { passive: true });
+    sync();
+}
+
+function bindCounters() {
+    const nums = [...document.querySelectorAll('.free-num[data-count]')];
+    if (!nums.length) return;
+    const run = el => {
+        const target = Number(el.dataset.count) || 0;
+        const suffix = el.dataset.suffix || '';
+        if (reduceMotion || target === 0) { el.textContent = `${target}${suffix}`; return; }
+        const start = performance.now();
+        const step = now => {
+            const k = Math.min(1, (now - start) / 1100);
+            el.textContent = `${Math.round(target * (1 - Math.pow(1 - k, 3)))}${suffix}`;
+            if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    };
+    if (!('IntersectionObserver' in window)) { nums.forEach(run); return; }
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            run(entry.target);
+            io.unobserve(entry.target);
+        });
+    }, { threshold: 0.6 });
+    nums.forEach(el => io.observe(el));
+}
+
+function bindClinicPath() {
+    const path = document.getElementById('clinicPath');
+    if (!path) return;
+    const items = [...path.children];
+    const sync = () => {
+        const r = path.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // 0 when the path enters the lower part of the screen, 1 when it reaches the upper third.
+        const p = reduceMotion ? 1 : Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (vh * 0.55 + r.height * 0.4)));
+        path.style.setProperty('--progress', p.toFixed(3));
+        items.forEach((li, i) => li.classList.toggle('is-on', p >= i / (items.length - 1) - 0.001));
+    };
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { sync(); ticking = false; });
+    }, { passive: true });
+    window.addEventListener('resize', sync, { passive: true });
+    sync();
+}
+
+function bindCrm() {
+    const section = document.getElementById('crm');
+    if (!section) return;
+    const tabs = [...section.querySelectorAll('.crm-tab')];
+    const panels = [...section.querySelectorAll('.crm-panel')];
+    const INTERVAL = 7000;
+    section.style.setProperty('--crm-interval', `${INTERVAL}ms`);
+    let index = 0;
+    let timer = null;
+    let userPicked = false;
+    let visible = false;
+
+    const show = (i, focus) => {
+        index = (i + tabs.length) % tabs.length;
+        tabs.forEach((tab, n) => {
+            const on = n === index;
+            tab.classList.toggle('is-active', on);
+            tab.setAttribute('aria-selected', String(on));
+            tab.tabIndex = on ? 0 : -1;
+            // restart the progress underline
+            if (on) { tab.style.animation = 'none'; void tab.offsetWidth; tab.style.animation = ''; }
+        });
+        panels.forEach((panel, n) => {
+            const on = n === index;
+            panel.hidden = !on;
+            panel.classList.toggle('is-active', on);
+        });
+        if (focus) tabs[index].focus();
+    };
+    const stop = () => { window.clearInterval(timer); timer = null; section.classList.remove('is-playing'); };
+    const play = () => {
+        if (userPicked || reduceMotion || timer || !visible) return;
+        section.classList.add('is-playing');
+        timer = window.setInterval(() => show(index + 1), INTERVAL);
+    };
+
+    tabs.forEach((tab, n) => {
+        tab.addEventListener('click', () => { userPicked = true; stop(); show(n); });
+        tab.addEventListener('keydown', event => {
+            const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+            if (event.key in keys) {
+                event.preventDefault();
+                userPicked = true;
+                stop();
+                show(index + keys[event.key], true);
+            }
+        });
+    });
+    section.addEventListener('mouseenter', stop);
+    section.addEventListener('mouseleave', play);
+
+    if (!('IntersectionObserver' in window)) { section.classList.add('is-seen'); return; }
+    new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            visible = entry.isIntersecting;
+            if (visible) { section.classList.add('is-seen'); play(); } else { stop(); }
+        });
+    }, { threshold: 0.3 }).observe(section);
+}
+
 function syncTelegramLinks() {
     const tg = window.SHIFOYOL_TELEGRAM;
     if (!tg) return;
 
-    const blocked = new Set((tg.blockedPublicHandles || []).map(h => String(h).toLowerCase()));
+    // Allowlist: only the public handles below may appear on the site.
+    // Any other t.me link falls back to the patient bot (no internal names shipped).
+    const handleOf = (url) => {
+        try { return new URL(url).pathname.replace(/^\//, '').split('/')[0].toLowerCase(); }
+        catch { return ''; }
+    };
+    const allowed = new Set([tg.patientBot, tg.clinicAdmin, tg.channel].map(handleOf).filter(Boolean));
     const isBlocked = (href) => {
         if (!href) return false;
         try {
             const u = new URL(href, window.location.origin);
             if (u.hostname !== 't.me' && u.hostname !== 'telegram.me') return false;
             const handle = u.pathname.replace(/^\//, '').split('/')[0].toLowerCase();
-            return blocked.has(handle);
+            return !allowed.has(handle);
         } catch {
             return false;
         }
@@ -1317,6 +1476,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const urlLang = langFromUrl();
     switchLanguage(urlLang || localStorage.getItem('language') || 'uz', { updateUrl: Boolean(urlLang) });
     syncTelegramLinks();
+    bindJourney();
+    bindCounters();
+    bindClinicPath();
+    bindCrm();
 
     if (document.getElementById('navbar')) {
         let ticking = false;
