@@ -1,0 +1,45 @@
+/* ShifoYo'l UI polish (PR 2). Loaded after site.css. Small, self-contained overrides. */
+
+/* 1. Russian: Plus Jakarta Sans has no basic Cyrillic on Google Fonts, so Manrope (added to the font stack) draws it.
+      Relax the very tight heading tracking that makes Cyrillic letters touch. */
+:lang(ru) :is(h1, h2, h3, h4),
+:lang(ru) .hero h1,
+:lang(ru) .finale h2,
+:lang(ru) #story .problem-card h3,
+:lang(ru) #benefits .scene-copy h3 { letter-spacing: -0.015em; }
+:lang(ru) .hero h1 { line-height: 1.06; }
+
+/* 2. Contrast: Telegram handle (#2AABEE on white = 2.6:1) -> 5.4:1. Dark theme keeps the light blue. */
+.clinic-path-link small { color: #0b6fa8; }
+html[data-theme="dark"] .clinic-path-link small { color: #2aabee; }
+/* Legal pages footer: slate-500 on slate-900 is ~3.7:1 */
+footer.bg-slate-900 .text-slate-500 { color: #94a3b8; }
+
+/* 3. Tap targets (>= 44 px) */
+.language-switcher button { min-width: 40px; min-height: 44px; }
+@media (min-width: 420px) { .language-switcher button { min-width: 44px; } }
+.footer-links { gap: 0 12px; }
+.footer-links a,
+.footer-meta a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+.store-badge img { height: 48px; }
+.store-badge img[src$="badge-google-play.png"] { height: 72px; margin: -12px 0; }
+.store-badge { min-height: 48px; }
+
+/* 4. /clinics: first block must clear the fixed header (eyebrow was hidden under it) */
+.clinics-hero { padding-top: 112px; }
+@media (max-width: 720px) { .clinics-hero { padding-top: 96px; } }
+
+/* 5. /clinics header: six Russian/Uzbek links + CTA do not fit at 1180-1499 px and ran over the logo */
+@media (min-width: 1180px) {
+  .clinics-page .desktop-nav { gap: 0; margin-left: 8px; }
+  .clinics-page .desktop-nav a { font-size: 0.88rem; padding: 8px 6px; }
+  .clinics-page .header-cta { font-size: 0.88rem; padding-inline: 14px; }
+  .clinics-page .nav-actions { gap: 8px; }
+}
+@media (min-width: 1180px) and (max-width: 1239px) {
+  /* not enough room for six links + CTA: use the hamburger menu a bit longer */
+  .clinics-page .desktop-nav { display: none; }
+  .clinics-page .menu-toggle { display: inline-flex; }
+  .clinics-page .site-header .wrap { justify-content: space-between; }
+}
+@media (min-width: 1300px) { .clinics-page .desktop-nav a { padding: 8px 8px; } }
