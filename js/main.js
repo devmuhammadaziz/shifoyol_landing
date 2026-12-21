@@ -144,10 +144,8 @@ function switchLanguage(lang, options) {
     setLanguage(lang);
 
     // Update active state for language switcher buttons
-    document.querySelectorAll('.language-switcher button').forEach(button => {
+    document.querySelectorAll('.rb-lang button').forEach(button => {
         const active = button.dataset.lang === lang;
-        button.classList.toggle('bg-blue-600', active);
-        button.classList.toggle('text-white', active);
         button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 }
@@ -1529,7 +1527,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Add click listeners for language switcher
-    document.querySelectorAll('.language-switcher button').forEach(button => {
+    document.querySelectorAll('.rb-lang button').forEach(button => {
         button.addEventListener('click', () => switchLanguage(button.dataset.lang, { updateUrl: true }));
     });
 
