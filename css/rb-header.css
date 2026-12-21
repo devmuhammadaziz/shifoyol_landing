@@ -40,6 +40,10 @@ html[data-theme="dark"]{
 /* Header */
 .rb-hdr{position:sticky;top:0;z-index:50;background:var(--rb-header-bg);border-bottom:1px solid var(--rb-line);backdrop-filter:blur(8px);font-family:var(--rb-font);color:var(--rb-ink);line-height:1.6;font-size:16px}
 .rb-hdr .rb-wrap{max-width:1320px}
+/* inner pages also load main.css, whose #navbar rule (id specificity) painted the header white in dark theme */
+header#navbar.rb-hdr{background:var(--rb-header-bg);border-bottom:1px solid var(--rb-line);box-shadow:none}
+header#navbar.rb-hdr.is-scrolled{background:var(--rb-header-bg);box-shadow:0 10px 30px var(--rb-shadow)}
+
 .rb-hdr-bar{display:flex;align-items:center;justify-content:space-between;height:var(--rb-hdr);gap:16px}
 .rb-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.01em;color:var(--rb-strong);min-height:44px}
 .rb-brand img{width:40px;height:40px;object-fit:contain}
