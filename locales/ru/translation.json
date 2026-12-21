@@ -2,6 +2,8 @@
   "meta": {
     "homeTitle": "ShifoYo'l — найти нужного врача стало проще",
     "homeDescription": "Ищите клиники, сравнивайте цены на услуги и выбирайте удобного врача. ShifoYo'l бесплатен для пациентов.",
+    "ogImage": "https://shifoyol.uz/images/og-shifoyol-ru.png",
+    "ogImageAlt": "ShifoYo'l — Часами звоните, чтобы записаться к врачу?",
     "homeOgDescription": "Ищите клиники, сравнивайте цены на услуги и выбирайте удобного врача."
   },
   "nav": {

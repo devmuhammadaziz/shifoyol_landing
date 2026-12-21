@@ -2,6 +2,8 @@
   "meta": {
     "homeTitle": "ShifoYo'l — finding the right doctor just got easier",
     "homeDescription": "Search clinics, compare service prices and choose a doctor that suits you. ShifoYo'l is free for patients.",
+    "ogImage": "https://shifoyol.uz/images/og-shifoyol-en.png",
+    "ogImageAlt": "ShifoYo'l — Still spending hours calling to book a doctor?",
     "homeOgDescription": "Search clinics, compare service prices and choose a doctor that suits you."
   },
   "nav": {
