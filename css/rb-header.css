@@ -1,0 +1,100 @@
+/* ShifoYo'l — redesign B (PR 5): shared header + buttons + tokens.
+   Loaded on EVERY page (home, clinics, privacy, terms, cookies, 404). All classes are prefixed rb- so they never
+   collide with site.css; nothing here styles bare elements. Dark theme = html[data-theme="dark"] (existing toggle). */
+:root{
+  --rb-navy-950:#051640;--rb-navy-900:#061a45;--rb-navy-800:#0b2f78;--rb-blue:#0a4fd4;--rb-sky:#9ec4f5;
+  --rb-bg:#fff;--rb-surface:#fff;--rb-ink:#071833;--rb-muted:#3c5270;--rb-line:#d5e3f4;--rb-tint:#f4f8fd;
+  --rb-hover:#e7f1ff;--rb-strong:#0b2f78;--rb-accent:#0a4fd4;--rb-btn:#0b2f78;--rb-btn-hover:#051640;--rb-btn-text:#fff;
+  --rb-header-bg:rgba(255,255,255,.97);--rb-shadow:rgba(11,47,120,.06);--rb-danger:#b3261e;
+  --rb-font:'Plus Jakarta Sans','Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --rb-r:20px;--rb-wrap:1200px;--rb-hdr:68px;
+}
+html[data-theme="dark"]{
+  --rb-bg:#070f1a;--rb-surface:#0d1726;--rb-ink:#e8eef8;--rb-muted:#a9bad2;--rb-line:rgba(150,178,220,.24);--rb-tint:#0a1422;
+  --rb-hover:rgba(110,168,240,.16);--rb-strong:#b9d3fa;--rb-accent:#8fb8f5;--rb-btn:#1d4a8f;--rb-btn-hover:#275fb4;--rb-btn-text:#fff;
+  --rb-header-bg:rgba(7,15,26,.94);--rb-shadow:rgba(0,0,0,.35);--rb-danger:#ffb4c4;
+}
+@media (min-width:960px){:root{--rb-hdr:76px}}
+
+.rb-hdr,.rb-hdr *,.rb-hdr *::before,.rb-hdr *::after,.rb-skip{box-sizing:border-box}
+.rb-skip{position:absolute;left:12px;top:-60px;z-index:100;background:#fff;color:var(--rb-navy-800);padding:12px 16px;border-radius:10px;font:700 16px/1.2 var(--rb-font);text-decoration:none}
+.rb-skip:focus{top:12px}
+.rb-hdr :focus-visible,.rb-ftr :focus-visible,.rb-page :focus-visible{outline:3px solid var(--rb-accent);outline-offset:3px;border-radius:6px}
+.rb-hero :focus-visible,.rb-ftr :focus-visible{outline-color:#fff}
+.rb-hdr img{max-width:100%;height:auto;display:block}
+.rb-wrap{width:100%;max-width:var(--rb-wrap);margin:0 auto;padding:0 20px}
+
+/* Buttons */
+.rb-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:14px;border:2px solid transparent;font:700 16px/1.2 var(--rb-font);text-decoration:none;cursor:pointer;text-align:center;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.rb-btn-lg{min-height:56px;padding:14px 28px;font-size:17px}
+.rb-ico{width:22px;height:22px;flex:none}
+.rb-btn-primary{background:#fff;color:var(--rb-navy-800)}
+.rb-btn-primary:hover{background:#e7f1ff}
+.rb-btn-outline-light{border-color:rgba(255,255,255,.55);color:#fff;background:transparent}
+.rb-btn-outline-light:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.rb-btn-solid{background:var(--rb-btn);color:var(--rb-btn-text)}
+.rb-btn-solid:hover{background:var(--rb-btn-hover)}
+.rb-btn-ghost-dark{border-color:var(--rb-strong);color:var(--rb-strong);background:var(--rb-surface)}
+.rb-btn-ghost-dark:hover{background:var(--rb-hover)}
+
+/* Header */
+.rb-hdr{position:sticky;top:0;z-index:50;background:var(--rb-header-bg);border-bottom:1px solid var(--rb-line);backdrop-filter:blur(8px);font-family:var(--rb-font);color:var(--rb-ink);line-height:1.6;font-size:16px}
+.rb-hdr .rb-wrap{max-width:1320px}
+/* inner pages also load main.css, whose #navbar rule (id specificity) painted the header white in dark theme */
+header#navbar.rb-hdr{background:var(--rb-header-bg);border-bottom:1px solid var(--rb-line);box-shadow:none}
+header#navbar.rb-hdr.is-scrolled{background:var(--rb-header-bg);box-shadow:0 10px 30px var(--rb-shadow)}
+
+.rb-hdr-bar{display:flex;align-items:center;justify-content:space-between;height:var(--rb-hdr);gap:16px}
+.rb-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.01em;color:var(--rb-strong);min-height:44px}
+.rb-brand img{width:40px;height:40px;object-fit:contain}
+.rb-brand-light{color:#fff}
+.rb-brand-light img{background:#fff;border-radius:10px;padding:3px}
+.rb-nav{display:none;gap:4px}
+.rb-nav a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--rb-ink);text-decoration:none}
+.rb-nav a:hover{background:var(--rb-tint);color:var(--rb-strong)}
+.rb-hdr-actions{display:flex;align-items:center;gap:10px}
+.rb-hdr-clinic,.rb-hdr-tg{display:none}
+.rb-hdr-actions .rb-btn{white-space:nowrap;min-height:44px;padding:8px 18px;font-size:15px}
+.rb-lang{display:inline-flex;border:1.5px solid var(--rb-line);border-radius:12px;overflow:hidden;background:var(--rb-surface)}
+.rb-lang button{min-width:44px;min-height:44px;border:0;border-radius:0;background:var(--rb-surface);color:var(--rb-ink);font:700 14px var(--rb-font);cursor:pointer;padding:0}
+.rb-lang button[aria-pressed="true"]{background:var(--rb-btn);color:var(--rb-btn-text)}
+.rb-lang button:not([aria-pressed="true"]):hover{background:var(--rb-tint)}
+.rb-theme{width:44px;height:44px;border:1.5px solid var(--rb-line);border-radius:12px;background:var(--rb-surface);color:var(--rb-strong);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.rb-theme:hover{background:var(--rb-tint)}
+.rb-theme svg{width:22px;height:22px}
+.rb-theme .rb-sun{display:none}
+html[data-theme="dark"] .rb-theme .rb-sun{display:block}
+html[data-theme="dark"] .rb-theme .rb-moon{display:none}
+.rb-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.rb-burger{width:48px;height:48px;border:1.5px solid var(--rb-line);border-radius:12px;background:var(--rb-surface);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;padding:0}
+.rb-burger span{display:block;width:20px;height:2px;background:var(--rb-strong);border-radius:2px;transition:transform .2s,opacity .2s}
+.rb-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.rb-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.rb-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.rb-drawer{border-top:1px solid var(--rb-line);background:var(--rb-bg);padding:12px 0 20px}
+.rb-drawer[hidden]{display:none}
+.rb-drawer .rb-wrap{display:flex;flex-direction:column;gap:6px}
+.rb-drawer a:not(.rb-btn){display:flex;align-items:center;min-height:48px;padding:0 4px;font-weight:700;font-size:17px;text-decoration:none;color:var(--rb-ink);border-bottom:1px solid var(--rb-tint)}
+.rb-drawer .rb-btn{margin-top:6px}
+@media (min-width:960px){
+  .rb-nav,.rb-hdr-tg{display:inline-flex}
+  .rb-burger,.rb-drawer{display:none!important}
+  .rb-hdr-bar{gap:28px}
+  .rb-nav{margin-left:auto}
+}
+@media (min-width:1240px){.rb-hdr-clinic{display:inline-flex}}
+/* small phones: header must fit 320 px (brand + theme + lang + burger) */
+@media (max-width:420px){.rb-brand{font-size:1.05rem;gap:6px}.rb-brand img{width:34px;height:34px}.rb-hdr-actions{gap:8px}}
+@media (max-width:359px){.rb-hdr-actions{gap:5px}.rb-lang button{min-width:36px}.rb-theme{width:40px}.rb-burger{width:44px;height:44px}.rb-brand{font-size:.98rem}.rb-hdr .rb-wrap{padding:0 12px}}
+
+/* theme toggle: icon in the bar on desktop, full-width row in the mobile drawer (keeps the 320 px bar short) */
+.rb-theme-desk{display:none}
+.rb-theme-mob{display:block;margin-top:6px}
+.rb-theme-wide{width:100%;justify-content:flex-start;gap:12px;padding:0 14px;font:700 16px var(--rb-font)}
+.rb-theme-text{font-weight:700}
+@media (min-width:960px){.rb-theme-desk{display:inline-flex}.rb-theme-mob{display:none}}
+
+/* Inner pages: old fixed-header offsets no longer needed (header is sticky and in flow) */
+.clinics-page .clinics-hero{padding-top:56px}
+@media (max-width:720px){.clinics-page .clinics-hero{padding-top:40px}}
+@media (prefers-reduced-motion:reduce){.rb-hdr *,.rb-btn{transition:none!important;animation:none!important}}

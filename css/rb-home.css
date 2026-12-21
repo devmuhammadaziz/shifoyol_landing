@@ -1,0 +1,181 @@
+/* ShifoYo'l — redesign B (PR 5): home page. Replaces site.css + polish.css on index.html only.
+   Needs css/rb-header.css (tokens, buttons, header). Dark theme: html[data-theme="dark"] via the --rb-* tokens. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--rb-hdr) + 12px);-webkit-text-size-adjust:100%}
+body.rb-page{margin:0;font-family:var(--rb-font);font-size:16px;line-height:1.6;color:var(--rb-ink);background:var(--rb-bg);-webkit-font-smoothing:antialiased}
+img:where(.rb-page *){max-width:100%;height:auto;display:block}
+:where(.rb-page) :where(h1,h2,h3,p,ul,ol,figure){margin:0}
+:where(.rb-page) :where(ul,ol){padding:0;list-style:none}
+:where(.rb-page) a{color:inherit}
+:where(.rb-page) :where(h1,h2,h3,p,li){overflow-wrap:break-word}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+/* while a non-Uzbek locale is loading keep the hero text hidden instead of flashing Uzbek (2.5 s failsafe in js/lang-early.js) */
+html.i18n-pending .rb-hero-copy h1,html.i18n-pending .rb-hero-copy .rb-lead,html.i18n-pending .rb-hero-copy .rb-eyebrow{visibility:hidden}
+/* Russian: Cyrillic is drawn by the Manrope fallback; relax tight heading tracking */
+:lang(ru) .rb-page h1,:lang(ru) .rb-page h2,:lang(ru) .rb-page h3{letter-spacing:-.012em}
+
+/* Hero (navy in both themes) */
+.rb-hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 500px at 85% 10%,rgba(10,79,212,.55),transparent 60%),linear-gradient(165deg,var(--rb-navy-950) 0%,var(--rb-navy-900) 45%,var(--rb-navy-800) 100%);padding-top:40px}
+.rb-hero-grid{display:grid;gap:32px}
+.rb-eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#dbe8ff;font-weight:700;font-size:14px;margin-bottom:20px}
+.rb-hero h1{font-size:clamp(32px,8.6vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.rb-hero h1 em{font-style:normal;color:var(--rb-sky);display:block}
+.rb-hero .rb-lead{margin-top:18px;font-size:18px;color:#d3e1fb;max-width:34em}
+.rb-cta-row{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.rb-cta-row .rb-btn{width:100%}
+.rb-store-hint{margin-top:26px;font-size:14px;color:#b9cdf0}
+.rb-stores{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px}
+.rb-stores a{display:inline-flex;align-items:center;min-height:44px}
+/* both badges are cropped to their artwork and share one height (the old Google Play PNG had ~16% transparent padding) */
+.rb-stores img{height:44px;width:auto;max-width:none}
+.rb-hero-visual{position:relative;height:330px;overflow:hidden;display:flex;justify-content:center;margin-top:4px}
+.rb-phone{position:absolute;top:8px;width:210px;border-radius:34px 34px 0 0;border:9px solid #0a1630;border-bottom:0;background:#0a1630;box-shadow:0 30px 60px rgba(0,0,0,.4),0 0 0 1.5px rgba(255,255,255,.18)}
+.rb-phone img{border-radius:25px 25px 0 0;width:100%}
+.rb-phone-front{left:50%;transform:translateX(-50%);z-index:2}
+.rb-phone-back{display:none}
+.rb-proof{display:grid;gap:0;margin-top:0;padding:8px 0 20px;border-top:1px solid rgba(255,255,255,.16)}
+.rb-proof li{display:flex;align-items:center;gap:14px;padding:10px 0}
+.rb-proof strong{min-width:84px;font-size:28px;line-height:1;font-weight:800;color:#fff;letter-spacing:-.02em}
+.rb-proof span{font-size:15px;color:#c3d6f7}
+@media (min-width:600px){
+  .rb-cta-row{flex-direction:row;flex-wrap:wrap}
+  .rb-cta-row .rb-btn{width:auto}
+  .rb-proof{grid-template-columns:repeat(3,1fr);gap:24px;padding:28px 0 32px}
+  .rb-proof li{flex-direction:column;align-items:flex-start;gap:6px;padding:0}
+  .rb-proof strong{font-size:36px}
+}
+@media (min-width:960px){
+  .rb-hero{padding-top:72px}
+  .rb-hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}
+  .rb-hero h1{font-size:clamp(44px,4.4vw,60px)}
+  .rb-hero .rb-lead{font-size:20px}
+  .rb-hero-visual{height:560px;margin-top:0;align-self:end}
+  .rb-phone{width:270px;top:20px}
+  .rb-phone-front{left:auto;right:70px;transform:none}
+  .rb-phone-back{display:block;right:260px;top:70px;width:240px;opacity:.95;transform:rotate(-4deg);z-index:1}
+}
+
+/* Sections */
+.rb-sec{padding:64px 0}
+.rb-sec-tint{background:var(--rb-tint)}
+.rb-sec-head{max-width:720px;margin:0 auto 40px;text-align:center}
+.rb-kicker{display:inline-block;color:var(--rb-accent);font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.rb-sec h2{font-size:clamp(28px,6.6vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.02em;color:var(--rb-ink)}
+.rb-sub{margin-top:14px;font-size:18px;color:var(--rb-muted)}
+.rb-center{display:flex;justify-content:center;margin-top:36px}
+@media (min-width:960px){.rb-sec{padding:96px 0}.rb-sec-head{margin-bottom:56px}}
+
+/* How it works */
+.rb-steps{display:grid;gap:20px}
+.rb-step{background:var(--rb-surface);border:1px solid var(--rb-line);border-radius:var(--rb-r);padding:24px;display:flex;flex-direction:column;box-shadow:0 8px 24px var(--rb-shadow)}
+.rb-num{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:16px;background:var(--rb-btn);color:var(--rb-btn-text);font-weight:800;font-size:26px;margin-bottom:18px}
+.rb-step h3{font-size:24px;line-height:1.2;font-weight:800;color:var(--rb-ink)}
+.rb-step p{margin-top:10px;color:var(--rb-muted);font-size:16.5px}
+.rb-shot{margin-top:22px;height:210px;overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#e7f1ff,#f4f8fd);display:flex;justify-content:center;align-items:flex-start;padding-top:18px}
+html[data-theme="dark"] .rb-shot{background:linear-gradient(180deg,#14284a,#0a1422)}
+.rb-shot img{width:150px;border-radius:20px 20px 0 0;border:6px solid #0a1630;border-bottom:0;box-shadow:0 10px 30px rgba(7,24,51,.25)}
+@media (min-width:960px){
+  .rb-steps{grid-template-columns:repeat(3,1fr);gap:28px}
+  .rb-step{padding:32px}
+  .rb-shot{height:300px}
+  .rb-shot img{width:190px}
+}
+
+/* For clinics */
+.rb-split{display:grid;gap:40px;align-items:center}
+.rb-checks{display:grid;gap:14px;margin:28px 0 8px}
+.rb-checks li{display:flex;gap:14px;align-items:flex-start;font-size:17px;font-weight:600;line-height:1.45}
+.rb-checks svg{width:26px;height:26px;flex:none;margin-top:1px;color:var(--rb-accent)}
+.rb-checks svg circle{fill:currentColor}
+.rb-checks svg path{stroke:var(--rb-bg)}
+.rb-split-copy .rb-cta-row{align-items:flex-start;margin-top:30px}
+.rb-split-copy .rb-cta-row .rb-btn{width:100%}
+.rb-phone-link{display:flex;flex-direction:column;text-decoration:none;min-height:48px;justify-content:center;gap:2px}
+.rb-phone-link .rb-small{font-size:14px;color:var(--rb-muted)}
+.rb-phone-link strong{font-size:20px;color:var(--rb-strong);font-weight:800}
+.rb-photo{border-radius:var(--rb-r);overflow:hidden;box-shadow:0 20px 50px rgba(7,24,51,.18)}
+.rb-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.rb-model{margin-top:-28px;position:relative;margin-left:16px;margin-right:16px;background:var(--rb-navy-800);color:#fff;border-radius:var(--rb-r);padding:24px}
+html[data-theme="dark"] .rb-model{background:#10305f;border:1px solid var(--rb-line)}
+.rb-model h3{font-size:20px;font-weight:800}
+.rb-model p{margin-top:8px;color:#d3e1fb;font-size:15.5px}
+.rb-model-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.rb-model-cards li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 10px;display:flex;flex-direction:column;gap:4px}
+.rb-model-cards strong{font-size:20px;font-weight:800;line-height:1.1}
+.rb-model-cards span{font-size:14px;line-height:1.35;color:#dbe8ff;overflow-wrap:anywhere;hyphens:auto}
+.rb-model-cards .rb-acc{background:#fff;color:var(--rb-navy-800)}
+.rb-model-cards .rb-acc span{color:#3c5270}
+@media (min-width:600px){.rb-split-copy .rb-cta-row{flex-direction:row;align-items:center}.rb-split-copy .rb-cta-row .rb-btn{width:auto}}
+@media (min-width:960px){
+  .rb-split{grid-template-columns:1.05fr .95fr;gap:72px}
+  .rb-model{margin-left:32px;margin-right:-24px;padding:28px}
+  .rb-model-cards strong{font-size:22px}
+}
+@media (max-width:420px){.rb-model{margin-left:8px;margin-right:8px;padding:20px 16px}.rb-model-cards{gap:8px}.rb-model-cards li{padding:10px 8px}}
+
+/* Trust + FAQ */
+.rb-trust{display:grid;gap:16px;margin-bottom:64px}
+.rb-trust li{background:var(--rb-surface);border:1px solid var(--rb-line);border-radius:var(--rb-r);padding:24px}
+.rb-trust svg{width:40px;height:40px;color:var(--rb-accent);margin-bottom:14px}
+.rb-trust h3{font-size:19px;font-weight:800;line-height:1.25;color:var(--rb-ink)}
+.rb-trust p{margin-top:8px;color:var(--rb-muted);font-size:16px}
+.rb-faq-head{margin-bottom:28px}
+.rb-faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.rb-faq details{background:var(--rb-surface);border:1.5px solid var(--rb-line);border-radius:16px}
+.rb-faq details[open]{border-color:var(--rb-accent);box-shadow:0 8px 24px rgba(10,79,212,.1)}
+.rb-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 20px;font-weight:700;font-size:17px;line-height:1.35;color:var(--rb-ink)}
+.rb-faq summary::-webkit-details-marker{display:none}
+.rb-faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:var(--rb-tint);transition:transform .2s;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b2f78' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E");background-position:center;background-size:16px;background-repeat:no-repeat}
+html[data-theme="dark"] .rb-faq summary::after{background-color:#e7f1ff}
+.rb-faq details[open] summary::after{transform:rotate(45deg)}
+.rb-faq .rb-ans{padding:0 20px 20px;color:var(--rb-muted);font-size:16.5px}
+@media (min-width:960px){
+  .rb-trust{grid-template-columns:repeat(3,1fr);gap:24px}
+  .rb-trust li{padding:32px}
+  .rb-faq summary{font-size:18px;padding:16px 28px}
+  .rb-faq .rb-ans{padding:0 28px 24px}
+}
+.rb-split>*,.rb-hero-grid>*,.rb-steps>*,.rb-trust>*{min-width:0}
+
+/* SEO note (existing text) */
+.rb-seo{padding:48px 0}
+.rb-seo h2{font-size:20px!important;line-height:1.3;max-width:48em}
+.rb-seo p{margin-top:10px;color:var(--rb-muted);font-size:15.5px;max-width:66ch}
+
+/* Footer (navy in both themes) */
+.rb-ftr{background:var(--rb-navy-950);color:#c3d6f7;padding:40px 0 32px;font-family:var(--rb-font)}
+.rb-ftr-bar{display:grid;gap:16px}
+.rb-ftr a{color:#e3edff;text-decoration:underline;text-underline-offset:3px}
+.rb-ftr .rb-brand{text-decoration:none}
+.rb-ftr-contact{font-size:15px;line-height:2}
+.rb-ftr-links{display:flex;flex-wrap:wrap;gap:6px 20px}
+.rb-ftr-links a,.rb-ftr-contact a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.rb-copy{font-size:14px;color:#9fb6de}
+@media (min-width:960px){
+  .rb-ftr-bar{grid-template-columns:1fr auto;align-items:center;gap:20px 40px}
+  .rb-ftr-links{justify-content:flex-end}
+  .rb-copy{grid-column:1/-1}
+}
+
+/* Clinic registration modal (same markup/ids as before; restyled with the B tokens) */
+.modal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(4,12,24,.6)}
+.modal[hidden]{display:none}
+.modal-card{width:min(440px,100%);max-height:min(90vh,720px);overflow:auto;background:var(--rb-bg);color:var(--rb-ink);border:1px solid var(--rb-line);border-radius:var(--rb-r);padding:24px}
+.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.modal-head h2{font-size:1.4rem;line-height:1.2;font-weight:800}
+.icon-btn{width:44px;height:44px;flex:none;border-radius:999px;border:1px solid var(--rb-line);background:transparent;color:var(--rb-ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.field{display:grid;gap:6px;margin-top:14px}
+.field span{font-weight:650;font-size:.92rem}
+.field input{min-height:48px;border-radius:12px;border:1px solid var(--rb-line);background:var(--rb-bg);color:var(--rb-ink);padding:0 12px;font:inherit}
+.field input:focus-visible,.consent input:focus-visible{outline:3px solid var(--rb-accent);outline-offset:2px}
+.consent{display:flex;align-items:flex-start;gap:10px;margin-top:16px;color:var(--rb-muted);font-size:.88rem;line-height:1.45}
+.consent input{width:22px;height:22px;margin-top:2px;flex:none}
+.consent a{font-weight:700}
+.hp-field{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.field-error{color:var(--rb-danger);font-size:.85rem}
+.field-error[hidden],.success[hidden]{display:none}
+.modal-card .rb-btn{width:100%;margin-top:18px}
+.modal-card .fine{margin-top:12px;color:var(--rb-muted);font-size:.9rem;text-align:center}
+.modal-card .fine a{display:inline-flex;align-items:center;min-height:44px}
+.success{margin-top:14px;padding:12px;border-radius:12px;background:var(--rb-tint);color:var(--rb-strong);font-weight:650}
